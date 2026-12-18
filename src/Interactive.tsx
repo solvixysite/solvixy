@@ -8,6 +8,7 @@ import {
 } from "react";
 import type { FormEvent, ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { Link, useNavigate } from "react-router-dom";
 import { services, stages, faqs, socials } from "./data";
 import { ServiceArtwork } from "./StudioHero";
 export type Brief = { service: string; description: string };
@@ -148,9 +149,9 @@ function ServiceCard({ index }: { index: number }) {
           </Expand>
         </div>
       </div>
-      <a className="text-link" href={"#/services/" + s.slug}>
+      <Link className="text-link" to={"/services/" + s.slug}>
         Explore service <Arrow />
-      </a>
+      </Link>
     </motion.article>
   );
 }
@@ -261,13 +262,13 @@ export function CapabilityExplorer() {
             <p>{s.tag}</p>
           </motion.div>
         </AnimatePresence>
-        <a
+        <Link
           aria-label={"Explore " + s.title}
           id="map-link"
-          href={"#/services/" + s.slug}
+          to={"/services/" + s.slug}
         >
           <Arrow />
-        </a>
+        </Link>
       </div>
       <div className="map-caption">
         <span>CHOOSE A CAPABILITY</span>
@@ -291,6 +292,7 @@ export function Discovery() {
   const [goal, setGoal] = useState(0),
     [stage, setStage] = useState(0);
   const { setBrief } = useContext(BriefContext);
+  const navigate = useNavigate();
   return (
     <div className="discovery-panel">
       <div className="discovery-head">
@@ -347,7 +349,7 @@ export function Discovery() {
                 service: services[goal].title,
                 description: `Project goal: ${goals[goal]}\nCurrent stage: ${phases[stage]}\n\nAdditional details: `,
               });
-              location.hash = "/contact";
+              navigate("/contact");
             }}
           >
             Continue with this brief <Arrow />
@@ -488,7 +490,7 @@ Please let me know the next steps.`;
       <p className="form-note">
         Your details will be prepared in a WhatsApp message. Nothing is sent
         until you press Send in WhatsApp.{" "}
-        <a href="#/privacy">Privacy information.</a>
+        <Link to="/privacy">Privacy information.</Link>
       </p>
       <div className="brief-actions">
         <button type="submit" className="button primary">
