@@ -273,6 +273,64 @@ function Section5() {
   );
 }
 
+function ProjectCards() {
+  return (
+    <div className={"project-grid"}>
+      <Link
+        className={"project-card"}
+        to={"/projects/fluenzy-academy"}
+        aria-label={"View Fluenzy Academy case study"}
+      >
+        <div className={"project-cover"}>
+          <img
+            src={"/projects/fluenzy-academy/hero-laptop.jpeg"}
+            alt={"Fluenzy Academy website preview"}
+            loading={"lazy"}
+          />
+        </div>
+        <div className={"project-copy"}>
+          <span className={"mono muted"}>
+            {"WEB DEVELOPMENT / LANDING PAGE"}
+          </span>
+          <h3>{"Fluenzy Academy"}</h3>
+          <p>
+            {
+              "A professional digital presence for an English language academy in Alexandria, showcasing courses, student offers and enquiry options."
+            }
+          </p>
+          <span className={"text-link"}>{"View case study ↗"}</span>
+        </div>
+      </Link>
+
+      <Link
+        className={"project-card"}
+        to={"/projects/hallaniyat-island"}
+        aria-label={"View Hallaniyat Island case study"}
+      >
+        <div className={"project-cover"}>
+          <img
+            src={"/projects/hallaniyat-island/Hero.jpg"}
+            alt={"Hallaniyat Island website preview"}
+            loading={"lazy"}
+          />
+        </div>
+        <div className={"project-copy"}>
+          <span className={"mono muted"}>
+            {"WEB APPLICATION / ADMIN DASHBOARD"}
+          </span>
+          <h3>{"Hallaniyat Island"}</h3>
+          <p>
+            {
+              "A website and registration management platform for a diving company in Oman, combining activity discovery with operational workflows."
+            }
+          </p>
+          <span className={"text-link"}>{"View case study ↗"}</span>
+        </div>
+      </Link>
+    </div>
+  );
+}
+
 function Section6() {
   return (
     <section className={"section dark"} id={"projects"}>
@@ -295,61 +353,7 @@ function Section6() {
             {"PROBLEM → SOLUTION → IMPACT"}
           </span>
         </div>
-        <div className={"project-empty"}>
-          <div className={"empty-visual"}>
-            <div className={"frame-corner c1"}></div>
-            <div className={"frame-corner c2"}></div>
-            <div className={"frame-corner c3"}></div>
-            <div className={"frame-corner c4"}></div>
-            <div className={"asset-symbol"}>
-              <svg
-                aria-hidden={"true"}
-                fill={"none"}
-                height={"58"}
-                stroke={"currentColor"}
-                strokeLinecap={"round"}
-                strokeLinejoin={"round"}
-                strokeWidth={"1.6"}
-                viewBox={"0 0 24 24"}
-                width={"58"}
-              >
-                <path d={"m12 3 10 5-10 5L2 8z"}></path>
-                <path d={"m2 12 10 5 10-5"}></path>
-                <path d={"m2 16 10 5 10-5"}></path>
-              </svg>
-            </div>
-            <span>{"PROJECT IMAGERY / AWAITING APPROVED ASSETS"}</span>
-          </div>
-          <div className={"project-copy"}>
-            <span className={"pending"}>
-              <i></i>
-              {" CONTENT PENDING"}
-            </span>
-            <h3>{"Real work deserves real evidence."}</h3>
-            <p>
-              {
-                "Our completed projects will be presented here with approved screenshots, technical details and documented outcomes. No fictional case studies."
-              }
-            </p>
-            <Link className={"text-link"} to={"/projects/case-study-template"}>
-              {"Explore case study structure "}
-              <svg
-                aria-hidden={"true"}
-                fill={"none"}
-                height={"18"}
-                stroke={"currentColor"}
-                strokeLinecap={"round"}
-                strokeLinejoin={"round"}
-                strokeWidth={"1.6"}
-                viewBox={"0 0 24 24"}
-                width={"18"}
-              >
-                <path d={"M6 18 18 6"}></path>
-                <path d={"M7 6h11v11"}></path>
-              </svg>
-            </Link>
-          </div>
-        </div>
+        <ProjectCards />
       </div>
     </section>
   );
@@ -1072,61 +1076,7 @@ function Section21() {
             {"PROBLEM → SOLUTION → IMPACT"}
           </span>
         </div>
-        <div className={"project-empty"}>
-          <div className={"empty-visual"}>
-            <div className={"frame-corner c1"}></div>
-            <div className={"frame-corner c2"}></div>
-            <div className={"frame-corner c3"}></div>
-            <div className={"frame-corner c4"}></div>
-            <div className={"asset-symbol"}>
-              <svg
-                aria-hidden={"true"}
-                fill={"none"}
-                height={"58"}
-                stroke={"currentColor"}
-                strokeLinecap={"round"}
-                strokeLinejoin={"round"}
-                strokeWidth={"1.6"}
-                viewBox={"0 0 24 24"}
-                width={"58"}
-              >
-                <path d={"m12 3 10 5-10 5L2 8z"}></path>
-                <path d={"m2 12 10 5 10-5"}></path>
-                <path d={"m2 16 10 5 10-5"}></path>
-              </svg>
-            </div>
-            <span>{"PROJECT IMAGERY / AWAITING APPROVED ASSETS"}</span>
-          </div>
-          <div className={"project-copy"}>
-            <span className={"pending"}>
-              <i></i>
-              {" CONTENT PENDING"}
-            </span>
-            <h3>{"Real work deserves real evidence."}</h3>
-            <p>
-              {
-                "Our completed projects will be presented here with approved screenshots, technical details and documented outcomes. No fictional case studies."
-              }
-            </p>
-            <Link className={"text-link"} to={"/projects/case-study-template"}>
-              {"Explore case study structure "}
-              <svg
-                aria-hidden={"true"}
-                fill={"none"}
-                height={"18"}
-                stroke={"currentColor"}
-                strokeLinecap={"round"}
-                strokeLinejoin={"round"}
-                strokeWidth={"1.6"}
-                viewBox={"0 0 24 24"}
-                width={"18"}
-              >
-                <path d={"M6 18 18 6"}></path>
-                <path d={"M7 6h11v11"}></path>
-              </svg>
-            </Link>
-          </div>
-        </div>
+        <ProjectCards />
       </div>
     </section>
   );
@@ -1734,6 +1684,387 @@ function Section34() {
   );
 }
 
+function FluenzyAcademyCaseStudy() {
+  return (
+    <>
+      <motion.section
+        className={"wrap page-intro"}
+        id={"home"}
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.55, ease: "easeOut" }}
+      >
+        <Link className={"crumb"} to={"/projects"}>
+          {"Home / Projects / Fluenzy Academy"}
+        </Link>
+        <div className={"eyebrow"}>
+          <span className={"index"}>{"SVX"}</span>
+          <span className={"mini-line"}></span>
+          {"WEB DEVELOPMENT / CLIENT PROJECT"}
+        </div>
+        <h1>
+          {"Fluenzy Academy"}
+          <span className={"lime-dot"}>{"."}</span>
+        </h1>
+        <p>
+          {
+            "A digital home for a growing English language academy in Alexandria, designed to present its courses, offers and learning experience."
+          }
+        </p>
+      </motion.section>
+
+      <section className={"section wrap case-study"}>
+        <div className={"case-meta"}>
+          <span>{"Client: Fluenzy Academy"}</span>
+          <span>{"Category: Landing Page"}</span>
+          <span>{"Location: Alexandria, Egypt"}</span>
+        </div>
+
+        <figure style={{ margin: 0, width: "100%" }}>
+          <img
+            src={"/projects/fluenzy-academy/hero-laptop.jpeg"}
+            alt={"Fluenzy Academy website homepage"}
+            style={{
+              display: "block",
+              width: "100%",
+              height: "auto",
+              borderRadius: "16px",
+            }}
+          />
+        </figure>
+
+        <article>
+          <span className={"mono"}>{"01"}</span>
+          <div>
+            <h2>{"Project overview"}</h2>
+            <p>
+              {
+                "Fluenzy Academy is a newly established English language academy in Alexandria. The academy needed a dedicated online presence where prospective students could discover its courses, explore available offers and get in touch with the team."
+              }
+            </p>
+          </div>
+        </article>
+        <article>
+          <span className={"mono"}>{"02"}</span>
+          <div>
+            <h2>{"The challenge"}</h2>
+            <p>
+              {
+                "The goal was to create a clear and professional digital experience that communicates the academy's offering, makes course information easy to explore and gives interested students a direct way to enquire."
+              }
+            </p>
+          </div>
+        </article>
+        <article>
+          <span className={"mono"}>{"03"}</span>
+          <div>
+            <h2>{"The solution"}</h2>
+            <p>
+              {
+                "We developed a dedicated landing page that brings the academy's key information together in one place, with focused sections for its value proposition, courses, student offers and contact options."
+              }
+            </p>
+          </div>
+        </article>
+        <article>
+          <span className={"mono"}>{"04"}</span>
+          <div>
+            <h2>{"Key features"}</h2>
+            <ul>
+              <li>{"Why Fluenzy: introducing the academy and its value."}</li>
+              <li>{"Courses: presenting available learning programs."}</li>
+              <li>{"Student Offers: highlighting promotional offers."}</li>
+              <li>
+                {"Summer Grant: a dedicated section for the seasonal offer."}
+              </li>
+              <li>{"Testimonials: a section for student feedback."}</li>
+              <li>
+                {
+                  "Contact Form: collecting enquiries from prospective students."
+                }
+              </li>
+              <li>
+                {"Google Sheets integration: saving submitted enquiry details."}
+              </li>
+              <li>
+                {
+                  "Social links: connecting visitors with the academy's channels."
+                }
+              </li>
+            </ul>
+          </div>
+        </article>
+        <article>
+          <span className={"mono"}>{"05"}</span>
+          <div>
+            <h2>{"Technology & implementation"}</h2>
+            <p>
+              {
+                "The landing page was built using HTML, CSS and JavaScript. The contact form connects with Google Sheets to organize incoming enquiries without requiring a dedicated backend."
+              }
+            </p>
+          </div>
+        </article>
+        <article>
+          <span className={"mono"}>{"06"}</span>
+          <div>
+            <h2>{"Visual showcase"}</h2>
+            <p>
+              {
+                "A closer look at the main sections and the experience built for Fluenzy Academy."
+              }
+            </p>
+          </div>
+        </article>
+        <div className={"gallery"}>
+          <img
+            src={"/projects/fluenzy-academy/whyfluenzy-laptop.jpeg"}
+            alt={"Why Fluenzy section"}
+            loading={"lazy"}
+          />
+          <img
+            src={"/projects/fluenzy-academy/courses-laptop.jpeg"}
+            alt={"Fluenzy Academy courses section"}
+            loading={"lazy"}
+          />
+          <img
+            src={"/projects/fluenzy-academy/studentoffer-laptop.jpeg"}
+            alt={"Fluenzy Academy student offers"}
+            loading={"lazy"}
+          />
+          <img
+            src={"/projects/fluenzy-academy/contact-laptop.jpeg"}
+            alt={"Fluenzy Academy contact section"}
+            loading={"lazy"}
+          />
+        </div>
+        <article>
+          <span className={"mono"}>{"07"}</span>
+          <div>
+            <h2>{"Project outcome"}</h2>
+            <p>
+              {
+                "The academy now has a dedicated website to introduce its programs, communicate its offers and provide prospective students with a direct enquiry channel. Performance and conversion metrics have not been independently measured."
+              }
+            </p>
+          </div>
+        </article>
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            gap: "20px",
+            alignItems: "center",
+          }}
+        >
+          <a
+            href={"https://fluenzy-academy.vercel.app/"}
+            target={"_blank"}
+            rel={"noopener noreferrer"}
+          >
+            {"Visit live website ↗"}
+          </a>
+          <Link to={"/projects"}>{"Back to projects"}</Link>
+        </div>
+      </section>
+    </>
+  );
+}
+
+function HallaniyatIslandCaseStudy() {
+  return (
+    <>
+      <motion.section
+        className={"wrap page-intro"}
+        id={"home"}
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.55, ease: "easeOut" }}
+      >
+        <Link className={"crumb"} to={"/projects"}>
+          {"Home / Projects / Hallaniyat Island"}
+        </Link>
+        <div className={"eyebrow"}>
+          <span className={"index"}>{"SVX"}</span>
+          <span className={"mini-line"}></span>
+          {"WEB APPLICATION / CLIENT PROJECT"}
+        </div>
+        <h1>
+          {"Hallaniyat Island"}
+          <span className={"lime-dot"}>{"."}</span>
+        </h1>
+        <p>
+          {
+            "A digital experience and operational platform for a diving company in Oman, bringing activity discovery and registration workflows together."
+          }
+        </p>
+      </motion.section>
+
+      <section className={"section wrap case-study"}>
+        <div className={"case-meta"}>
+          <span>{"Client: Hallaniyat Island"}</span>
+          <span>{"Category: Website & Admin Dashboard"}</span>
+          <span>{"Location: Oman"}</span>
+        </div>
+
+        <figure style={{ margin: 0, width: "100%" }}>
+          <img
+            src={"/projects/hallaniyat-island/Hero.jpg"}
+            alt={"Hallaniyat Island website homepage"}
+            style={{
+              display: "block",
+              width: "100%",
+              height: "auto",
+              borderRadius: "16px",
+            }}
+          />
+        </figure>
+
+        <article>
+          <span className={"mono"}>{"01"}</span>
+          <div>
+            <h2>{"Project overview"}</h2>
+            <p>
+              {
+                "Hallaniyat Island is a diving company in Oman offering sea experiences including diving, snorkeling and yacht activities. The project combines a public-facing website with an administrative dashboard to support activity enquiries and registration management."
+              }
+            </p>
+          </div>
+        </article>
+        <article>
+          <span className={"mono"}>{"02"}</span>
+          <div>
+            <h2>{"The challenge"}</h2>
+            <p>
+              {
+                "The business needed a clear way to present its experiences online and a more organized workflow for reviewing registrations and managing activity requests."
+              }
+            </p>
+          </div>
+        </article>
+        <article>
+          <span className={"mono"}>{"03"}</span>
+          <div>
+            <h2>{"The solution"}</h2>
+            <p>
+              {
+                "We built a responsive website for visitors and an admin dashboard for the team. The platform connects registration forms and operational records with a database and Google Sheets."
+              }
+            </p>
+          </div>
+        </article>
+        <article>
+          <span className={"mono"}>{"04"}</span>
+          <div>
+            <h2>{"Key features"}</h2>
+            <ul>
+              <li>
+                {
+                  "Activity presentation for diving, snorkeling and yacht experiences."
+                }
+              </li>
+              <li>{"Online registration forms for visitors."}</li>
+              <li>
+                {"Admin dashboard for reviewing submitted registrations."}
+              </li>
+              <li>{"Accept and reject actions for registration requests."}</li>
+              <li>{"Printable registration form for operational use."}</li>
+              <li>
+                {
+                  "Database and Google Sheets integration for record management."
+                }
+              </li>
+            </ul>
+          </div>
+        </article>
+        <article>
+          <span className={"mono"}>{"05"}</span>
+          <div>
+            <h2>{"Technology & implementation"}</h2>
+            <p>
+              {
+                "The application uses React on the frontend, Node.js on the backend and Supabase for database services. Google Sheets is also integrated into the registration workflow."
+              }
+            </p>
+          </div>
+        </article>
+        <article>
+          <span className={"mono"}>{"06"}</span>
+          <div>
+            <h2>{"Visual showcase"}</h2>
+            <p>
+              {
+                "Selected views from the public website, activity presentation, visitor registration workflow and administrative dashboard."
+              }
+            </p>
+          </div>
+        </article>
+
+        <div className={"gallery"}>
+          <img
+            src={"/projects/hallaniyat-island/Activities.jpg"}
+            alt={"Hallaniyat Island activities section"}
+            loading={"lazy"}
+          />
+          <img
+            src={"/projects/hallaniyat-island/adminDashboard.jpg"}
+            alt={
+              "Hallaniyat Island admin dashboard with personal information redacted"
+            }
+            loading={"lazy"}
+          />
+          <img
+            src={"/projects/hallaniyat-island/snorkelingform.jpg"}
+            alt={"Hallaniyat Island snorkeling registration form"}
+            loading={"lazy"}
+          />
+          <img
+            src={"/projects/hallaniyat-island/snorkellingmedicalQ.jpg"}
+            alt={
+              "Hallaniyat Island snorkeling medical questionnaire with personal information redacted"
+            }
+            loading={"lazy"}
+          />
+          <img
+            src={"/projects/hallaniyat-island/footer.jpg"}
+            alt={"Hallaniyat Island website footer"}
+            loading={"lazy"}
+          />
+        </div>
+
+        <article>
+          <span className={"mono"}>{"07"}</span>
+          <div>
+            <h2>{"Project outcome"}</h2>
+            <p>
+              {
+                "The delivered platform gives the company a public website for its activities and a centralized interface for handling registration requests. No performance or business-impact metrics have been provided."
+              }
+            </p>
+          </div>
+        </article>
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            gap: "20px",
+            alignItems: "center",
+          }}
+        >
+          <a
+            href={"https://hallaniyat-island.vercel.app/"}
+            target={"_blank"}
+            rel={"noopener noreferrer"}
+          >
+            {"Visit live website ↗"}
+          </a>
+          <Link to={"/projects"}>{"Back to projects"}</Link>
+        </div>
+      </section>
+    </>
+  );
+}
+
 export const routeTitles: Record<string, string> = {
   "/": "We engineer digital solutions that move businesses forward.",
   "/about": "Engineering with purpose .",
@@ -1743,6 +2074,8 @@ export const routeTitles: Record<string, string> = {
   "/privacy": "Privacy Policy .",
   "/terms": "Terms of Service .",
   "/projects/case-study-template": "How a case study is structured .",
+  "/projects/fluenzy-academy": "Fluenzy Academy .",
+  "/projects/hallaniyat-island": "Hallaniyat Island .",
   "/services/web-development": "Web Development .",
   "/services/ai-automation": "AI & Intelligent Automation .",
   "/services/data-analytics": "Data Analytics & Business Intelligence .",
@@ -1814,6 +2147,18 @@ export const routes: Record<string, () => ReactNode> = {
     <>
       <Section27 />
       <Section28 />
+      <Section17 />
+    </>
+  ),
+  "/projects/fluenzy-academy": () => (
+    <>
+      <FluenzyAcademyCaseStudy />
+      <Section17 />
+    </>
+  ),
+  "/projects/hallaniyat-island": () => (
+    <>
+      <HallaniyatIslandCaseStudy />
       <Section17 />
     </>
   ),
