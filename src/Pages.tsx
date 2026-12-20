@@ -1037,17 +1037,17 @@ function Section20() {
         {"Home / PORTFOLIO"}
       </Link>
       <div className={"eyebrow"}>
-        <span className={"index"}>{"SVX"}</span>
-        <span className={"mini-line"}></span>
+        {/* <span className={"index"}>{"SVX"}</span>
+        <span className={"mini-line"}></span> */}
         {"PORTFOLIO"}
       </div>
       <h1>
-        {"Work with a purpose"}
+        {"Our work, in practice"}
         <span className={"lime-dot"}>{"."}</span>
       </h1>
       <p>
         {
-          "Real business challenges. Thoughtful engineering. Documented outcomes."
+          "Explore real client projects and independently developed concepts that demonstrate our approach to design, engineering and digital problem-solving."
         }
       </p>
     </motion.section>
