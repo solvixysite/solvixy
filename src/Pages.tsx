@@ -10,6 +10,7 @@ import {
 } from "./Interactive";
 
 import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 
 export function Footer() {
@@ -289,10 +290,13 @@ function ProjectCards() {
           />
         </div>
         <div className={"project-copy"}>
+          <div className={"project-title"}>
+            <h3>{"Fluenzy Academy"}</h3>
+            <span className={"project-badge"}>{"CLIENT PROJECT"}</span>
+          </div>
           <span className={"mono muted"}>
             {"WEB DEVELOPMENT / LANDING PAGE"}
           </span>
-          <h3>{"Fluenzy Academy"}</h3>
           <p>
             {
               "A professional digital presence for an English language academy in Alexandria, showcasing courses, student offers and enquiry options."
@@ -315,10 +319,13 @@ function ProjectCards() {
           />
         </div>
         <div className={"project-copy"}>
+          <div className={"project-title"}>
+            <h3>{"Hallaniyat Island"}</h3>
+            <span className={"project-badge"}>{"CLIENT PROJECT"}</span>
+          </div>
           <span className={"mono muted"}>
             {"WEB APPLICATION / ADMIN DASHBOARD"}
           </span>
-          <h3>{"Hallaniyat Island"}</h3>
           <p>
             {
               "A website and registration management platform for a diving company in Oman, combining activity discovery with operational workflows."
@@ -1061,20 +1068,18 @@ function Section21() {
         <div className={"split-heading"}>
           <div className={"section-heading"}>
             <div className={"eyebrow"}>
-              <span className={"index"}>{"03"}</span>
+              <span className={"index"}>{"04"}</span>
               <span className={"mini-line"}></span>
-              {"SELECTED WORK"}
+              {"01 / CLIENT PROJECTS"}
             </div>
-            <h2>{"Built to solve real problems."}</h2>
+            <h3>{"Real projects. Real business needs."}</h3>
             <p>
               {
-                "A closer look at how business challenges become engineered solutions."
+                "Explore digital solutions developed for real businesses, from initial requirements to implemented products."
               }
             </p>
           </div>
-          <span className={"mono dark-muted"}>
-            {"PROBLEM → SOLUTION → IMPACT"}
-          </span>
+          <span className={"mono dark-muted"}>{"REAL CLIENT WORK"}</span>
         </div>
         <ProjectCards />
       </div>
@@ -1684,6 +1689,127 @@ function Section34() {
   );
 }
 
+type CaseStudyGalleryImage = {
+  src: string;
+  alt: string;
+};
+
+function CaseStudyGallery({ images }: { images: CaseStudyGalleryImage[] }) {
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (activeIndex === null) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setActiveIndex(null);
+      }
+
+      if (event.key === "ArrowRight") {
+        setActiveIndex((current) =>
+          current === null ? null : (current + 1) % images.length,
+        );
+      }
+
+      if (event.key === "ArrowLeft") {
+        setActiveIndex((current) =>
+          current === null
+            ? null
+            : (current - 1 + images.length) % images.length,
+        );
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [activeIndex, images.length]);
+
+  function closeLightbox() {
+    setActiveIndex(null);
+  }
+
+  return (
+    <>
+      <div className={"gallery"}>
+        {images.map((image, index) => (
+          <button
+            key={image.src}
+            type={"button"}
+            className={"gallery-item"}
+            onClick={() => setActiveIndex(index)}
+            aria-label={`Open image ${index + 1}: ${image.alt}`}
+          >
+            <img src={image.src} alt={image.alt} loading={"lazy"} />
+          </button>
+        ))}
+      </div>
+
+      {activeIndex !== null && (
+        <div
+          className={"lightbox-backdrop"}
+          role={"dialog"}
+          aria-modal={"true"}
+          aria-label={"Image gallery"}
+          onClick={closeLightbox}
+        >
+          <button
+            type={"button"}
+            className={"lightbox-close"}
+            aria-label={"Close image"}
+            onClick={(event) => {
+              event.stopPropagation();
+              closeLightbox();
+            }}
+          >
+            {"×"}
+          </button>
+
+          <button
+            type={"button"}
+            className={"lightbox-nav lightbox-prev"}
+            aria-label={"Previous image"}
+            onClick={(event) => {
+              event.stopPropagation();
+              setActiveIndex((activeIndex - 1 + images.length) % images.length);
+            }}
+          >
+            {"‹"}
+          </button>
+
+          <img
+            className={"lightbox-image"}
+            src={images[activeIndex].src}
+            alt={images[activeIndex].alt}
+            onClick={(event) => event.stopPropagation()}
+          />
+
+          <button
+            type={"button"}
+            className={"lightbox-nav lightbox-next"}
+            aria-label={"Next image"}
+            onClick={(event) => {
+              event.stopPropagation();
+              setActiveIndex((activeIndex + 1) % images.length);
+            }}
+          >
+            {"›"}
+          </button>
+
+          <span className={"lightbox-counter"}>
+            {`${activeIndex + 1} / ${images.length}`}
+          </span>
+        </div>
+      )}
+    </>
+  );
+}
 function FluenzyAcademyCaseStudy() {
   return (
     <>
@@ -1816,28 +1942,26 @@ function FluenzyAcademyCaseStudy() {
             </p>
           </div>
         </article>
-        <div className={"gallery"}>
-          <img
-            src={"/projects/fluenzy-academy/whyfluenzy-laptop.jpeg"}
-            alt={"Why Fluenzy section"}
-            loading={"lazy"}
-          />
-          <img
-            src={"/projects/fluenzy-academy/courses-laptop.jpeg"}
-            alt={"Fluenzy Academy courses section"}
-            loading={"lazy"}
-          />
-          <img
-            src={"/projects/fluenzy-academy/studentoffer-laptop.jpeg"}
-            alt={"Fluenzy Academy student offers"}
-            loading={"lazy"}
-          />
-          <img
-            src={"/projects/fluenzy-academy/contact-laptop.jpeg"}
-            alt={"Fluenzy Academy contact section"}
-            loading={"lazy"}
-          />
-        </div>
+        <CaseStudyGallery
+          images={[
+            {
+              src: "/projects/fluenzy-academy/whyfluenzy-laptop.jpeg",
+              alt: "Why Fluenzy section",
+            },
+            {
+              src: "/projects/fluenzy-academy/courses-laptop.jpeg",
+              alt: "Fluenzy Academy courses section",
+            },
+            {
+              src: "/projects/fluenzy-academy/studentoffer-laptop.jpeg",
+              alt: "Fluenzy Academy student offers",
+            },
+            {
+              src: "/projects/fluenzy-academy/contact-laptop.jpeg",
+              alt: "Fluenzy Academy contact section",
+            },
+          ]}
+        />
         <article>
           <span className={"mono"}>{"07"}</span>
           <div>
@@ -2000,38 +2124,30 @@ function HallaniyatIslandCaseStudy() {
           </div>
         </article>
 
-        <div className={"gallery"}>
-          <img
-            src={"/projects/hallaniyat-island/Activities.jpg"}
-            alt={"Hallaniyat Island activities section"}
-            loading={"lazy"}
-          />
-          <img
-            src={"/projects/hallaniyat-island/adminDashboard.jpg"}
-            alt={
-              "Hallaniyat Island admin dashboard with personal information redacted"
-            }
-            loading={"lazy"}
-          />
-          <img
-            src={"/projects/hallaniyat-island/snorkelingform.jpg"}
-            alt={"Hallaniyat Island snorkeling registration form"}
-            loading={"lazy"}
-          />
-          <img
-            src={"/projects/hallaniyat-island/snorkellingmedicalQ.jpg"}
-            alt={
-              "Hallaniyat Island snorkeling medical questionnaire with personal information redacted"
-            }
-            loading={"lazy"}
-          />
-          <img
-            src={"/projects/hallaniyat-island/footer.jpg"}
-            alt={"Hallaniyat Island website footer"}
-            loading={"lazy"}
-          />
-        </div>
-
+        <CaseStudyGallery
+          images={[
+            {
+              src: "/projects/hallaniyat-island/Activities.jpg",
+              alt: "Hallaniyat Island activities section",
+            },
+            {
+              src: "/projects/hallaniyat-island/adminDashboard.jpg",
+              alt: "Hallaniyat Island admin dashboard with personal information redacted",
+            },
+            {
+              src: "/projects/hallaniyat-island/snorkelingform.jpg",
+              alt: "Hallaniyat Island snorkeling registration form",
+            },
+            {
+              src: "/projects/hallaniyat-island/snorkellingmedicalQ.jpg",
+              alt: "Hallaniyat Island snorkeling medical questionnaire with personal information redacted",
+            },
+            {
+              src: "/projects/hallaniyat-island/footer.jpg",
+              alt: "Hallaniyat Island website footer",
+            },
+          ]}
+        />
         <article>
           <span className={"mono"}>{"07"}</span>
           <div>
