@@ -2,6 +2,7 @@ import { useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { services } from "./data";
 import { Link } from "react-router-dom";
+import { ChristmasDecorations } from "./ChristmasDecorations";
 
 const MotionLink = motion.create(Link);
 
@@ -58,6 +59,7 @@ export function StudioHero() {
 
   return (
     <section className="v5-hero" id="home">
+      <ChristmasDecorations />
       <div className="wrap">
         <div className="v5-hero-inner">
           <motion.div

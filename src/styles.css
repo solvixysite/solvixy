@@ -4114,3 +4114,231 @@ h3 {
   direction: rtl;
   text-align: right;
 }
+
+/* Solvixy Winter / Christmas Edition */
+.solvixy-winter .v5-hero {
+  background:
+    radial-gradient(
+      ellipse at 86% 13%,
+      rgba(163, 230, 53, 0.1),
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse at 12% 90%,
+      rgba(212, 175, 102, 0.08),
+      transparent 42%
+    ),
+    var(--canvas);
+}
+
+.solvixy-winter .v5-hero:before {
+  border-color: rgba(212, 175, 102, 0.2);
+}
+
+.solvixy-winter .v5-overline i {
+  background: #c6a66b;
+  box-shadow: 0 0 0 4px rgba(198, 166, 107, 0.14);
+}
+
+.solvixy-winter .v5-hero-footer {
+  border-color: rgba(198, 166, 107, 0.28);
+}
+
+.solvixy-winter .v5-scroll-dot {
+  border-color: rgba(198, 166, 107, 0.55);
+}
+
+.solvixy-winter .v5-scroll-dot:after {
+  background: #c6a66b;
+}
+
+.solvixy-winter .v5-hero {
+  isolation: isolate;
+}
+
+.solvixy-winter .v5-hero-inner,
+.solvixy-winter .v5-hero-footer {
+  position: relative;
+  z-index: 1;
+}
+
+.solvixy-winter .winter-hero-art {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.solvixy-winter .winter-hero-art svg {
+  position: absolute;
+  overflow: visible;
+}
+
+.solvixy-winter .winter-bauble {
+  top: 0;
+  width: 42px;
+  height: auto;
+}
+
+.solvixy-winter .winter-bauble-one {
+  left: 11%;
+}
+
+.solvixy-winter .winter-bauble-two {
+  left: 48%;
+  width: 38px;
+}
+
+.solvixy-winter .winter-bauble-three {
+  right: 10%;
+}
+
+.solvixy-winter .winter-string {
+  fill: none;
+  stroke: #b58a4c;
+  stroke-width: 1.5;
+}
+
+.solvixy-winter .winter-gold-fill {
+  fill: #c6a66b;
+}
+
+.solvixy-winter .winter-red-fill {
+  fill: #a84e4b;
+}
+
+.solvixy-winter .winter-lime-fill {
+  fill: var(--v5-lime);
+}
+
+.solvixy-winter .winter-cream-fill {
+  fill: #f0dfbd;
+}
+
+.solvixy-winter .winter-bauble-shine {
+  fill: none;
+  stroke: #fff8e9;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  opacity: 0.9;
+}
+
+.solvixy-winter .winter-bauble-detail {
+  fill: none;
+  stroke: #f0dfbd;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  opacity: 0.8;
+}
+
+.solvixy-winter .winter-tree {
+  width: 100px;
+  left: 8px;
+  bottom: 48px;
+}
+
+.solvixy-winter .winter-evergreen-fill {
+  fill: #285845;
+  stroke: #1d4738;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.solvixy-winter .winter-wood-fill {
+  fill: #987044;
+}
+
+.solvixy-winter .winter-garland {
+  fill: none;
+  stroke: #c6a66b;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.solvixy-winter .winter-ground {
+  fill: none;
+  stroke: #c6a66b;
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0.75;
+}
+
+.solvixy-winter .winter-reindeer {
+  width: 106px;
+  right: 20px;
+  bottom: 48px;
+}
+
+.solvixy-winter .winter-antlers,
+.solvixy-winter .winter-legs,
+.solvixy-winter .winter-tail {
+  fill: none;
+  stroke: #b58a4c;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.solvixy-winter .winter-reindeer-fill {
+  fill: #9a6848;
+  stroke: #704a37;
+  stroke-width: 2;
+}
+
+.solvixy-winter .winter-muzzle {
+  fill: #d9b58e;
+  stroke: #704a37;
+  stroke-width: 2;
+}
+
+.solvixy-winter .winter-nose {
+  fill: #a84e4b;
+}
+
+.solvixy-winter .winter-eye {
+  fill: #241f1a;
+}
+
+.solvixy-winter .winter-scarf {
+  fill: none;
+  stroke: #a84e4b;
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+
+.solvixy-winter .winter-scarf-tail {
+  fill: #a84e4b;
+  stroke: #843d3b;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 760px) {
+  .solvixy-winter .winter-bauble {
+    top: -48px;
+  }
+
+  .solvixy-winter .winter-tree,
+  .solvixy-winter .winter-reindeer {
+    display: none;
+  }
+
+  .solvixy-winter .winter-bauble-one {
+    left: 7%;
+  }
+
+  .solvixy-winter .winter-bauble-two {
+    display: none;
+  }
+
+  .solvixy-winter .winter-bauble-three {
+    right: 7%;
+  }
+}
+
+@media (max-width: 380px) {
+  .solvixy-winter .winter-bauble {
+    width: 34px;
+  }
+}
