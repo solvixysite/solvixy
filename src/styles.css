@@ -3674,68 +3674,107 @@ h3 {
     font-size: 17px;
   }
 }
+
 @media (max-width: 760px) {
   .v5-hero-inner {
     grid-template-columns: 1fr;
     gap: 32px;
   }
+
   .v5-hero {
     padding-top: 40px;
   }
+
   .v5-headline {
-    font-size: clamp(53px, 11vw, 82px);
+    font-size: clamp(42px, 10vw, 72px);
     margin-top: 20px;
+    line-height: 0.98;
   }
+
   .v5-demo {
-    height: 320px;
+    height: auto;
+    min-height: 320px;
   }
+
   .v5-hero-footer {
     margin-top: 24px;
   }
+
   .v5-hero-footer > span {
     display: none;
   }
+
   .v5-note {
     margin-top: 19px;
   }
+
   .v5-studio {
     max-width: 620px;
     width: 100%;
     margin: auto;
   }
+
   .v5-mini-copy b {
     font-size: 28px;
   }
 }
+
+
 @media (max-width: 380px) {
   .v5-demo {
-    height: 306px;
+    min-height: 306px;
   }
+
+  .v5-headline {
+    font-size: clamp(39px, 10.5vw, 46px);
+  }
+
+  .v5-studio-top {
+    gap: 6px;
+  }
+
+  .v5-studio-brand {
+    font-size: 10px;
+    gap: 6px;
+  }
+
+  .v5-studio-top > span {
+    font-size: 8px;
+  }
+
   .v5-mini-copy b {
     font-size: 20px;
   }
+
   .v5-phone {
     padding-inline: 5px;
   }
+
   .v5-phone b {
     font-size: 11px;
   }
+
   .v5-kpis {
     gap: 4px;
   }
+
   .v5-kpis > div {
     padding: 8px 5px;
   }
+
   .v5-tab {
     font-size: 11px;
   }
+
   .v5-demo h3 {
     font-size: 16px;
   }
+
   .v5-demo-badge {
     font-size: 8px;
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
   .v5-hero *,
   .v5-service-visual * {
