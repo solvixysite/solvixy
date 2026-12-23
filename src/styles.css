@@ -3932,3 +3932,146 @@ h3 {
     font-size: 12px;
   }
 }
+
+/* Legal documents */
+.legal-heading-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.legal-language-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.legal-language-switch button {
+  border: 0;
+  padding: 5px 3px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  transition: color 0.2s ease;
+}
+
+.legal-language-switch button.active,
+.legal-language-switch button:hover {
+  color: var(--accent-text);
+}
+
+.legal-document {
+  max-width: 950px;
+}
+
+.legal-updated {
+  margin-bottom: 35px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.legal-document article {
+  padding-bottom: 30px;
+  margin-bottom: 30px;
+  border-bottom: 1px solid var(--line);
+}
+
+.legal-document article:last-child {
+  border-bottom: 0;
+}
+
+.legal-document h2 {
+  font-size: 23px;
+  margin-bottom: 15px;
+}
+
+.legal-document p,
+.legal-document li {
+  max-width: 850px;
+  color: var(--secondary);
+  font-size: 15px;
+  line-height: 1.95;
+}
+
+.legal-document p + p {
+  margin-top: 12px;
+}
+
+.legal-document ul {
+  padding-inline-start: 25px;
+  margin-block: 15px;
+}
+
+.legal-document li {
+  padding-inline-start: 5px;
+  margin-bottom: 9px;
+}
+
+.legal-document strong {
+  color: var(--text);
+}
+
+.legal-document a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.legal-document[dir="rtl"] {
+  text-align: right;
+  font-family: Arial, Tahoma, sans-serif;
+}
+
+.legal-document[dir="rtl"] ul {
+  padding-right: 25px;
+  padding-left: 0;
+}
+
+@media (max-width: 600px) {
+  .legal-heading-row {
+    align-items: flex-start;
+  }
+
+  .legal-document h2 {
+    font-size: 20px;
+  }
+
+  .legal-document p,
+  .legal-document li {
+    font-size: 14px;
+  }
+}
+
+.page-intro[dir="rtl"] {
+  text-align: right;
+}
+
+.page-intro[dir="rtl"] .legal-heading-row {
+  direction: rtl;
+}
+
+.page-intro[dir="rtl"] .eyebrow {
+  direction: rtl;
+  justify-content: flex-start;
+}
+
+.page-intro[dir="rtl"] p {
+  text-align: right;
+  margin-inline-start: 0;
+  margin-inline-end: auto;
+}
+
+.page-intro[dir="rtl"] .crumb {
+  direction: rtl;
+  text-align: right;
+}

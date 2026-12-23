@@ -363,10 +363,11 @@ export function Discovery() {
     </div>
   );
 }
+
 export function ContactForm() {
   const { brief } = useContext(BriefContext);
-  const [status, setStatus] = useState("");
   const form = useRef<HTMLFormElement>(null);
+
   const makeBrief = () => {
     const fd = new FormData(form.current!);
     return ["name", "email", "company", "service", "budget", "description"]
@@ -391,19 +392,7 @@ Please let me know the next steps.`;
 
     window.location.assign(whatsappUrl);
   }
-  async function copy() {
-    if (!form.current?.reportValidity()) return;
-    try {
-      await navigator.clipboard.writeText(makeBrief());
-      setStatus(
-        "Brief copied. You can paste it into your preferred SOLVIXY social channel.",
-      );
-    } catch {
-      setStatus(
-        "Clipboard unavailable. You can select and copy your details manually.",
-      );
-    }
-  }
+
   return (
     <form
       className="contact-form"
@@ -415,12 +404,14 @@ Please let me know the next steps.`;
         <h3>Tell us about your project</h3>
         <span className="mono">/ PROJECT BRIEF</span>
       </div>
+
       {brief && (
         <div className="prefill-notice">
           Your project discovery choices have been added to the brief. You can
           edit them before continuing.
         </div>
       )}
+
       <div className="form-row">
         <label>
           Full name *
@@ -432,18 +423,19 @@ Please let me know the next steps.`;
             required
           />
         </label>
+
         <label>
-          Business email *
+          Business email
           <input
             name="email"
             type="email"
             autoComplete="email"
             maxLength={254}
             placeholder="you@company.com"
-            required
           />
         </label>
       </div>
+
       <div className="form-row">
         <label>
           Company name
@@ -454,6 +446,7 @@ Please let me know the next steps.`;
             placeholder="Company or organization"
           />
         </label>
+
         <label>
           Service required *
           <select name="service" defaultValue={brief?.service || ""} required>
@@ -467,6 +460,7 @@ Please let me know the next steps.`;
           </select>
         </label>
       </div>
+
       <label>
         Project budget (optional)
         <input
@@ -475,6 +469,7 @@ Please let me know the next steps.`;
           placeholder="Range and currency, if known"
         />
       </label>
+
       <label>
         Project description
         <textarea
@@ -484,28 +479,24 @@ Please let me know the next steps.`;
           maxLength={5000}
           placeholder="The problem, goals, and anything we should know…"
           rows={4}
-          //   required
         />
       </label>
+
       <p className="form-note">
         Your details will be prepared in a WhatsApp message. Nothing is sent
         until you press Send in WhatsApp.{" "}
         <Link to="/privacy">Privacy information.</Link>
       </p>
+
       <div className="brief-actions">
         <button type="submit" className="button primary">
           Continue to WhatsApp <Arrow />
         </button>
-        <button type="button" className="button secondary" onClick={copy}>
-          Copy brief
-        </button>
       </div>
-      <p className="form-status" role="status" aria-live="polite">
-        {status}
-      </p>
     </form>
   );
 }
+
 export function FAQ() {
   const [open, setOpen] = useState<number | null>(null);
   const id = useId();

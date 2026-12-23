@@ -674,12 +674,12 @@ function Section13() {
       transition={{ duration: 0.55, ease: "easeOut" }}
     >
       <Link className={"crumb"} to={"/"}>
-        {"Home / ABOUT US"}
+        {"Home / About Us"}
       </Link>
       <div className={"eyebrow"}>
-        <span className={"index"}>{"SVX"}</span>
+        {/* <span className={"index"}>{"SVX"}</span> */}
         <span className={"mini-line"}></span>
-        {"ABOUT US"}
+        {"About Us"}
       </div>
       <h1>
         {"Engineering with purpose"}
@@ -715,19 +715,18 @@ function Section14() {
           </p>
           <div className={"metric-grid"}>
             <div className={"metric"}>
-              <strong>{"—"}</strong>
+              <strong>{"5+"}</strong>
               <span>{"Completed projects"}</span>
-              <small>{"Count pending"}</small>
             </div>
+
             <div className={"metric"}>
-              <strong>{"—"}</strong>
-              <span>{"Clients"}</span>
-              <small>{"Count pending"}</small>
+              <strong>{"2"}</strong>
+              <span>{"Client projects"}</span>
             </div>
+
             <div className={"metric"}>
-              <strong>{"—"}</strong>
+              <strong>{"3"}</strong>
               <span>{"Technical disciplines"}</span>
-              <small>{"Count pending"}</small>
             </div>
           </div>
         </div>
@@ -1118,223 +1117,1270 @@ function Section22() {
 }
 
 function Section23() {
+  const [language, setLanguage] = useState<"en" | "ar">(() => {
+    try {
+      return localStorage.getItem("solvixy-privacy-language") === "ar"
+        ? "ar"
+        : "en";
+    } catch {
+      return "en";
+    }
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem("solvixy-privacy-language", language);
+    } catch {
+      // Language preference remains available for the current session.
+    }
+  }, [language]);
+
+  const isArabic = language === "ar";
+
   return (
-    <motion.section
-      className={"wrap page-intro"}
-      id={"home"}
-      initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.55, ease: "easeOut" }}
-    >
-      <Link className={"crumb"} to={"/"}>
-        {"Home / LEGAL"}
-      </Link>
-      <div className={"eyebrow"}>
-        <span className={"index"}>{"SVX"}</span>
-        <span className={"mini-line"}></span>
-        {"LEGAL"}
-      </div>
-      <h1>
-        {"Privacy Policy"}
-        <span className={"lime-dot"}>{"."}</span>
-      </h1>
-      <p>
-        {"Draft page — official company legal text and approval are pending."}
-      </p>
-    </motion.section>
+    <>
+      <motion.section
+        className={"wrap page-intro"}
+        id={"home"}
+        dir={isArabic ? "rtl" : "ltr"}
+        lang={language}
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.55, ease: "easeOut" }}
+      >
+        <Link className={"crumb"} to={"/"}>
+          {isArabic ? "الرئيسية / الشؤون القانونية" : "Home / LEGAL"}
+        </Link>
+
+        <div className={"eyebrow"}>
+          <span className={"index"}>{"SVX"}</span>
+          <span className={"mini-line"}></span>
+          {"LEGAL"}
+        </div>
+
+        <div className={"legal-heading-row"}>
+          <h1>
+            {isArabic ? "سياسة الخصوصية" : "Privacy Policy"}
+            <span className={"lime-dot"}>{"."}</span>
+          </h1>
+
+          <div
+            className={"legal-language-switch"}
+            aria-label="Document language"
+            dir="ltr"
+          >
+            <button
+              type="button"
+              className={language === "en" ? "active" : ""}
+              onClick={() => setLanguage("en")}
+              aria-pressed={language === "en"}
+            >
+              EN
+            </button>
+            <span>{"|"}</span>
+            <button
+              type="button"
+              className={language === "ar" ? "active" : ""}
+              onClick={() => setLanguage("ar")}
+              aria-pressed={language === "ar"}
+            >
+              AR
+            </button>
+          </div>
+        </div>
+
+        <p>
+          {isArabic
+            ? "توضح هذه السياسة كيفية تعامل Solvixy مع البيانات الشخصية عند استخدام موقعنا أو التواصل معنا بشأن خدماتنا."
+            : "This policy explains how Solvixy handles personal data when you visit our website or contact us about our services."}
+        </p>
+      </motion.section>
+
+      <section
+        className={"wrap section legal legal-document"}
+        dir={isArabic ? "rtl" : "ltr"}
+        lang={language}
+      >
+        <div className={"legal-updated"}>
+          {isArabic ? "آخر تحديث: ديسمبر 2026" : "Last updated: December 2026"}
+        </div>
+
+        {isArabic ? (
+          <>
+            <article>
+              <h2>1. مقدمة ونطاق السياسة</h2>
+              <p>
+                في SOLVIXY، نحرص على التعامل بمسؤولية وشفافية مع البيانات
+                الشخصية التي قد تشاركها معنا عند زيارة موقعنا الإلكتروني أو
+                التواصل معنا بشأن خدماتنا.
+              </p>
+              <p>
+                توضح هذه السياسة أنواع البيانات التي قد نتلقاها، وكيفية
+                استخدامها ومشاركتها والاحتفاظ بها، وحقوقك المتعلقة بها. ويُراعى
+                في ذلك قانون حماية البيانات الشخصية المصري رقم 151 لسنة 2020
+                واللوائح والقرارات المعمول بها.
+              </p>
+              <p>
+                لا يعني استخدام الموقع وحده موافقتك على معالجة غير ضرورية
+                للبيانات. وعندما تتطلب المعالجة موافقة مستقلة، سنطلبها بالطريقة
+                المناسبة.
+              </p>
+            </article>
+
+            <article>
+              <h2>2. البيانات التي نتعامل معها</h2>
+              <p>قد نتلقى الفئات التالية من البيانات بحسب طريقة تواصلك معنا:</p>
+              <ul>
+                <li>
+                  <strong>بيانات التواصل:</strong> الاسم، والبريد الإلكتروني،
+                  ورقم الهاتف، واسم الشركة أو المنشأة، والمسمى الوظيفي إذا
+                  قدمتها طواعيةً.
+                </li>
+                <li>
+                  <strong>بيانات الاستفسارات والمشاريع:</strong> وصف المشروع،
+                  والمتطلبات الفنية، والميزانية التقديرية إن ذكرتها، وأي ملفات
+                  أو مستندات تختار مشاركتها معنا.
+                </li>
+                <li>
+                  <strong>البيانات التقنية الأساسية:</strong> قد يتلقى مزود
+                  الاستضافة أو البنية التحتية بيانات تقنية ضرورية لتوصيل الموقع
+                  وتشغيله، مثل عنوان IP ومعلومات الطلب والمتصفح، وفقًا لما توفره
+                  إعدادات الخدمة المستخدمة.
+                </li>
+              </ul>
+              <p>
+                لا نطلب من خلال الموقع بيانات شخصية حساسة أو بيانات صحية أو
+                مالية. يُرجى عدم إرسال هذه البيانات إلينا إلا إذا كانت ضرورية
+                لمشروع محدد وتم الاتفاق على وسيلة مناسبة وآمنة للتعامل معها.
+              </p>
+            </article>
+
+            <article>
+              <h2>3. كيفية استخدام البيانات</h2>
+              <p>قد نستخدم البيانات التي تقدمها للأغراض التالية:</p>
+              <ul>
+                <li>الرد على الاستفسارات وطلبات التواصل.</li>
+                <li>فهم متطلبات المشاريع وإعداد عروض الأسعار والمقترحات.</li>
+                <li>التواصل بشأن المشاريع والخدمات التي طلبتها.</li>
+                <li>تنسيق تنفيذ الخدمات والدعم المتفق عليه مع العملاء.</li>
+                <li>حماية الموقع والتعامل مع الأعطال أو إساءة الاستخدام.</li>
+                <li>الوفاء بالالتزامات القانونية عند انطباقها.</li>
+              </ul>
+              <p>
+                لا نبيع بياناتك الشخصية أو نؤجرها أو نتاجر بها. ولا نستخدم
+                بيانات التواصل لإرسال رسائل تسويقية غير مطلوبة.
+              </p>
+            </article>
+
+            <article>
+              <h2>4. نموذج التواصل وWhatsApp</h2>
+              <p>
+                نموذج التواصل الموجود على الموقع لا يرسل بياناتك تلقائيًا إلى
+                خادم أو قاعدة بيانات تابعة لنا. عند استخدامه، يتم تجهيز رسالة
+                بناءً على المعلومات التي أدخلتها، ثم توجيهك إلى WhatsApp لإكمال
+                عملية التواصل.
+              </p>
+              <p>
+                لا تتم مشاركة الرسالة عبر WhatsApp إلا بعد مراجعتك لها وضغطك على
+                زر الإرسال داخل التطبيق أو الموقع. وتخضع أي بيانات ترسلها بعد
+                ذلك لسياسات وشروط WhatsApp والجهة المشغلة للخدمة.
+              </p>
+              <p>
+                يُرجى مراجعة سياسة الخصوصية الخاصة بـWhatsApp قبل إرسال أي
+                معلومات من خلاله.
+              </p>
+            </article>
+
+            <article>
+              <h2>5. ملفات تعريف الارتباط والتخزين المحلي</h2>
+              <p>
+                لا نستخدم حاليًا أدوات تحليل سلوكي أو إعلانات أو تقنيات تتبع
+                لأغراض إنشاء ملفات تعريف للزوار.
+              </p>
+              <p>
+                يستخدم الموقع التخزين المحلي في متصفحك (localStorage) لحفظ
+                اختيارك بين الوضع الداكن والوضع الفاتح، حتى يظل اختيارك متاحًا
+                عند زيارتك مرة أخرى. هذه الوظيفة مخصصة لتفضيل العرض ولا تُستخدم
+                من جانبنا لتتبع نشاطك عبر المواقع.
+              </p>
+              <p>
+                قد يستخدم مزود الاستضافة تقنيات تشغيلية ضرورية لتقديم الموقع
+                وحمايته وفقًا لشروطه وسياساته.
+              </p>
+            </article>
+
+            <article>
+              <h2>6. مشاركة البيانات مع أطراف أخرى</h2>
+              <p>
+                لا نشارك البيانات الشخصية إلا بالقدر اللازم لتحقيق الغرض الذي
+                قُدمت من أجله، وقد يشمل ذلك:
+              </p>
+              <ul>
+                <li>مزود استضافة الموقع والبنية التحتية اللازمة لتشغيله.</li>
+                <li>WhatsApp عندما تختار إرسال رسالة من خلاله.</li>
+                <li>
+                  الجهات العامة أو القضائية إذا كان الإفصاح مطلوبًا بموجب
+                  القانون أو أمر صادر من جهة مختصة.
+                </li>
+              </ul>
+              <p>
+                قد تتم معالجة البيانات بواسطة مزودي خدمات خارج مصر وفقًا للبنية
+                التحتية ومواقع خوادمهم وسياساتهم. ويجب مراعاة المتطلبات
+                القانونية واجبة التطبيق عند حدوث أي نقل للبيانات عبر الحدود.
+              </p>
+            </article>
+
+            <article>
+              <h2>7. أمن المعلومات والاحتفاظ بالبيانات</h2>
+              <p>
+                نتعامل مع البيانات بمسؤولية، ونسعى إلى قصر الوصول إليها على
+                الأشخاص الذين يحتاجون إليها لأغراض العمل. ومع ذلك، لا يمكن ضمان
+                أمان أي وسيلة نقل أو تخزين إلكترونية بصورة مطلقة.
+              </p>
+              <p>
+                لا نحتفظ ببيانات التواصل التي تصلنا إلا للمدة اللازمة للرد على
+                الاستفسار أو متابعة المشروع أو الوفاء بالتزام قانوني أو تعاقدي
+                واجب التطبيق. وبعد انتهاء الحاجة إليها، نتخذ خطوات مناسبة لحذفها
+                أو التخلص منها، ما لم يتطلب القانون الاحتفاظ بها.
+              </p>
+            </article>
+
+            <article>
+              <h2>8. حقوقك المتعلقة بالبيانات الشخصية</h2>
+              <p>
+                وفقًا للقانون المصري المعمول به وبحسب انطباقه على المعالجة، قد
+                يكون لك الحق في:
+              </p>
+              <ul>
+                <li>معرفة البيانات الشخصية المتعلقة بك وطلب الوصول إليها.</li>
+                <li>طلب تصحيح البيانات غير الدقيقة أو استكمالها.</li>
+                <li>
+                  طلب محو البيانات أو تقييد معالجتها في الحالات المقررة قانونًا.
+                </li>
+                <li>سحب الموافقة عندما تكون المعالجة قائمة على موافقتك.</li>
+                <li>ممارسة أي حقوق أخرى يقررها القانون واجب التطبيق.</li>
+              </ul>
+              <p>
+                لممارسة هذه الحقوق أو للاستفسار عن بياناتك، يمكنك التواصل معنا
+                عبر البريد الإلكتروني الموضح في نهاية هذه السياسة. وقد نطلب
+                معلومات إضافية معقولة للتحقق من هويتك قبل تنفيذ الطلب.
+              </p>
+            </article>
+
+            <article>
+              <h2>9. خصوصية مشاريع العملاء وعرض الأعمال</h2>
+              <p>
+                قد نرغب في الإشارة إلى المشاريع التي ننفذها ضمن سابقة أعمالنا
+                المهنية. ولا يعني ذلك أن لنا حقًا مطلقًا في نشر معلومات العميل
+                أو بيانات مستخدميه.
+              </p>
+              <p>
+                لا نعرض لقطات شاشة أو تسجيلات أو دراسات حالة تكشف بيانات شخصية
+                أو مالية أو معلومات سرية. ويكون استخدام المواد التي يمكن أن تكشف
+                هوية العميل أو تفاصيل مشروعه خاضعًا لموافقته أو لاتفاق مكتوب بين
+                الطرفين.
+              </p>
+              <p>
+                إذا وُجدت اتفاقية عدم إفصاح (NDA)، فتُراعى أحكامها فيما يتعلق
+                بسرية المشروع واستخدام مواده.
+              </p>
+            </article>
+
+            <article>
+              <h2>10. التعديلات على هذه السياسة</h2>
+              <p>
+                قد نحدّث هذه السياسة عند تغير طريقة تشغيل الموقع أو الخدمات أو
+                المتطلبات القانونية. وسيُنشر الإصدار المحدّث على هذه الصفحة مع
+                تعديل تاريخ آخر تحديث.
+              </p>
+            </article>
+
+            <article>
+              <h2>11. التواصل معنا</h2>
+              <p>
+                إذا كانت لديك أسئلة حول هذه السياسة أو ترغب في ممارسة حقوقك
+                المتعلقة بالبيانات، يمكنك التواصل عبر:
+              </p>
+              <p>
+                البريد الإلكتروني:{" "}
+                <a href="mailto:solvixy.site@gmail.com">
+                  solvixy.site@gmail.com
+                </a>
+              </p>
+              <p>الإسكندرية، جمهورية مصر العربية.</p>
+            </article>
+          </>
+        ) : (
+          <>
+            <article>
+              <h2>1. Introduction and Scope</h2>
+              <p>
+                At SOLVIXY, we aim to handle personal data responsibly and
+                transparently when you visit our website or contact us about our
+                services.
+              </p>
+              <p>
+                This policy explains the types of data we may receive, how we
+                use, share and retain it, and the rights you may have in
+                relation to it. We take into account Egyptian Personal Data
+                Protection Law No. 151 of 2020 and applicable regulations and
+                decisions.
+              </p>
+              <p>
+                Merely visiting the website does not mean that you consent to
+                unnecessary processing. Where separate consent is required, we
+                will seek it through an appropriate method.
+              </p>
+            </article>
+
+            <article>
+              <h2>2. Data We Handle</h2>
+              <p>
+                Depending on how you interact with us, we may receive the
+                following categories of data:
+              </p>
+              <ul>
+                <li>
+                  <strong>Contact information:</strong> Your name, email
+                  address, phone number, company or organization name, and job
+                  title, if voluntarily provided.
+                </li>
+                <li>
+                  <strong>Inquiry and project information:</strong> Project
+                  descriptions, technical requirements, estimated budget if
+                  provided, and files or documents you choose to share with us.
+                </li>
+                <li>
+                  <strong>Basic technical data:</strong> Our hosting or
+                  infrastructure provider may receive technical information
+                  necessary to deliver and operate the website, such as IP
+                  address, request information, and browser details, depending
+                  on the service configuration.
+                </li>
+              </ul>
+              <p>
+                We do not request sensitive personal, health, or financial
+                information through this website. Please do not send such
+                information unless it is necessary for a specific project and an
+                appropriate handling method has been agreed upon.
+              </p>
+            </article>
+
+            <article>
+              <h2>3. How We Use Data</h2>
+              <p>We may use information you provide to:</p>
+              <ul>
+                <li>Respond to inquiries and contact requests.</li>
+                <li>
+                  Understand project requirements and prepare proposals and
+                  quotations.
+                </li>
+                <li>Communicate about projects and services you request.</li>
+                <li>Coordinate agreed services and client support.</li>
+                <li>
+                  Protect the website and address technical issues or misuse.
+                </li>
+                <li>Comply with applicable legal obligations.</li>
+              </ul>
+              <p>
+                We do not sell, rent, or trade your personal data. We do not use
+                contact details to send unsolicited marketing messages.
+              </p>
+            </article>
+
+            <article>
+              <h2>4. Contact Form and WhatsApp</h2>
+              <p>
+                The contact form on this website does not automatically submit
+                your information to a server or database operated by us. When
+                you use it, a message is prepared using the information you
+                enter, and you are then redirected to WhatsApp to continue the
+                conversation.
+              </p>
+              <p>
+                The message is not shared through WhatsApp until you review it
+                and press the send button within the application or website. Any
+                information you send thereafter is subject to WhatsApp's terms
+                and privacy policy.
+              </p>
+              <p>
+                Please review WhatsApp's privacy policy before sending
+                information through that service.
+              </p>
+            </article>
+
+            <article>
+              <h2>5. Cookies and Local Storage</h2>
+              <p>
+                We do not currently use behavioral analytics, advertising tools,
+                or tracking technologies to profile website visitors.
+              </p>
+              <p>
+                This website uses your browser's local storage to remember your
+                dark or light theme preference, so your choice remains available
+                on future visits. This functionality is used for display
+                preferences and is not used by us to track your activity across
+                websites.
+              </p>
+              <p>
+                Our hosting provider may use operational technologies necessary
+                to deliver and protect the website under its own terms and
+                policies.
+              </p>
+            </article>
+
+            <article>
+              <h2>6. Sharing Data with Other Parties</h2>
+              <p>
+                We only share personal data to the extent necessary for the
+                purpose for which it was provided. This may include:
+              </p>
+              <ul>
+                <li>The website hosting and infrastructure provider.</li>
+                <li>WhatsApp, when you choose to send a message through it.</li>
+                <li>
+                  Public or judicial authorities where disclosure is required by
+                  law or a competent authority.
+                </li>
+              </ul>
+              <p>
+                Service providers may process data outside Egypt depending on
+                their infrastructure, server locations, and policies. Applicable
+                legal requirements must be considered where personal data is
+                transferred across borders.
+              </p>
+            </article>
+
+            <article>
+              <h2>7. Information Security and Data Retention</h2>
+              <p>
+                We handle information responsibly and aim to limit access to
+                people who need it for business purposes. However, no electronic
+                transmission or storage method can be guaranteed to be
+                completely secure.
+              </p>
+              <p>
+                We retain contact information received by us only for as long as
+                necessary to respond to an inquiry, manage a project, or comply
+                with an applicable legal or contractual obligation. When it is
+                no longer needed, we take appropriate steps to delete or dispose
+                of it unless retention is required by law.
+              </p>
+            </article>
+
+            <article>
+              <h2>8. Your Personal Data Rights</h2>
+              <p>
+                Subject to applicable Egyptian law and the circumstances of the
+                processing, you may have the right to:
+              </p>
+              <ul>
+                <li>
+                  Know about and request access to personal data relating to
+                  you.
+                </li>
+                <li>Request correction or completion of inaccurate data.</li>
+                <li>
+                  Request erasure or restriction of processing where legally
+                  available.
+                </li>
+                <li>
+                  Withdraw consent where processing is based on your consent.
+                </li>
+                <li>Exercise other rights granted by applicable law.</li>
+              </ul>
+              <p>
+                To exercise these rights or ask about your data, contact us
+                using the email address at the end of this policy. We may
+                request reasonable additional information to verify your
+                identity before processing a request.
+              </p>
+            </article>
+
+            <article>
+              <h2>9. Client Project Privacy and Portfolio Use</h2>
+              <p>
+                We may wish to refer to projects we have completed as part of
+                our professional portfolio. This does not give us an
+                unrestricted right to publish client information or data
+                belonging to their users.
+              </p>
+              <p>
+                We do not display screenshots, recordings, or case studies that
+                reveal personal, financial, or confidential information. Use of
+                materials that may identify a client or disclose project details
+                is subject to the client's consent or a written agreement
+                between the parties.
+              </p>
+              <p>
+                Where a Non-Disclosure Agreement (NDA) exists, its provisions
+                govern the confidentiality and use of project materials.
+              </p>
+            </article>
+
+            <article>
+              <h2>10. Changes to This Policy</h2>
+              <p>
+                We may update this policy when our website operations, services,
+                or legal requirements change. The updated version will be
+                published on this page with a revised last-updated date.
+              </p>
+            </article>
+
+            <article>
+              <h2>11. Contact Us</h2>
+              <p>
+                If you have questions about this policy or wish to exercise your
+                data rights, you can contact us at:
+              </p>
+              <p>
+                Email:{" "}
+                <a href="mailto:solvixy.site@gmail.com">
+                  solvixy.site@gmail.com
+                </a>
+              </p>
+              <p>Alexandria, Arab Republic of Egypt.</p>
+            </article>
+          </>
+        )}
+      </section>
+    </>
   );
 }
 
 function Section24() {
-  return (
-    <section className={"wrap section legal"}>
-      <h2>{"Publication pending"}</h2>
-      <p>
-        {
-          "Before launch, confirm the company identity, contact data handling, retention, processors, user rights, cookies and relevant jurisdiction. The preview does not transmit contact submissions."
-        }
-      </p>
-      <Link className={"text-link"} to={"/contact"}>
-        {"Contact SOLVIXY "}
-        <svg
-          aria-hidden={"true"}
-          fill={"none"}
-          height={"24"}
-          stroke={"currentColor"}
-          strokeLinecap={"round"}
-          strokeLinejoin={"round"}
-          strokeWidth={"1.6"}
-          viewBox={"0 0 24 24"}
-          width={"24"}
-        >
-          <path d={"M6 18 18 6"}></path>
-          <path d={"M7 6h11v11"}></path>
-        </svg>
-      </Link>
-    </section>
-  );
+  return null;
 }
 
 function Section25() {
+  const [language, setLanguage] = useState<"en" | "ar">(() => {
+    try {
+      return localStorage.getItem("solvixy-terms-language") === "ar"
+        ? "ar"
+        : "en";
+    } catch {
+      return "en";
+    }
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem("solvixy-terms-language", language);
+    } catch {
+      // Language preference remains available for the current session.
+    }
+  }, [language]);
+
+  const isArabic = language === "ar";
+
   return (
-    <motion.section
-      className={"wrap page-intro"}
-      id={"home"}
-      initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.55, ease: "easeOut" }}
-    >
-      <Link className={"crumb"} to={"/"}>
-        {"Home / LEGAL"}
-      </Link>
-      <div className={"eyebrow"}>
-        <span className={"index"}>{"SVX"}</span>
-        <span className={"mini-line"}></span>
-        {"LEGAL"}
-      </div>
-      <h1>
-        {"Terms of Service"}
-        <span className={"lime-dot"}>{"."}</span>
-      </h1>
-      <p>
-        {"Draft page — official company legal text and approval are pending."}
-      </p>
-    </motion.section>
+    <>
+      <motion.section
+        className={"wrap page-intro"}
+        id={"home"}
+        dir={isArabic ? "rtl" : "ltr"}
+        lang={language}
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.55, ease: "easeOut" }}
+      >
+        <Link className={"crumb"} to={"/"}>
+          {isArabic ? "الرئيسية / الشؤون القانونية" : "Home / LEGAL"}
+        </Link>
+
+        <div className={"eyebrow"}>
+          <span className={"index"}>{"SVX"}</span>
+          <span className={"mini-line"}></span>
+          {"LEGAL"}
+        </div>
+
+        <div className={"legal-heading-row"}>
+          <h1>
+            {isArabic ? "شروط الخدمة" : "Terms of Service"}
+            <span className={"lime-dot"}>{"."}</span>
+          </h1>
+
+          <div
+            className={"legal-language-switch"}
+            aria-label="Document language"
+            dir="ltr"
+          >
+            <button
+              type="button"
+              className={language === "en" ? "active" : ""}
+              onClick={() => setLanguage("en")}
+              aria-pressed={language === "en"}
+            >
+              EN
+            </button>
+            <span>{"|"}</span>
+            <button
+              type="button"
+              className={language === "ar" ? "active" : ""}
+              onClick={() => setLanguage("ar")}
+              aria-pressed={language === "ar"}
+            >
+              AR
+            </button>
+          </div>
+        </div>
+
+        <p>
+          {isArabic
+            ? "توضح هذه الشروط القواعد العامة التي تنظم استخدام موقع Solvixy وطلب الخدمات المقدمة من خلاله."
+            : "These terms describe the general conditions governing your use of the Solvixy website and the services requested through it."}
+        </p>
+      </motion.section>
+
+      <section
+        className={"wrap section legal legal-document"}
+        dir={isArabic ? "rtl" : "ltr"}
+        lang={language}
+      >
+        <div className={"legal-updated"}>
+          {isArabic ? "آخر تحديث: ديسمبر 2026" : "Last updated: December 2026"}
+        </div>
+
+        {isArabic ? (
+          <>
+            <article>
+              <h2>1. القبول ونطاق التطبيق</h2>
+              <p>
+                باستخدام هذا الموقع أو التواصل مع Solvixy لطلب إحدى خدماتها،
+                فإنك تقر بأنك قرأت هذه الشروط وفهمت إطارها العام. إذا كنت لا
+                توافق عليها، يُرجى عدم استخدام الموقع أو طلب الخدمات من خلاله.
+              </p>
+              <p>
+                تشير تسمية "Solvixy" في هذه الشروط إلى الاسم المستخدم لتقديم
+                الموقع والخدمات المرتبطة به، ولا تمثل بذاتها إقرارًا بأن هذا
+                الاسم يعود إلى شركة أو كيان قانوني مسجل.
+              </p>
+              <p>
+                إذا تم الاتفاق على مشروع أو خدمة، فإن عرض السعر أو الاتفاق
+                المكتوب الخاص بالمشروع يحدد نطاق العمل والتفاصيل التجارية
+                والتنفيذية، وتُقرأ هذه الشروط معه. وعند وجود تعارض، تسود الأحكام
+                الخاصة المتفق عليها كتابةً بالنسبة إلى ذلك المشروع.
+              </p>
+            </article>
+
+            <article>
+              <h2>2. نطاق الخدمات</h2>
+              <p>
+                تشمل الخدمات التي قد يتم تقديمها، وفقًا لطبيعة كل مشروع والقدرات
+                المتاحة والاتفاق المكتوب:
+              </p>
+              <ul>
+                <li>تصميم وتطوير المواقع الإلكترونية وصفحات الهبوط.</li>
+                <li>تحليل البيانات وإعداد التقارير ولوحات المعلومات (BI).</li>
+                <li>
+                  حلول الأتمتة والأدوات المدعومة بالذكاء الاصطناعي عند الاتفاق
+                  عليها بشكل مستقل.
+                </li>
+              </ul>
+              <p>
+                تختلف تفاصيل كل خدمة ومدى توفرها بحسب متطلبات المشروع. ولا يُعد
+                ذكر أي خدمة على الموقع ضمانًا بقبول كل طلب أو بتوفر تنفيذ معين
+                قبل مراجعة المتطلبات والاتفاق كتابةً.
+              </p>
+            </article>
+
+            <article>
+              <h2>3. العروض والاتفاق على المشاريع</h2>
+              <p>
+                تُقدَّم عروض الأسعار والمقترحات بناءً على المعلومات والمتطلبات
+                التي يوفرها العميل. ويجب أن يوضح الاتفاق المكتوب، بحسب طبيعة
+                المشروع، نطاق العمل والمخرجات والجدول الزمني والرسوم وطريقة
+                الدفع وأي شروط خاصة.
+              </p>
+              <p>
+                لا يبدأ تنفيذ المشروع إلا بعد قبول العرض أو الاتفاق كتابةً
+                واستيفاء أي متطلبات بدء تم الاتفاق عليها، مثل الدفعة المقدمة أو
+                توفير المواد اللازمة.
+              </p>
+              <p>
+                أي طلبات إضافية أو تغييرات جوهرية خارج النطاق المتفق عليه قد
+                تتطلب تعديل السعر والجدول الزمني، ولا تصبح جزءًا من المشروع إلا
+                بعد موافقة الطرفين عليها كتابةً.
+              </p>
+            </article>
+
+            <article>
+              <h2>4. التزامات العميل</h2>
+              <p>يلتزم العميل بما يلي:</p>
+              <ul>
+                <li>
+                  تقديم معلومات ومتطلبات صحيحة وكاملة بالقدر اللازم لتنفيذ
+                  المشروع.
+                </li>
+                <li>
+                  توفير النصوص والصور والشعارات والملفات والتصاريح اللازمة في
+                  المواعيد المتفق عليها.
+                </li>
+                <li>
+                  التأكد من امتلاكه الحقوق أو التراخيص اللازمة للمواد التي
+                  يقدمها.
+                </li>
+                <li>
+                  مراجعة المخرجات وتقديم الملاحظات والموافقات خلال الفترات
+                  المتفق عليها.
+                </li>
+                <li>
+                  عدم طلب استخدام مواد أو أنشطة تنتهك حقوق الغير أو القوانين
+                  المعمول بها.
+                </li>
+                <li>المحافظة على سرية بيانات الدخول والصلاحيات التي تخصه.</li>
+              </ul>
+              <p>
+                قد يؤدي التأخر في توفير المعلومات أو الموافقات أو المواد
+                المطلوبة إلى تعديل الجدول الزمني للمشروع.
+              </p>
+            </article>
+
+            <article>
+              <h2>5. الرسوم والمدفوعات والمصروفات</h2>
+              <p>
+                يتم تحديد الأسعار والعملة والدفعات ومواعيد استحقاقها في عرض
+                السعر أو الاتفاق المكتوب الخاص بكل مشروع.
+              </p>
+              <p>
+                لا تُعد أي رسوم خاصة بخدمات أو اشتراكات أو تراخيص أطراف خارجية،
+                مثل الاستضافة أو النطاقات أو الخدمات المدفوعة أو واجهات البرمجة
+                (APIs)، مشمولة في سعر المشروع إلا إذا نص الاتفاق على ذلك صراحةً.
+              </p>
+              <p>
+                لا يتم الالتزام بمصروفات إضافية نيابةً عن العميل دون توضيحها
+                والحصول على موافقته المسبقة.
+              </p>
+              <p>
+                في حالة الإلغاء أو إنهاء المشروع، تتم تسوية المبالغ وفقًا
+                للاتفاق المكتوب، مع مراعاة قيمة الأعمال المنفذة فعليًا
+                والمصروفات التي تم الالتزام بها والمبالغ المستحقة، وأي حقوق أو
+                التزامات يفرضها القانون واجب التطبيق. ولا تُفسر هذه الشروط على
+                أنها تلغي أي حق قانوني في استرداد المبالغ.
+              </p>
+            </article>
+
+            <article>
+              <h2>6. الملكية الفكرية وحقوق الاستخدام</h2>
+              <p>
+                تظل المواد والعلامات التجارية والمحتويات التي يقدمها العميل
+                ملكًا له أو لأصحاب الحقوق فيها، ويمنح العميل الإذن اللازم
+                باستخدامها بالقدر المطلوب لتنفيذ المشروع.
+              </p>
+              <p>
+                تظل الأدوات والأكواد والمكونات والقوالب وأساليب العمل التي طُورت
+                أو امتلكت قبل المشروع، أو التي تُستخدم بصورة عامة في مشاريع
+                متعددة، ملكًا لأصحاب حقوقها، ما لم يُتفق كتابةً على خلاف ذلك.
+              </p>
+              <p>
+                بعد سداد كامل المستحقات، تنتقل حقوق استخدام أو ملكية المخرجات
+                المخصصة للعميل وفقًا لما يحدده الاتفاق الخاص بالمشروع. ولا يشمل
+                ذلك تلقائيًا الأكواد أو المكونات السابقة أو البرمجيات مفتوحة
+                المصدر أو خدمات ومكونات الأطراف الثالثة.
+              </p>
+              <p>
+                لا يُعد تسليم الشفرة المصدرية أو ملفات التصميم القابلة للتحرير
+                أو بيانات الدخول أو حسابات الخدمات الخارجية جزءًا تلقائيًا من كل
+                مشروع؛ يجب تحديد ما سيتم تسليمه في الاتفاق المكتوب.
+              </p>
+              <p>
+                تخضع مكونات الأطراف الثالثة والبرمجيات مفتوحة المصدر لتراخيصها
+                وشروط استخدامها الخاصة.
+              </p>
+            </article>
+
+            <article>
+              <h2>7. عرض الأعمال ونسبة التنفيذ</h2>
+              <p>
+                لا يتم إضافة اسم العميل أو شعاره أو صور مشروعه أو تفاصيله إلى
+                الموقع أو سابقة الأعمال أو المواد التسويقية إلا وفقًا لموافقة
+                العميل أو لاتفاق مكتوب يسمح بذلك.
+              </p>
+              <p>
+                يجب ألا يكشف أي عرض للمشروع عن بيانات شخصية أو معلومات سرية أو
+                تفاصيل محمية بموجب اتفاقية عدم إفصاح (NDA).
+              </p>
+              <p>
+                إذا اتفق الطرفان كتابةً على إضافة إشارة إلى Solvixy أو رابط
+                للموقع ضمن المشروع، فيتم تنفيذ ذلك وفقًا لما تم الاتفاق عليه.
+                ولا يُعد وجود هذه الإشارة التزامًا افتراضيًا على العميل ما لم
+                ينص الاتفاق على ذلك.
+              </p>
+            </article>
+
+            <article>
+              <h2>8. الاستضافة والخدمات الخارجية</h2>
+              <p>
+                قد تعتمد بعض المشاريع على خدمات خارجية مثل الاستضافة وتسجيل
+                النطاقات والتخزين وقواعد البيانات وواجهات البرمجة وخدمات البريد
+                أو منصات التواصل.
+              </p>
+              <p>
+                تخضع هذه الخدمات لشروط وسياسات وممارسات الجهات المقدمة لها، وقد
+                تتطلب اشتراكات أو رسومًا منفصلة. ولا تتحكم Solvixy بصورة كاملة
+                في توفر هذه الخدمات أو تغييراتها أو قرارات الجهات المشغلة لها.
+              </p>
+              <p>
+                يتم تحديد مسؤولية إدارة الحسابات وتجديد الاشتراكات وتكاليف
+                الخدمات الخارجية في الاتفاق الخاص بالمشروع.
+              </p>
+            </article>
+
+            <article>
+              <h2>9. الدعم والصيانة والتعديلات</h2>
+              <p>
+                لا تشمل خدمات التطوير دعمًا أو صيانة مستمرة أو تحديثات مستقبلية
+                بصورة تلقائية، ما لم يتم الاتفاق على ذلك كتابةً.
+              </p>
+              <p>
+                إذا تضمن الاتفاق فترة مراجعة أو ضمانًا لمعالجة عيوب التنفيذ،
+                فتكون مدتها ونطاقها وآلية الإبلاغ عنها وفقًا لما ورد في الاتفاق.
+                ولا تشمل هذه المعالجة عادةً التغييرات الجديدة أو الأعطال الناتجة
+                عن تعديل العميل أو طرف خارجي أو خدمة لا تقع تحت سيطرتنا.
+              </p>
+              <p>
+                يمكن الاتفاق على خدمات الدعم والصيانة والتطوير الإضافي بصورة
+                مستقلة.
+              </p>
+            </article>
+
+            <article>
+              <h2>10. السرية وحماية المعلومات</h2>
+              <p>
+                يلتزم الطرفان بالتعامل مع المعلومات غير العامة التي يتم تبادلها
+                لأغراض المشروع باعتبارها معلومات سرية، وعدم استخدامها خارج نطاق
+                المشروع أو الإفصاح عنها دون إذن، باستثناء ما يتطلبه القانون أو
+                ما تم الاتفاق عليه كتابةً.
+              </p>
+              <p>
+                لا تشمل المعلومات السرية المعلومات التي أصبحت متاحة للجمهور دون
+                مخالفة، أو التي كان الطرف المتلقي يعرفها بصورة مشروعة قبل
+                استلامها، أو التي حصل عليها بصورة مستقلة ومشروعة.
+              </p>
+              <p>
+                إذا وُجدت اتفاقية عدم إفصاح منفصلة، فتُطبق أحكامها على المعلومات
+                التي تغطيها.
+              </p>
+            </article>
+
+            <article>
+              <h2>11. حدود المسؤولية</h2>
+              <p>
+                تُنفذ الخدمات وفقًا للنطاق والمتطلبات المتفق عليها، ويبذل
+                القائمون على تنفيذها عناية مهنية معقولة. ومع ذلك، لا يمكن ضمان
+                أن تكون جميع الخدمات أو الأنظمة خالية تمامًا من الأخطاء أو
+                الانقطاعات أو متوافقة مع كل استخدام مستقبلي لم يتم الاتفاق عليه.
+              </p>
+              <p>
+                لا نتحمل مسؤولية الأعطال أو الخسائر الناشئة عن خدمات الأطراف
+                الثالثة أو استخدام العميل للمخرجات على نحو يخالف التعليمات أو
+                التغييرات التي يجريها العميل أو أطراف أخرى دون موافقة.
+              </p>
+              <p>
+                تُطبق حدود المسؤولية وأي تعويضات متفق عليها في الاتفاق الخاص
+                بالمشروع، وذلك بالقدر الذي يسمح به القانون. ولا تهدف هذه الشروط
+                إلى استبعاد أي مسؤولية لا يجوز استبعادها أو تقييدها قانونًا.
+              </p>
+            </article>
+
+            <article>
+              <h2>12. الإيقاف وإنهاء الاتفاق</h2>
+              <p>
+                يجوز لأي طرف طلب إنهاء المشروع وفقًا لشروط الإنهاء الواردة في
+                الاتفاق المكتوب. وفي حال عدم وجود أحكام تفصيلية، تتم تسوية
+                الأعمال المنفذة والمبالغ المستحقة والمصروفات التي تم الالتزام
+                بها، مع مراعاة القانون واجب التطبيق.
+              </p>
+              <p>
+                يجوز تعليق العمل عند وجود إخلال جوهري بالالتزامات المتفق عليها،
+                بعد إخطار الطرف الآخر ومنحه فرصة معقولة لمعالجة الإخلال متى كان
+                ذلك مناسبًا.
+              </p>
+            </article>
+
+            <article>
+              <h2>13. القانون واجب التطبيق وتسوية النزاعات</h2>
+              <p>
+                تخضع هذه الشروط والاتفاقات المتعلقة بالخدمات للقوانين المعمول
+                بها في جمهورية مصر العربية، مع مراعاة قواعد الاختصاص القضائي
+                الإلزامية وأي اتفاق مكتوب صحيح بين الطرفين.
+              </p>
+              <p>
+                يسعى الطرفان أولًا إلى حل أي خلاف ينشأ عن الخدمات أو تفسير هذه
+                الشروط وديًا. وإذا تعذر ذلك، يكون الفصل فيه أمام المحكمة المصرية
+                المختصة وفقًا للقانون.
+              </p>
+            </article>
+
+            <article>
+              <h2>14. التعديلات على الشروط</h2>
+              <p>
+                يجوز تحديث هذه الشروط من وقت لآخر لتعكس التغييرات في الموقع أو
+                الخدمات أو المتطلبات القانونية. ويُنشر الإصدار المحدّث على هذه
+                الصفحة مع تعديل تاريخ آخر تحديث.
+              </p>
+              <p>
+                لا تُعدل التغييرات المنشورة بأثر رجعي اتفاقًا خاصًا بمشروع سبق
+                قبوله، إلا إذا اتفق الطرفان كتابةً على ذلك أو تطلب القانون
+                خلافه.
+              </p>
+            </article>
+
+            <article>
+              <h2>15. التواصل معنا</h2>
+              <p>
+                لأي استفسار يتعلق بهذه الشروط أو بالخدمات، يمكنك التواصل معنا
+                عبر:
+              </p>
+              <p>
+                البريد الإلكتروني:{" "}
+                <a href="mailto:solvixy.site@gmail.com">
+                  solvixy.site@gmail.com
+                </a>
+              </p>
+              <p>الإسكندرية، جمهورية مصر العربية.</p>
+            </article>
+          </>
+        ) : (
+          <>
+            <article>
+              <h2>1. Acceptance and Scope</h2>
+              <p>
+                By using this website or contacting Solvixy to request services,
+                you acknowledge that you have read and understood the general
+                framework of these terms. If you do not agree, please do not use
+                the website or request services through it.
+              </p>
+              <p>
+                The name "Solvixy" in these terms refers to the name used to
+                present this website and its related services. Its use does not,
+                by itself, represent a statement that Solvixy is a registered
+                company or legal entity.
+              </p>
+              <p>
+                If a project or service is agreed upon, its written proposal or
+                agreement defines the scope, commercial terms, and
+                implementation details. These terms should be read together with
+                that agreement. In case of conflict, the project-specific
+                written terms prevail for that project.
+              </p>
+            </article>
+
+            <article>
+              <h2>2. Scope of Services</h2>
+              <p>
+                Depending on the project, available capabilities, and written
+                agreement, services may include:
+              </p>
+              <ul>
+                <li>Website development and landing page creation.</li>
+                <li>
+                  Data analysis, reporting, and Business Intelligence (BI)
+                  dashboards.
+                </li>
+                <li>
+                  Automation and AI-assisted solutions where separately agreed.
+                </li>
+              </ul>
+              <p>
+                The details and availability of each service depend on the
+                project requirements. Listing a service on this website does not
+                guarantee acceptance of every request or delivery of a
+                particular solution before the requirements have been reviewed
+                and agreed in writing.
+              </p>
+            </article>
+
+            <article>
+              <h2>3. Proposals and Project Agreements</h2>
+              <p>
+                Proposals and quotations are prepared based on the information
+                and requirements provided by the client. Depending on the
+                project, the written agreement should specify the scope of work,
+                deliverables, timeline, fees, payment terms, and any special
+                conditions.
+              </p>
+              <p>
+                Work begins only after the proposal or agreement has been
+                accepted in writing and any agreed commencement requirements,
+                such as an initial payment or delivery of required materials,
+                have been met.
+              </p>
+              <p>
+                Additional requests or material changes outside the agreed scope
+                may require adjustments to the price and timeline. They become
+                part of the project only after written approval by both parties.
+              </p>
+            </article>
+
+            <article>
+              <h2>4. Client Responsibilities</h2>
+              <p>The client agrees to:</p>
+              <ul>
+                <li>
+                  Provide accurate and reasonably complete project information
+                  and requirements.
+                </li>
+                <li>
+                  Provide the necessary text, images, logos, files, and
+                  permissions on time.
+                </li>
+                <li>
+                  Ensure they have the rights or licences needed for materials
+                  they supply.
+                </li>
+                <li>
+                  Review deliverables and provide feedback and approvals within
+                  agreed periods.
+                </li>
+                <li>
+                  Not request the use of materials or activities that violate
+                  third-party rights or applicable laws.
+                </li>
+                <li>
+                  Keep their login credentials and access permissions secure.
+                </li>
+              </ul>
+              <p>
+                Delays in providing information, materials, or approvals may
+                result in changes to the project timeline.
+              </p>
+            </article>
+
+            <article>
+              <h2>5. Fees, Payments, and Expenses</h2>
+              <p>
+                Prices, currency, payment milestones, and due dates are
+                specified in the quotation or written agreement for each
+                project.
+              </p>
+              <p>
+                Fees for third-party services or subscriptions, such as hosting,
+                domains, paid tools, or APIs, are not included in the project
+                price unless expressly stated in the agreement.
+              </p>
+              <p>
+                No additional expenses will be committed on the client's behalf
+                without explaining them and obtaining the client's prior
+                approval.
+              </p>
+              <p>
+                If a project is cancelled or terminated, payments will be
+                settled according to the written agreement, taking into account
+                work actually completed, committed expenses, amounts due, and
+                any rights or obligations under applicable law. Nothing in these
+                terms is intended to remove a legal right to a refund where one
+                applies.
+              </p>
+            </article>
+
+            <article>
+              <h2>6. Intellectual Property and Usage Rights</h2>
+              <p>
+                Materials, trademarks, and content supplied by the client remain
+                the property of the client or their respective rights holders.
+                The client grants the permission necessary to use those
+                materials for the purpose of carrying out the project.
+              </p>
+              <p>
+                Tools, code, components, templates, and working methods
+                developed or owned before a project, or used generally across
+                multiple projects, remain the property of their respective
+                rights holders unless otherwise agreed in writing.
+              </p>
+              <p>
+                Upon full payment, ownership or usage rights in custom
+                deliverables will transfer to the client as specified in the
+                project agreement. This does not automatically include
+                pre-existing materials, reusable components, open-source
+                software, or third-party services and components.
+              </p>
+              <p>
+                Delivery of source code, editable design files, credentials, or
+                external service accounts is not automatically included in every
+                project. The items to be delivered must be specified in the
+                written agreement.
+              </p>
+              <p>
+                Third-party components and open-source software remain subject
+                to their own licences and terms of use.
+              </p>
+            </article>
+
+            <article>
+              <h2>7. Portfolio Use and Attribution</h2>
+              <p>
+                A client's name, logo, project images, or project details will
+                only be added to our website, portfolio, or marketing materials
+                where the client has consented or a written agreement permits
+                such use.
+              </p>
+              <p>
+                Any public presentation must not reveal personal data,
+                confidential information, or details protected by a
+                Non-Disclosure Agreement (NDA).
+              </p>
+              <p>
+                If both parties agree in writing to include a Solvixy credit or
+                website link within a project, it will be implemented according
+                to that agreement. Such attribution is not an automatic client
+                obligation unless expressly agreed.
+              </p>
+            </article>
+
+            <article>
+              <h2>8. Hosting and Third-Party Services</h2>
+              <p>
+                Some projects may rely on external services such as hosting,
+                domain registration, storage, databases, APIs, email services,
+                and social platforms.
+              </p>
+              <p>
+                These services are subject to their providers' own terms,
+                policies, and practices and may require separate subscriptions
+                or fees. Solvixy does not have complete control over their
+                availability, changes, or decisions.
+              </p>
+              <p>
+                Responsibility for account management, subscription renewals,
+                and third-party service costs will be specified in the relevant
+                project agreement.
+              </p>
+            </article>
+
+            <article>
+              <h2>9. Support, Maintenance, and Revisions</h2>
+              <p>
+                Development services do not automatically include ongoing
+                support, maintenance, or future updates unless agreed in
+                writing.
+              </p>
+              <p>
+                If the agreement includes a review period or a warranty for
+                correcting implementation defects, its duration, scope, and
+                reporting process will be governed by that agreement. Such
+                corrections generally do not include new features or issues
+                caused by changes made by the client or another party, or by
+                services outside our control.
+              </p>
+              <p>
+                Support, maintenance, and additional development can be agreed
+                upon separately.
+              </p>
+            </article>
+
+            <article>
+              <h2>10. Confidentiality and Information Handling</h2>
+              <p>
+                Both parties agree to treat non-public information exchanged for
+                a project as confidential, not to use it outside the project,
+                and not to disclose it without permission, except where required
+                by law or otherwise agreed in writing.
+              </p>
+              <p>
+                Confidential information does not include information that
+                becomes public without breach, was lawfully known to the
+                receiving party before disclosure, or was independently and
+                lawfully obtained.
+              </p>
+              <p>
+                Where a separate Non-Disclosure Agreement (NDA) exists, its
+                terms govern the information covered by it.
+              </p>
+            </article>
+
+            <article>
+              <h2>11. Limitation of Liability</h2>
+              <p>
+                Services are performed according to the agreed scope and
+                requirements, using reasonable professional care. However, no
+                service or system can be guaranteed to be entirely free from
+                errors or interruptions, or to support every future use that has
+                not been agreed upon.
+              </p>
+              <p>
+                We are not responsible for failures or losses arising from
+                third-party services, use of deliverables contrary to
+                instructions, or changes made by the client or other parties
+                without approval.
+              </p>
+              <p>
+                Any agreed liability limits or remedies in the project agreement
+                apply to the extent permitted by law. Nothing in these terms is
+                intended to exclude or limit liability that cannot legally be
+                excluded or limited.
+              </p>
+            </article>
+
+            <article>
+              <h2>12. Suspension and Termination</h2>
+              <p>
+                Either party may request termination of a project according to
+                the termination terms in the written agreement. Where no
+                detailed terms exist, completed work, outstanding payments, and
+                committed expenses will be settled subject to applicable law.
+              </p>
+              <p>
+                Work may be suspended where there is a material breach of agreed
+                obligations, after notifying the other party and allowing a
+                reasonable opportunity to remedy the breach where appropriate.
+              </p>
+            </article>
+
+            <article>
+              <h2>13. Governing Law and Disputes</h2>
+              <p>
+                These terms and service agreements are governed by the laws
+                applicable in the Arab Republic of Egypt, subject to mandatory
+                jurisdiction rules and any valid written agreement between the
+                parties.
+              </p>
+              <p>
+                The parties will first attempt to resolve disputes arising from
+                the services or interpretation of these terms amicably. If this
+                is unsuccessful, the dispute may be referred to the competent
+                Egyptian court in accordance with applicable law.
+              </p>
+            </article>
+
+            <article>
+              <h2>14. Changes to These Terms</h2>
+              <p>
+                We may update these terms from time to time to reflect changes
+                to the website, services, or legal requirements. The updated
+                version will be published on this page with a revised
+                last-updated date.
+              </p>
+              <p>
+                Published changes do not retroactively amend a project-specific
+                agreement that has already been accepted, unless both parties
+                agree in writing or applicable law requires otherwise.
+              </p>
+            </article>
+
+            <article>
+              <h2>15. Contact Us</h2>
+              <p>
+                For questions about these terms or our services, you can contact
+                us at:
+              </p>
+              <p>
+                Email:{" "}
+                <a href="mailto:solvixy.site@gmail.com">
+                  solvixy.site@gmail.com
+                </a>
+              </p>
+              <p>Alexandria, Arab Republic of Egypt.</p>
+            </article>
+          </>
+        )}
+      </section>
+    </>
   );
 }
 
 function Section26() {
-  return (
-    <section className={"wrap section legal"}>
-      <h2>{"Publication pending"}</h2>
-      <p>
-        {
-          "Before launch, confirm the legal entity, applicable jurisdiction, website terms, intellectual property and service engagement conditions. This placeholder is not an approved agreement."
-        }
-      </p>
-      <Link className={"text-link"} to={"/contact"}>
-        {"Contact SOLVIXY "}
-        <svg
-          aria-hidden={"true"}
-          fill={"none"}
-          height={"24"}
-          stroke={"currentColor"}
-          strokeLinecap={"round"}
-          strokeLinejoin={"round"}
-          strokeWidth={"1.6"}
-          viewBox={"0 0 24 24"}
-          width={"24"}
-        >
-          <path d={"M6 18 18 6"}></path>
-          <path d={"M7 6h11v11"}></path>
-        </svg>
-      </Link>
-    </section>
-  );
-}
-
-function Section27() {
-  return (
-    <motion.section
-      className={"wrap page-intro"}
-      id={"home"}
-      initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.55, ease: "easeOut" }}
-    >
-      <Link className={"crumb"} to={"/"}>
-        {"Home / CASE STUDY TEMPLATE"}
-      </Link>
-      <div className={"eyebrow"}>
-        <span className={"index"}>{"SVX"}</span>
-        <span className={"mini-line"}></span>
-        {"CASE STUDY TEMPLATE"}
-      </div>
-      <h1>
-        {"How a case study is structured"}
-        <span className={"lime-dot"}>{"."}</span>
-      </h1>
-      <p>
-        {
-          "This is an editorial template, not a claim about a completed client project."
-        }
-      </p>
-    </motion.section>
-  );
-}
-
-function Section28() {
-  return (
-    <section className={"section wrap case-study"}>
-      <div className={"case-meta"}>
-        <span>{"Client: Not supplied"}</span>
-        <span>{"Category: Pending"}</span>
-      </div>
-      <article>
-        <span className={"mono"}>{"01"}</span>
-        <div>
-          <h2>{"Project overview"}</h2>
-          <p>{"Awaiting approved project information."}</p>
-        </div>
-      </article>
-      <article>
-        <span className={"mono"}>{"02"}</span>
-        <div>
-          <h2>{"Problem"}</h2>
-          <p>{"Awaiting approved project information."}</p>
-        </div>
-      </article>
-      <article>
-        <span className={"mono"}>{"03"}</span>
-        <div>
-          <h2>{"Analysis & requirements"}</h2>
-          <p>{"Awaiting approved project information."}</p>
-        </div>
-      </article>
-      <article>
-        <span className={"mono"}>{"04"}</span>
-        <div>
-          <h2>{"Solution & approach"}</h2>
-          <p>{"Awaiting approved project information."}</p>
-        </div>
-      </article>
-      <article>
-        <span className={"mono"}>{"05"}</span>
-        <div>
-          <h2>{"Development"}</h2>
-          <p>{"Awaiting approved project information."}</p>
-        </div>
-      </article>
-      <article>
-        <span className={"mono"}>{"06"}</span>
-        <div>
-          <h2>{"Main features"}</h2>
-          <p>{"Awaiting approved project information."}</p>
-        </div>
-      </article>
-      <article>
-        <span className={"mono"}>{"07"}</span>
-        <div>
-          <h2>{"Technology stack"}</h2>
-          <p>{"Awaiting approved project information."}</p>
-        </div>
-      </article>
-      <article>
-        <span className={"mono"}>{"08"}</span>
-        <div>
-          <h2>{"Screenshots & gallery"}</h2>
-          <p>{"Awaiting approved project information."}</p>
-        </div>
-      </article>
-      <article>
-        <span className={"mono"}>{"09"}</span>
-        <div>
-          <h2>{"Result & measurable impact"}</h2>
-          <p>{"Awaiting approved project information."}</p>
-        </div>
-      </article>
-    </section>
-  );
+  return null;
 }
 
 function Section29() {
@@ -2189,7 +3235,6 @@ export const routeTitles: Record<string, string> = {
   "/contact": "Make your next move .",
   "/privacy": "Privacy Policy .",
   "/terms": "Terms of Service .",
-  "/projects/case-study-template": "How a case study is structured .",
   "/projects/fluenzy-academy": "Fluenzy Academy .",
   "/projects/hallaniyat-island": "Hallaniyat Island .",
   "/services/web-development": "Web Development .",
@@ -2207,9 +3252,9 @@ export const routes: Record<string, () => ReactNode> = {
       <Section5 />
       <Section6 />
       <Section7 />
-      <Section8 />
+      {/* <Section8 /> */}
       <Section9 />
-      <Section10 />
+      {/* <Section10 /> */}
       <Section11 />
       <Section12 />
     </>
@@ -2220,7 +3265,7 @@ export const routes: Record<string, () => ReactNode> = {
       <Section14 />
       <Section15 />
       <Section7 />
-      <Section16 />
+      {/* <Section16 /> */}
       <Section17 />
     </>
   ),
@@ -2257,13 +3302,6 @@ export const routes: Record<string, () => ReactNode> = {
     <>
       <Section25 />
       <Section26 />
-    </>
-  ),
-  "/projects/case-study-template": () => (
-    <>
-      <Section27 />
-      <Section28 />
-      <Section17 />
     </>
   ),
   "/projects/fluenzy-academy": () => (
