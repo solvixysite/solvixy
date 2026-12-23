@@ -18,6 +18,7 @@ const nav = [
 ];
 function Header({ route }: { route: string }) {
   const [open, setOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const [theme, setTheme] = useState(
     document.documentElement.dataset.theme === "dark" ? "dark" : "light",
   );
@@ -39,11 +40,16 @@ function Header({ route }: { route: string }) {
   }, [theme]);
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape" && open) {
+        setOpen(false);
+        menuButtonRef.current?.focus();
+      }
     };
+
     window.addEventListener("keydown", handler);
+
     return () => window.removeEventListener("keydown", handler);
-  }, []);
+  }, [open]);
   return (
     <header className="header">
       <div className="nav-inner">
@@ -129,6 +135,7 @@ function Header({ route }: { route: string }) {
             Let's Talk ↗
           </Link>
           <button
+            ref={menuButtonRef}
             className="menu-toggle"
             type="button"
             aria-controls="main-nav"
