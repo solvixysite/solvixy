@@ -4920,3 +4920,64 @@ h3 {
     white-space: nowrap;
   }
 }
+
+/* Winter / Christmas — Round 3 Tokens & Reusable Building Blocks */
+.solvixy-winter {
+  --winter-green: #285845;
+  --winter-glow: rgba(198, 166, 107, 0.28);
+  --winter-shadow: rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="light"] .solvixy-winter {
+  --winter-gold: #9a7b3e;
+  --winter-red: #9f3e3b;
+  --winter-green: #22543d;
+  --winter-cream: #f7efe0;
+  --winter-snow: #ffffff;
+  --winter-glow: rgba(154, 123, 62, 0.22);
+  --winter-shadow: rgba(24, 24, 24, 0.14);
+}
+
+.solvixy-winter .winter-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+.solvixy-winter .winter-candy-stripe {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--winter-red) 0 6px,
+    var(--winter-cream) 6px 12px
+  );
+  background-size: 200% 200%;
+  animation: winterCandySlide 6s linear infinite;
+}
+
+.solvixy-winter .winter-frost-edge {
+  border: 1px solid rgba(236, 242, 248, 0.35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.solvixy-winter .winter-ribbon {
+  background: linear-gradient(90deg, var(--winter-red), var(--winter-gold), var(--winter-red));
+}
+
+.solvixy-winter .winter-snowcap {
+  border-top: 2px solid var(--winter-snow);
+}
+
+@keyframes winterCandySlide {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 48px 0%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .solvixy-winter .winter-candy-stripe {
+    animation: none;
+  }
+}
