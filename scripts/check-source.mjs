@@ -57,7 +57,7 @@ const seasonOffersSrc = readFileSync("src/SeasonOffers.tsx", "utf8");
 if (!/isWinterThemeActive\(\)\s*&&\s*<ChristmasDecorations/.test(studioHeroSrc)) {
   throw new Error("ChristmasDecorations must be gated by isWinterThemeActive() in src/StudioHero.tsx");
 }
-if (!/isWinterThemeActive\(\)\s*&&\s*<SeasonOffers/.test(pagesSrc)) {
+if (!/(isWinterThemeActive\(\)|winter)\s*&&\s*<SeasonOffers/.test(pagesSrc)) {
   throw new Error("SeasonOffers must be gated by isWinterThemeActive() in src/Pages.tsx");
 }
 if (/\d\s*%/.test(seasonOffersSrc) || /\b\d+\s*off\b|\boff\s+\d+\b/i.test(seasonOffersSrc)) {
@@ -73,3 +73,12 @@ for (const file of ["src/App.tsx", "src/Pages.tsx", "src/Interactive.tsx", "src/
   }
 }
 console.log("PASS: no forbidden abbreviation in source, scripts, or README.");
+
+const appSrc = readFileSync("src/App.tsx", "utf8");
+if (!/isWinterThemeActive\(\)/.test(appSrc) || !/solvixy-winter/.test(appSrc)) {
+  throw new Error("src/App.tsx must apply solvixy-winter site-wide gated by isWinterThemeActive()");
+}
+if (/[\$€£]|\b(price|discount|free)\b/i.test(seasonOffersSrc)) {
+  throw new Error("SeasonOffers copy must not contain price or discount words");
+}
+console.log("PASS: site-wide winter wrapper and SeasonOffers price-word checks.");

@@ -3243,23 +3243,35 @@ export const routeTitles: Record<string, string> = {
 };
 
 export const routes: Record<string, () => ReactNode> = {
-  "/": () => (
-    <>
-      <Section1 />
-      <Section2 />
-      {isWinterThemeActive() && <SeasonOffers />}
-      <Section3 />
-      <Section4 />
-      <Section5 />
-      <Section6 />
-      <Section7 />
-      {/* <Section8 /> */}
-      <Section9 />
-      {/* <Section10 /> */}
-      <Section11 />
-      <Section12 />
-    </>
-  ),
+  "/": () => {
+    const winter = isWinterThemeActive();
+    return (
+      <>
+        <Section1 />
+        {winter && <SnowDrift variant={0} />}
+        <Section2 />
+        {winter && <SeasonOffers />}
+        {winter && <SnowDrift variant={1} flip />}
+        <Section3 />
+        {winter && <SnowDrift variant={2} />}
+        <Section4 />
+        {winter && <SnowDrift variant={0} flip />}
+        <Section5 />
+        {winter && <SnowDrift variant={1} />}
+        <Section6 />
+        {winter && <SnowDrift variant={2} flip />}
+        <Section7 />
+        {/* <Section8 /> */}
+        {winter && <SnowDrift variant={0} />}
+        <Section9 />
+        {/* <Section10 /> */}
+        {winter && <SnowDrift variant={1} flip />}
+        <Section11 />
+        {winter && <SnowDrift variant={2} />}
+        <Section12 />
+      </>
+    );
+  },
   "/about": () => (
     <>
       <Section13 />

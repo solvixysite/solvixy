@@ -4866,3 +4866,57 @@ h3 {
     animation: none !important;
   }
 }
+
+/* Winter / Christmas — Full-Page Home Atmosphere & Section Details */
+.solvixy-winter .v5-service-card,
+.solvixy-winter .service-card {
+  position: relative;
+  border-top: 2px solid rgba(236, 242, 248, 0.35);
+}
+
+.solvixy-winter .v5-service-card:hover,
+.solvixy-winter .service-card:hover {
+  border-top-color: var(--winter-gold);
+  box-shadow: 0 12px 32px rgba(198, 166, 107, 0.12);
+}
+
+.solvixy-winter .discovery {
+  background-image:
+    radial-gradient(circle at 92% 14%, rgba(198, 166, 107, 0.1), transparent 42%),
+    radial-gradient(circle at 8% 86%, rgba(163, 230, 53, 0.06), transparent 40%);
+}
+
+.solvixy-winter .projects-dark,
+.solvixy-winter #projects {
+  background-image: radial-gradient(70% 45% at 50% 0%, rgba(198, 166, 107, 0.08), transparent 70%);
+}
+
+.solvixy-winter .process-step.active .process-dot,
+.solvixy-winter .timeline-dot.active {
+  box-shadow: 0 0 0 4px rgba(198, 166, 107, 0.25), 0 0 14px rgba(163, 230, 53, 0.55);
+}
+
+.solvixy-winter .faq-section .eyebrow::before,
+.solvixy-winter #faq .v5-overline::before {
+  content: "❄ ";
+  color: var(--winter-gold);
+}
+
+.solvixy-winter #contact,
+.solvixy-winter .contact-section {
+  background-image: radial-gradient(60% 55% at 85% 25%, rgba(198, 166, 107, 0.09), transparent 65%);
+}
+
+@media (max-width: 768px) {
+  .solvixy-winter .v5-overline {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  .solvixy-winter .winter-hero-chip {
+    margin-left: 6px;
+    margin-top: 0;
+    padding: 3px 8px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+}
