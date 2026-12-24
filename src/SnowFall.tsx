@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { getWinterPointerState, subscribeWinterPointer } from "./winterEngine";
 
 interface Flake {
   x: number;
@@ -89,6 +90,7 @@ export function SnowFall({ variant = "home" }: { variant?: "home" | "inner" }) {
 
     resize();
 
+    const unsubPointer = subscribeWinterPointer();
     let lastTime = performance.now();
     const tick = (now: number) => {
       if (document.hidden) {
@@ -102,11 +104,24 @@ export function SnowFall({ variant = "home" }: { variant?: "home" | "inner" }) {
       const isLight =
         document.documentElement.dataset.theme === "light" ||
         document.body.dataset.theme === "light";
+      const ptr = getWinterPointerState();
 
       for (const f of flakes) {
         f.phase += 0.015 * dt;
-        f.y += f.vy * dt;
-        f.x += (f.vx + Math.sin(f.phase) * 0.28) * dt;
+        let pushX = ptr.scrollVy * (f.depth + 1) * 0.06;
+        let pushY = 0;
+        if (ptr.active) {
+          const dx = f.x - ptr.x;
+          const dy = f.y - ptr.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 130 && dist > 0.1) {
+            const force = (1 - dist / 130) * (f.depth + 1) * 0.9;
+            pushX += (dx / dist) * force + ptr.vx * 0.08 * (1 - dist / 130);
+            pushY += (dy / dist) * force + ptr.vy * 0.04 * (1 - dist / 130);
+          }
+        }
+        f.y += (f.vy + pushY) * dt;
+        f.x += (f.vx + Math.sin(f.phase) * 0.28 + pushX) * dt;
 
         if (f.y > height + f.r) {
           f.y = -f.r;
@@ -139,6 +154,7 @@ export function SnowFall({ variant = "home" }: { variant?: "home" | "inner" }) {
 
     return () => {
       cancelAnimationFrame(rafId);
+      unsubPointer();
       window.removeEventListener("resize", resize);
       document.removeEventListener("visibilitychange", onVisibility);
     };

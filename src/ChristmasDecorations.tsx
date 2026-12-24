@@ -1,3 +1,6 @@
+import { useRef } from "react";
+import { useWinterPendulum } from "./winterEngine";
+
 const STRING_BULBS = [
   { x: 6, y: 18, color: "gold", delay: "0s" },
   { x: 14, y: 27, color: "red", delay: "0.45s" },
@@ -21,6 +24,13 @@ const SPARKLES = [
 ];
 
 export function ChristmasDecorations() {
+  const b1 = useRef<SVGSVGElement>(null);
+  const b2 = useRef<SVGSVGElement>(null);
+  const b3 = useRef<SVGSVGElement>(null);
+  useWinterPendulum(b1, 0.05);
+  useWinterPendulum(b2, 0.045);
+  useWinterPendulum(b3, 0.055);
+
   return (
     <div className="winter-hero-art" aria-hidden="true">
       <div className="winter-aurora" />
@@ -58,7 +68,7 @@ export function ChristmasDecorations() {
       ))}
 
       {/* Hanging ornaments */}
-      <svg className="winter-bauble winter-bauble-one" viewBox="0 0 64 128">
+      <svg ref={b1} className="winter-bauble winter-bauble-one" viewBox="0 0 64 128">
         <line x1="32" y1="0" x2="32" y2="52" className="winter-string" />
         <rect x="25" y="52" width="14" height="8" rx="2" className="winter-gold-fill" />
         <circle cx="32" cy="88" r="26" className="winter-red-fill" />
@@ -67,7 +77,7 @@ export function ChristmasDecorations() {
         <circle cx="32" cy="88" r="26" className="winter-bauble-glint" />
       </svg>
 
-      <svg className="winter-bauble winter-bauble-two" viewBox="0 0 56 106">
+      <svg ref={b2} className="winter-bauble winter-bauble-two" viewBox="0 0 56 106">
         <line x1="28" y1="0" x2="28" y2="38" className="winter-string" />
         <rect x="22" y="38" width="12" height="7" rx="2" className="winter-gold-fill" />
         <circle cx="28" cy="70" r="22" className="winter-gold-fill" />
@@ -75,7 +85,7 @@ export function ChristmasDecorations() {
         <circle cx="28" cy="70" r="22" className="winter-bauble-glint" />
       </svg>
 
-      <svg className="winter-bauble winter-bauble-three" viewBox="0 0 56 116">
+      <svg ref={b3} className="winter-bauble winter-bauble-three" viewBox="0 0 56 116">
         <line x1="28" y1="0" x2="28" y2="48" className="winter-string" />
         <rect x="22" y="48" width="12" height="7" rx="2" className="winter-gold-fill" />
         <circle cx="28" cy="80" r="22" className="winter-lime-fill" />
