@@ -1,0 +1,125 @@
+import { useEffect, useRef } from "react";
+
+interface Flake {
+  x: number;
+  y: number;
+  r: number;
+  vy: number;
+  vx: number;
+  phase: number;
+  opacity: number;
+  depth: number;
+}
+
+export function SnowFall() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (mq.matches) return;
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let rafId = 0;
+    let width = 0;
+    let height = 0;
+    let flakes: Flake[] = [];
+
+    const createFlakes = (w: number, h: number): Flake[] => {
+      const count = w < 768 ? 25 : 60;
+      const list: Flake[] = [];
+      for (let i = 0; i < count; i++) {
+        const depth = i % 3; // 0 = far, 1 = mid, 2 = near
+        const r = depth === 0 ? 1.2 + Math.random() * 0.9 : depth === 1 ? 2 + Math.random() * 1.2 : 3 + Math.random() * 1.5;
+        const vy = depth === 0 ? 0.35 + Math.random() * 0.25 : depth === 1 ? 0.65 + Math.random() * 0.35 : 1.0 + Math.random() * 0.5;
+        const opacity = depth === 0 ? 0.25 + Math.random() * 0.2 : depth === 1 ? 0.4 + Math.random() * 0.25 : 0.6 + Math.random() * 0.3;
+        list.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r,
+          vy,
+          vx: (Math.random() - 0.5) * 0.35,
+          phase: Math.random() * Math.PI * 2,
+          opacity,
+          depth,
+        });
+      }
+      return list;
+    };
+
+    const resize = () => {
+      const parent = canvas.parentElement;
+      if (!parent) return;
+      const rect = parent.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = rect.width;
+      height = rect.height;
+      canvas.width = Math.max(1, Math.floor(width * dpr));
+      canvas.height = Math.max(1, Math.floor(height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (flakes.length === 0) {
+        flakes = createFlakes(width, height);
+      }
+    };
+
+    resize();
+
+    let lastTime = performance.now();
+    const tick = (now: number) => {
+      if (document.hidden) {
+        rafId = requestAnimationFrame(tick);
+        return;
+      }
+      const dt = Math.min((now - lastTime) / 16.667, 2.5);
+      lastTime = now;
+
+      ctx.clearRect(0, 0, width, height);
+      const isLight = document.documentElement.dataset.theme === "light" || document.body.dataset.theme === "light";
+
+      for (const f of flakes) {
+        f.phase += 0.015 * dt;
+        f.y += f.vy * dt;
+        f.x += (f.vx + Math.sin(f.phase) * 0.28) * dt;
+
+        if (f.y > height + f.r) {
+          f.y = -f.r;
+          f.x = Math.random() * width;
+        }
+        if (f.x > width + f.r) f.x = -f.r;
+        if (f.x < -f.r) f.x = width + f.r;
+
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = isLight
+          ? `rgba(140, 165, 130, ${f.opacity * 0.65})`
+          : `rgba(240, 223, 189, ${f.opacity})`;
+        ctx.fill();
+      }
+
+      rafId = requestAnimationFrame(tick);
+    };
+
+    rafId = requestAnimationFrame(tick);
+
+    const onVisibility = () => {
+      if (!document.hidden) {
+        lastTime = performance.now();
+      }
+    };
+
+    window.addEventListener("resize", resize, { passive: true });
+    document.addEventListener("visibilitychange", onVisibility);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener("resize", resize);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, []);
+
+  return <canvas ref={canvasRef} className="winter-snow-canvas" aria-hidden="true" />;
+}
