@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { CandyCaneIcon, GingerbreadIcon, OrnamentIcon } from "./WinterIcons";
 
 const WHATSAPP_URL =
   "https://wa.me/201558408406?text=Hello%20SOLVIXY%2C%20I%27d%20like%20to%20know%20more%20about%20your%20Christmas%20offers.";
@@ -9,6 +10,12 @@ export function SeasonOffers() {
       <div className="wrap">
         <div className="winter-offers-card">
           <div className="winter-offers-top-accent" aria-hidden="true" />
+          <div className="winter-offers-motifs" aria-hidden="true">
+            <OrnamentIcon variant="red" className="winter-offers-ornament-a" />
+            <OrnamentIcon variant="gold" className="winter-offers-ornament-b" />
+            <GingerbreadIcon className="winter-offers-gingerbread" />
+            <CandyCaneIcon className="winter-offers-candycane" />
+          </div>
           <div className="winter-offers-content">
             <span className="winter-offers-eyebrow">SEASON OFFERS</span>
             <h2 id="season-offers-title" className="winter-offers-title">

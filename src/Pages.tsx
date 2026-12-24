@@ -3,6 +3,7 @@ import { StudioHero } from "./StudioHero";
 import { SeasonOffers } from "./SeasonOffers";
 import { SnowDrift } from "./SnowDrift";
 import { WinterGarland } from "./WinterGarland";
+import { CandyCaneIcon, GingerbreadIcon, MiniTreeIcon, StockingIcon } from "./WinterIcons";
 import { isWinterThemeActive } from "./winter";
 
 import {
@@ -169,7 +170,17 @@ export function Footer() {
         </div>
         <div className={"footer-bottom"}>
           <span>{"© 2026 SOLVIXY"}</span>
-          {winter && <span className="winter-footer-greeting">{"Happy holidays from SOLVIXY"}</span>}
+          {winter && (
+            <span className="winter-footer-greeting">
+              <span className="winter-footer-motifs" aria-hidden="true">
+                <MiniTreeIcon />
+                <GingerbreadIcon />
+                <CandyCaneIcon />
+                <StockingIcon />
+              </span>
+              {"Happy holidays from SOLVIXY"}
+            </span>
+          )}
           <div>
             <Link to={"/privacy"}>{"Privacy Policy"}</Link>
             <Link to={"/terms"}>{"Terms of Service"}</Link>
