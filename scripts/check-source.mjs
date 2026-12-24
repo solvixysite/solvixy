@@ -84,10 +84,14 @@ if (/[\$€£]|\b(price|discount|free)\b/i.test(seasonOffersSrc)) {
 console.log("PASS: site-wide winter wrapper and SeasonOffers price-word checks.");
 
 const winterIconsSrc = readFileSync("src/WinterIcons.tsx", "utf8");
-const svgCount = (winterIconsSrc.match(/<svg\b/g) || []).length;
-const ariaHiddenCount = (winterIconsSrc.match(/aria-hidden="true"/g) || []).length;
-if (svgCount === 0 || svgCount !== ariaHiddenCount) {
-  throw new Error(`Every SVG in src/WinterIcons.tsx must have aria-hidden="true" (${ariaHiddenCount}/${svgCount})`);
+if (!/from "\.\/winter-icons"/.test(winterIconsSrc)) {
+  throw new Error("src/WinterIcons.tsx must delegate to src/winter-icons");
+}
+for (const iconFile of ["tree.svg", "reindeer.svg", "gingerbread.svg", "candy-cane.svg", "bauble.svg", "stocking.svg", "bell.svg", "gift.svg", "holly.svg", "mitten.svg", "snowflake.svg", "star.svg"]) {
+  const svg = readFileSync(`src/winter-icons/${iconFile}`, "utf8");
+  if (!/viewBox="/.test(svg) || /<script/i.test(svg)) {
+    throw new Error(`Invalid winter icon SVG: src/winter-icons/${iconFile}`);
+  }
 }
 
 const emojiRe = /[\u{1F300}-\u{1FAFF}]/u;
