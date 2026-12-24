@@ -3937,22 +3937,111 @@ function FinancialDashboardCaseStudy() {
   );
 }
 
-export const routeTitles: Record<string, string> = {
-  "/": "We engineer digital solutions that move businesses forward.",
-  "/about": "Engineering with purpose .",
-  "/services": "Build the right solution .",
-  "/projects": "Work with a purpose .",
-  "/contact": "Make your next move .",
-  "/privacy": "Privacy Policy .",
-  "/terms": "Terms of Service .",
-  "/projects/fluenzy-academy": "Fluenzy Academy .",
-  "/projects/hallaniyat-island": "Hallaniyat Island .",
-  "/projects/wedding-invitation": "Wedding Invitation Website .",
-  "/projects/employees-dashboard": "Employees Dashboard .",
-  "/projects/financial-dashboard": "Financial Dashboard .",
-  "/services/web-development": "Web Development .",
-  "/services/ai-automation": "AI & Intelligent Automation .",
-  "/services/data-analytics": "Data Analytics & Business Intelligence .",
+export type RouteMetadata = {
+  title: string;
+  description: string;
+  ogTitle: string;
+  ogDescription: string;
+};
+
+export const fallbackRouteMetadata: RouteMetadata = {
+  title: "Page not found | SOLVIXY",
+  description: "The page you are looking for does not exist. Return to Solvixy to explore the website.",
+  ogTitle: "Page not found | SOLVIXY",
+  ogDescription: "The page you are looking for does not exist. Return to Solvixy to explore the website.",
+};
+
+export const routeMetadata: Record<string, RouteMetadata> = {
+  "/": {
+    title: "We engineer digital solutions that move businesses forward. | SOLVIXY",
+    description: "Explore Solvixy's web development, data analytics and business intelligence, and AI automation services, along with its approach to digital projects.",
+    ogTitle: "We engineer digital solutions that move businesses forward. | SOLVIXY",
+    ogDescription: "Explore Solvixy's web development, data analytics and business intelligence, and AI automation services, along with its approach to digital projects.",
+  },
+  "/about": {
+    title: "Engineering with purpose. | SOLVIXY",
+    description: "Learn about Solvixy's multidisciplinary approach to software engineering, digital product development, and technology built around business needs.",
+    ogTitle: "Engineering with purpose. | SOLVIXY",
+    ogDescription: "Learn about Solvixy's multidisciplinary approach to software engineering, digital product development, and technology built around business needs.",
+  },
+  "/services": {
+    title: "Build the right solution. | SOLVIXY",
+    description: "Explore Solvixy's web development, data analytics and business intelligence, and AI automation services and illustrative project use cases.",
+    ogTitle: "Build the right solution. | SOLVIXY",
+    ogDescription: "Explore Solvixy's web development, data analytics and business intelligence, and AI automation services and illustrative project use cases.",
+  },
+  "/projects": {
+    title: "Work with a purpose. | SOLVIXY",
+    description: "Browse Solvixy portfolio work, including real client projects and independently developed concepts in web development and data analytics.",
+    ogTitle: "Work with a purpose. | SOLVIXY",
+    ogDescription: "Browse Solvixy portfolio work, including real client projects and independently developed concepts in web development and data analytics.",
+  },
+  "/contact": {
+    title: "Make your next move. | SOLVIXY",
+    description: "Contact Solvixy to discuss the challenge, scope, and technology behind a project, or send an enquiry through the contact form.",
+    ogTitle: "Make your next move. | SOLVIXY",
+    ogDescription: "Contact Solvixy to discuss the challenge, scope, and technology behind a project, or send an enquiry through the contact form.",
+  },
+  "/privacy": {
+    title: "Privacy Policy. | SOLVIXY",
+    description: "Read the Solvixy Privacy Policy for information about personal data, how it is used, and privacy-related practices on the website.",
+    ogTitle: "Privacy Policy. | SOLVIXY",
+    ogDescription: "Read the Solvixy Privacy Policy for information about personal data, how it is used, and privacy-related practices on the website.",
+  },
+  "/terms": {
+    title: "Terms of Service. | SOLVIXY",
+    description: "Review the Solvixy Terms of Service covering the terms that apply to using the website and its content.",
+    ogTitle: "Terms of Service. | SOLVIXY",
+    ogDescription: "Review the Solvixy Terms of Service covering the terms that apply to using the website and its content.",
+  },
+  "/projects/fluenzy-academy": {
+    title: "Fluenzy Academy. | SOLVIXY",
+    description: "See the Fluenzy Academy client project: a landing page presenting English courses, student offers, contact options, and an enquiry form connected to Google Sheets.",
+    ogTitle: "Fluenzy Academy. | SOLVIXY",
+    ogDescription: "See the Fluenzy Academy client project: a landing page presenting English courses, student offers, contact options, and an enquiry form connected to Google Sheets.",
+  },
+  "/projects/hallaniyat-island": {
+    title: "Hallaniyat Island. | SOLVIXY",
+    description: "Explore the Hallaniyat Island client project, combining a diving and sea activities website with visitor registration and an administrative dashboard.",
+    ogTitle: "Hallaniyat Island. | SOLVIXY",
+    ogDescription: "Explore the Hallaniyat Island client project, combining a diving and sea activities website with visitor registration and an administrative dashboard.",
+  },
+  "/projects/wedding-invitation": {
+    title: "Wedding Invitation Website. | SOLVIXY",
+    description: "View a wedding invitation website concept with a countdown, venue details, event schedule, photo gallery, and RSVP prompt.",
+    ogTitle: "Wedding Invitation Website. | SOLVIXY",
+    ogDescription: "View a wedding invitation website concept with a countdown, venue details, event schedule, photo gallery, and RSVP prompt.",
+  },
+  "/projects/employees-dashboard": {
+    title: "Employees Dashboard. | SOLVIXY",
+    description: "Explore an Employees Report workforce analytics concept with employee KPIs, center and department views, hiring history, and filters.",
+    ogTitle: "Employees Dashboard. | SOLVIXY",
+    ogDescription: "Explore an Employees Report workforce analytics concept with employee KPIs, center and department views, hiring history, and filters.",
+  },
+  "/projects/financial-dashboard": {
+    title: "Financial Dashboard. | SOLVIXY",
+    description: "View a financial analytics concept presenting sales, profit, units, discounts, country comparisons, product rankings, and customer segments.",
+    ogTitle: "Financial Dashboard. | SOLVIXY",
+    ogDescription: "View a financial analytics concept presenting sales, profit, units, discounts, country comparisons, product rankings, and customer segments.",
+  },
+  "/services/web-development": {
+    title: "Web Development. | SOLVIXY",
+    description: "Explore web development services for responsive websites, web applications, business platforms, e-commerce, and workflow integrations.",
+    ogTitle: "Web Development. | SOLVIXY",
+    ogDescription: "Explore web development services for responsive websites, web applications, business platforms, e-commerce, and workflow integrations.",
+  },
+  "/services/ai-automation": {
+    title: "AI & Intelligent Automation. | SOLVIXY",
+    description: "Explore practical AI and automation use cases including assistants, document processing, workflow automation, search, and application integrations.",
+    ogTitle: "AI & Intelligent Automation. | SOLVIXY",
+    ogDescription: "Explore practical AI and automation use cases including assistants, document processing, workflow automation, search, and application integrations.",
+  },
+  "/services/data-analytics": {
+    title: "Data Analytics & Business Intelligence. | SOLVIXY",
+    description: "Explore data analytics and business intelligence use cases including dashboards, reporting, customer analysis, data preparation, and sales forecasting.",
+    ogTitle: "Data Analytics & Business Intelligence. | SOLVIXY",
+    ogDescription: "Explore data analytics and business intelligence use cases including dashboards, reporting, customer analysis, data preparation, and sales forecasting.",
+  },
 };
 
 export const routes: Record<string, () => ReactNode> = {

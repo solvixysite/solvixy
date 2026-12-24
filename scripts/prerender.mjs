@@ -19,7 +19,13 @@ function escapeHtml(value) {
 }
 
 try {
-  const { isWinterThemeActive, prerenderRoutes, renderRoute, routeTitles } = await vite.ssrLoadModule(
+  const {
+    isWinterThemeActive,
+    prerenderRoutes,
+    renderRoute,
+    routeMetadata,
+    fallbackRouteMetadata,
+  } = await vite.ssrLoadModule(
     "/src/entry-server.tsx",
   );
   const template = await readFile("dist/index.html", "utf8");
@@ -38,16 +44,24 @@ try {
     );
   }
 
-  function createRouteDocument(route, title, markup) {
+  function createRouteDocument(route, metadata, markup) {
     const expectedH1 = markup.match(/<h1\b[^>]*>[\s\S]*?<\/h1>/)?.[0];
     if (!expectedH1) {
       throw new Error(`Cannot prerender ${route}: the rendered route has no primary H1.`);
     }
 
     const renderedRoot = `<div id="root">${markup}</div>`;
+    const descriptionTag = `<meta name="description" content="${escapeHtml(metadata.description)}" />`;
+    const openGraphTags = [
+      `<meta property="og:title" content="${escapeHtml(metadata.ogTitle)}" />`,
+      `<meta property="og:description" content="${escapeHtml(metadata.ogDescription)}" />`,
+    ].join("\n    ");
     const html = template
       .replace(rootPlaceholder, renderedRoot)
-      .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(title)} | SOLVIXY</title>`)
+      .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(metadata.title)}</title>`)
+      .replace(/<meta\s+name=["']description["'][^>]*>/i, descriptionTag)
+      .replace(/\s*<meta\s+property=["']og:(?:title|description)["'][^>]*>/gi, "")
+      .replace("</head>", `    ${openGraphTags}\n  </head>`)
       .replace(
         '<html lang="en">',
         `<html lang="en" ${winterAttribute}>`,
@@ -59,6 +73,11 @@ try {
     if (!html.includes(expectedH1)) {
       throw new Error(`Cannot prerender ${route}: its primary H1 is missing from the generated document.`);
     }
+    for (const tag of [descriptionTag, ...openGraphTags.split("\n    ")]) {
+      if (!html.includes(tag)) {
+        throw new Error(`Cannot prerender ${route}: expected metadata is missing from the generated document.`);
+      }
+    }
 
     return html;
   }
@@ -66,8 +85,11 @@ try {
   for (const route of prerenderRoutes) {
     const markup = renderRoute(route);
     const outputPath = route === "/" ? "dist/index.html" : `dist${route}.html`;
-    const title = routeTitles[route];
-    const html = createRouteDocument(route, title, markup);
+    const metadata = routeMetadata[route];
+    if (!metadata) {
+      throw new Error(`Cannot prerender ${route}: route metadata is missing.`);
+    }
+    const html = createRouteDocument(route, metadata, markup);
 
     await mkdir(dirname(outputPath), { recursive: true });
     await writeFile(outputPath, html, "utf8");
@@ -76,7 +98,7 @@ try {
   const notFoundMarkup = renderRoute("/__not-found__");
   const notFoundHtml = createRouteDocument(
     "/__not-found__",
-    "Page not found",
+    fallbackRouteMetadata,
     notFoundMarkup,
   );
   await writeFile("dist/404.html", notFoundHtml, "utf8");

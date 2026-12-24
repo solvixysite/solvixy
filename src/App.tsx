@@ -6,7 +6,13 @@ import {
   useScroll,
   useSpring,
 } from "framer-motion";
-import { routes, routeTitles, Footer, NotFoundPage } from "./Pages";
+import {
+  routes,
+  routeMetadata,
+  fallbackRouteMetadata,
+  Footer,
+  NotFoundPage,
+} from "./Pages";
 import { isWinterThemeActive } from "./winter";
 import { SnowFall } from "./SnowFall";
 import { WinterGarland } from "./WinterGarland";
@@ -214,7 +220,27 @@ export default function App() {
     };
   }, []);
   useEffect(() => {
-    document.title = `${routeTitles[route] || "Page not found"} | SOLVIXY`;
+    const metadata = routeMetadata[route] || fallbackRouteMetadata;
+    document.title = metadata.title;
+
+    function updateMetaTag(selector: string, attribute: "name" | "property", key: string, content: string) {
+      let tag = document.head.querySelector<HTMLMetaElement>(selector);
+      if (!tag) {
+        tag = document.createElement("meta");
+        tag.setAttribute(attribute, key);
+        document.head.append(tag);
+      }
+      tag.content = content;
+    }
+
+    updateMetaTag('meta[name="description"]', "name", "description", metadata.description);
+    updateMetaTag('meta[property="og:title"]', "property", "og:title", metadata.ogTitle);
+    updateMetaTag(
+      'meta[property="og:description"]',
+      "property",
+      "og:description",
+      metadata.ogDescription,
+    );
     main.current?.focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: "instant" });
   }, [route]);
