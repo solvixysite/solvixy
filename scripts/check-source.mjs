@@ -9,8 +9,12 @@ const all = pages + app + interactive + data;
 const routes = [...pages.matchAll(/"(\/[^"\n]*)"\s*:\s*\(\)\s*=>/g)].map(
   (m) => m[1],
 );
-assert.equal(routes.length, 12);
-assert.equal(new Set(routes).size, 12);
+assert.equal(routes.length, 15);
+assert.equal(new Set(routes).size, 15);
+assert.ok(routes.includes("/projects/wedding-invitation"));
+assert.ok(routes.includes("/projects/employees-dashboard"));
+assert.ok(routes.includes("/projects/financial-dashboard"));
+assert.match(pages, /CONCEPT PROJECT/);
 for (const m of pages.matchAll(/href=\{"#(\/[^"\n]*)"\}/g))
   assert.ok(routes.includes(m[1]), `Broken route: ${m[1]}`);
 assert.doesNotMatch(
@@ -47,7 +51,7 @@ assert.match(interactive, /from ["']framer-motion["']/);
 assert.match(app, /AnimatePresence/);
 assert.doesNotMatch(all, /cdn\.jsdelivr\.net|\/api\/contact/);
 console.log(
-  "PASS: 12 routes, internal route links, 3 service groups, 18 use cases, four social channels, brand assets, team removal, local-only form and Framer Motion imports.",
+  "PASS: 15 routes, internal route links, 3 service groups, 18 use cases, four social channels, brand assets, team removal, local-only form and Framer Motion imports.",
 );
 
 const studioHeroSrc = readFileSync("src/StudioHero.tsx", "utf8");

@@ -5445,3 +5445,248 @@ h3 {
     transform: translateY(-1px);
   }
 }
+
+/* Wedding invitation concept case study */
+.wedding-case-study .case-meta {
+  flex-wrap: wrap;
+  row-gap: 10px;
+}
+
+.wedding-case-study > .wedding-case-hero {
+  margin: 0 0 34px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+}
+
+.wedding-case-hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.wedding-case-study > article ul {
+  margin: 14px 0 0;
+  padding-left: 22px;
+  color: var(--secondary);
+}
+
+.wedding-case-study > article li + li {
+  margin-top: 8px;
+}
+
+.wedding-showcase {
+  display: grid;
+  gap: clamp(24px, 4vw, 48px);
+  padding: 12px 0 34px;
+}
+
+.wedding-showcase figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.wedding-screen-frame {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  box-shadow: 0 12px 32px rgba(20, 24, 18, 0.1);
+}
+
+.wedding-zoom-trigger {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.wedding-screen-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.wedding-showcase figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 2px 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.wedding-showcase figcaption span:first-child {
+  color: var(--accent-text);
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 9px;
+  letter-spacing: 0.07em;
+}
+
+.wedding-desktop-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.wedding-desktop-card:nth-child(1),
+.wedding-desktop-card:nth-child(2) {
+  grid-column: span 3;
+}
+
+.wedding-desktop-card:nth-child(n + 3) {
+  grid-column: span 2;
+}
+
+.wedding-mobile-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+}
+
+.wedding-mobile-heading .mono {
+  color: var(--accent-text);
+}
+
+.wedding-mobile-heading p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.wedding-mobile-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: start;
+  gap: 18px;
+}
+
+.wedding-phone-frame {
+  overflow: hidden;
+  border: 5px solid var(--panel);
+  border-radius: 17px;
+  outline: 1px solid var(--line);
+  background: var(--panel);
+  box-shadow: 0 14px 30px rgba(20, 24, 18, 0.14);
+}
+
+.wedding-phone-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.wedding-phone-card figcaption {
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.dashboard-card-image,
+.dashboard-image-trigger {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.dashboard-card-image {
+  height: 100%;
+}
+
+.dashboard-case-hero {
+  margin: 0 0 34px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+}
+
+.dashboard-case-hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.dashboard-case-links {
+  display: flex;
+  align-items: center;
+  padding-top: 10px;
+}
+
+.dashboard-case-links a {
+  color: var(--accent-text);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.wedding-case-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 22px;
+  padding-top: 10px;
+}
+
+.wedding-case-links a {
+  color: var(--accent-text);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 1000px) {
+  .wedding-mobile-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .wedding-desktop-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .wedding-desktop-card:nth-child(n) {
+    grid-column: span 1;
+  }
+
+  .wedding-desktop-card:last-child {
+    grid-column: span 2;
+  }
+
+  .wedding-mobile-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .wedding-mobile-heading {
+    display: block;
+  }
+
+  .wedding-mobile-heading p {
+    margin-top: 6px;
+  }
+}
+
+@media (max-width: 520px) {
+  .wedding-desktop-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wedding-desktop-card:nth-child(n) {
+    grid-column: auto;
+  }
+
+  .wedding-mobile-grid {
+    gap: 12px;
+  }
+}

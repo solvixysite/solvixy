@@ -293,6 +293,37 @@ function Section5() {
   );
 }
 
+function ConceptDashboardCard({
+  path,
+  title,
+  image,
+  imageAlt,
+  description,
+}: {
+  path: string;
+  title: string;
+  image: string;
+  imageAlt: string;
+  description: string;
+}) {
+  return (
+    <Link className={"project-card"} to={path} aria-label={"View " + title + " case study"}>
+      <div className={"project-cover"}>
+        <img src={image} alt={imageAlt} loading={"lazy"} />
+      </div>
+      <div className={"project-copy"}>
+        <div className={"project-title"}>
+          <h3>{title}</h3>
+          <span className={"project-badge"}>{"CONCEPT PROJECT"}</span>
+        </div>
+        <span className={"mono muted"}>{"DATA ANALYTICS & BI"}</span>
+        <p>{description}</p>
+        <span className={"text-link"}>{"View case study ↗"}</span>
+      </div>
+    </Link>
+  );
+}
+
 function ProjectCards() {
   return (
     <div className={"project-grid"}>
@@ -353,6 +384,54 @@ function ProjectCards() {
           <span className={"text-link"}>{"View case study ↗"}</span>
         </div>
       </Link>
+
+      <Link
+        className={"project-card"}
+        to={"/projects/wedding-invitation"}
+        aria-label={"View Wedding Invitation concept project"}
+      >
+        <div className={"project-cover"}>
+          <img
+            src={"/projects/Wedding-Invitation/home_lap.jpeg"}
+            alt={"Sarah and James wedding invitation website home page"}
+            loading={"lazy"}
+          />
+        </div>
+        <div className={"project-copy"}>
+          <div className={"project-title"}>
+            <h3>{"Wedding Invitation Website"}</h3>
+            <span className={"project-badge"}>{"CONCEPT PROJECT"}</span>
+          </div>
+          <span className={"mono muted"}>
+            {"WEDDING WEBSITE / DIGITAL INVITATION"}
+          </span>
+          <p>
+            {
+              "A single-page invitation concept bringing the couple’s story, event details, schedule, gallery and RSVP prompt together."
+            }
+          </p>
+          <span className={"text-link"}>{"View case study ↗"}</span>
+        </div>
+      </Link>
+
+      <ConceptDashboardCard
+        path={"/projects/employees-dashboard"}
+        title={"Employees Dashboard"}
+        image={"/projects/Employees-dashboard/dashboard.png"}
+        imageAlt={"Employees Report workforce analytics dashboard"}
+        description={
+          "A workforce analytics concept presenting employee, department, center and hiring-trend views."
+        }
+      />
+      <ConceptDashboardCard
+        path={"/projects/financial-dashboard"}
+        title={"Financial Dashboard"}
+        image={"/projects/Fainancial-dashboard/finance_dashboard.png"}
+        imageAlt={"Financials Dashboard executive financial analytics dashboard"}
+        description={
+          "An executive financial analytics concept for comparing sales, profit, discounts, products and customer segments."
+        }
+      />
     </div>
   );
 }
@@ -2753,7 +2832,13 @@ type CaseStudyGalleryImage = {
   alt: string;
 };
 
-function CaseStudyGallery({ images }: { images: CaseStudyGalleryImage[] }) {
+function CaseStudyGallery({
+  images,
+  renderImages,
+}: {
+  images: CaseStudyGalleryImage[];
+  renderImages?: (openImage: (index: number) => void) => ReactNode;
+}) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
   useEffect(() => {
@@ -2796,6 +2881,9 @@ function CaseStudyGallery({ images }: { images: CaseStudyGalleryImage[] }) {
 
   return (
     <>
+      {renderImages ? (
+        renderImages((index) => setActiveIndex(index))
+      ) : (
       <div className={"gallery"}>
         {images.map((image, index) => (
           <button
@@ -2809,6 +2897,7 @@ function CaseStudyGallery({ images }: { images: CaseStudyGalleryImage[] }) {
           </button>
         ))}
       </div>
+      )}
 
       {activeIndex !== null && (
         <div
@@ -3238,6 +3327,577 @@ function HallaniyatIslandCaseStudy() {
   );
 }
 
+const weddingDesktopScreens = [
+  {
+    src: "/projects/Wedding-Invitation/countdaown_lap.jpeg",
+    alt: "Desktop wedding invitation countdown section",
+    label: "Countdown",
+  },
+  {
+    src: "/projects/Wedding-Invitation/location_lap.jpeg",
+    alt: "Desktop wedding venue and map section",
+    label: "Venue",
+  },
+  {
+    src: "/projects/Wedding-Invitation/theday_lap.jpeg",
+    alt: "Desktop wedding day event schedule",
+    label: "Order of events",
+  },
+  {
+    src: "/projects/Wedding-Invitation/gallery_lap.jpeg",
+    alt: "Desktop wedding photo gallery section",
+    label: "Photo gallery",
+  },
+  {
+    src: "/projects/Wedding-Invitation/footer_lap.jpeg",
+    alt: "Desktop RSVP prompt and wedding invitation footer",
+    label: "RSVP and footer",
+  },
+];
+
+const weddingMobileScreens = [
+  {
+    src: "/projects/Wedding-Invitation/1.jpeg",
+    alt: "Mobile wedding invitation opening screen",
+    label: "Invitation",
+  },
+  {
+    src: "/projects/Wedding-Invitation/2.jpeg",
+    alt: "Mobile wedding countdown screen",
+    label: "Countdown",
+  },
+  {
+    src: "/projects/Wedding-Invitation/3.jpeg",
+    alt: "Mobile wedding venue and location screen",
+    label: "Venue",
+  },
+  {
+    src: "/projects/Wedding-Invitation/4.jpeg",
+    alt: "Mobile wedding event schedule screen",
+    label: "Order of events",
+  },
+  {
+    src: "/projects/Wedding-Invitation/5.jpeg",
+    alt: "Mobile wedding photo gallery screen",
+    label: "Photo gallery",
+  },
+  {
+    src: "/projects/Wedding-Invitation/6.jpeg",
+    alt: "Mobile wedding RSVP screen",
+    label: "RSVP",
+  },
+];
+
+const weddingHeroImage = {
+  src: "/projects/Wedding-Invitation/home_lap.jpeg",
+  alt: "Sarah and James invitation presented on a desktop screen",
+};
+
+function WeddingInvitationShowcase() {
+  const weddingDesktopGallery = [
+    {
+      src: "/projects/Wedding-Invitation/home_lap.jpeg",
+      alt: "Desktop view of the Sarah and James wedding invitation",
+    },
+    ...weddingDesktopScreens,
+  ];
+
+  return (
+    <div className={"wedding-showcase"}>
+      <CaseStudyGallery
+        images={weddingDesktopGallery}
+        renderImages={(openImage) => (
+          <>
+            <figure className={"wedding-desktop-feature"}>
+              <div className={"wedding-screen-frame"}>
+                <button type={"button"} className={"wedding-zoom-trigger"} onClick={() => openImage(0)} aria-label={"Open image 1: " + weddingDesktopGallery[0].alt}>
+                  <img src={weddingDesktopGallery[0].src} alt={weddingDesktopGallery[0].alt} loading={"lazy"} />
+                </button>
+              </div>
+              <figcaption>
+                <span>{"01 / DESKTOP"}</span>
+                <span>{"Invitation landing view"}</span>
+              </figcaption>
+            </figure>
+
+            <div className={"wedding-desktop-grid"} aria-label={"More desktop screens"}>
+              {weddingDesktopScreens.map((screen, index) => (
+                <figure className={"wedding-desktop-card"} key={screen.src}>
+                  <div className={"wedding-screen-frame"}>
+                    <button type={"button"} className={"wedding-zoom-trigger"} onClick={() => openImage(index + 1)} aria-label={"Open image " + (index + 2) + ": " + screen.alt}>
+                      <img src={screen.src} alt={screen.alt} loading={"lazy"} />
+                    </button>
+                  </div>
+                  <figcaption>
+                    <span>{String(index + 2).padStart(2, "0")} / DESKTOP</span>
+                    <span>{screen.label}</span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </>
+        )}
+      />
+
+      <div className={"wedding-mobile-heading"}>
+        <span className={"mono"}>{"MOBILE VIEWS"}</span>
+        <p>{"The same invitation, arranged for a narrow screen."}</p>
+      </div>
+      <CaseStudyGallery images={weddingMobileScreens} renderImages={(openImage) => (
+        <div className={"wedding-mobile-grid"} aria-label={"Mobile screen captures"}>
+          {weddingMobileScreens.map((screen, index) => (
+            <figure className={"wedding-phone-card"} key={screen.src}>
+              <div className={"wedding-phone-frame"}>
+                <button type={"button"} className={"wedding-zoom-trigger"} onClick={() => openImage(index)} aria-label={"Open image " + (index + 1) + ": " + screen.alt}>
+                  <img src={screen.src} alt={screen.alt} loading={"lazy"} />
+                </button>
+              </div>
+              <figcaption>
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                <span>{screen.label}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      )} />
+    </div>
+  );
+}
+
+function WeddingInvitationCaseStudy() {
+  return (
+    <>
+      <motion.section
+        className={"wrap page-intro"}
+        id={"home"}
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.55, ease: "easeOut" }}
+      >
+        <Link className={"crumb"} to={"/projects"}>
+          {"Home / Projects / Wedding Invitation"}
+        </Link>
+        <div className={"eyebrow"}>
+          <span className={"mini-line"}></span>
+          {"WEDDING WEBSITE / CONCEPT PROJECT"}
+        </div>
+        <h1>
+          {"Wedding Invitation Website"}
+          <span className={"lime-dot"}>{"."}</span>
+        </h1>
+        <p>
+          {
+            "A digital invitation concept for Sarah and James, bringing their wedding details into one editorial, scrollable experience."
+          }
+        </p>
+      </motion.section>
+
+      <section className={"section wrap case-study wedding-case-study"}>
+        <div className={"case-meta"}>
+          <span>{"Project type: Concept project"}</span>
+          <span>{"Category: Wedding invitation website"}</span>
+          <span>{"Format: Responsive single-page site"}</span>
+        </div>
+
+        <CaseStudyGallery images={[weddingHeroImage]} renderImages={(openImage) => (
+          <figure className={"wedding-case-hero"}>
+            <button type={"button"} className={"wedding-zoom-trigger"} onClick={() => openImage(0)} aria-label={"Open image 1: " + weddingHeroImage.alt}>
+              <img src={weddingHeroImage.src} alt={weddingHeroImage.alt} fetchPriority={"high"} />
+            </button>
+          </figure>
+        )} />
+
+        <article>
+          <span className={"mono"}>{"01"}</span>
+          <div>
+            <h2>{"Project overview"}</h2>
+            <p>
+              {
+                "The one-page concept introduces Sarah and James, then guides guests through the countdown, venue, event schedule, photo gallery and RSVP prompt."
+              }
+            </p>
+          </div>
+        </article>
+        <article>
+          <span className={"mono"}>{"02"}</span>
+          <div>
+            <h2>{"Goals and design direction"}</h2>
+            <p>
+              {
+                "The page uses a warm ivory canvas, deep brown panels and muted gold details. Cormorant Garamond provides the expressive serif typography, balanced by Jost for supporting text and navigation."
+              }
+            </p>
+            <p>
+              {
+                "Its single-page structure keeps practical details close to the invitation while the anchor navigation offers direct access to the main sections."
+              }
+            </p>
+          </div>
+        </article>
+        <article>
+          <span className={"mono"}>{"03"}</span>
+          <div>
+            <h2>{"Features in the implementation"}</h2>
+            <ul>
+              <li>{"Section navigation for the date, venue, schedule, gallery and RSVP."}</li>
+              <li>{"A live countdown display for the wedding date."}</li>
+              <li>{"Venue details with an embedded Google Maps view."}</li>
+              <li>{"An event timeline and seven-image photo gallery."}</li>
+              <li>{"Scroll-reveal transitions and a background music control."}</li>
+              <li>
+                {
+                  "An RSVP button configured to open WhatsApp; its current link contains a placeholder phone number."
+                }
+              </li>
+            </ul>
+          </div>
+        </article>
+        <article>
+          <span className={"mono"}>{"04"}</span>
+          <div>
+            <h2>{"Technology and implementation"}</h2>
+            <p>
+              {
+                "The public repository contains a standalone HTML page with embedded CSS and JavaScript, plus local image and audio assets. Cormorant Garamond and Jost are loaded from Google Fonts; the venue uses a Google Maps embed."
+              }
+            </p>
+          </div>
+        </article>
+        <article>
+          <span className={"mono"}>{"05"}</span>
+          <div>
+            <h2>{"Desktop and mobile showcase"}</h2>
+            <p>
+              {
+                "The desktop captures show the wide page composition. Portrait captures below follow the same sections in their mobile layout."
+              }
+            </p>
+          </div>
+        </article>
+
+        <WeddingInvitationShowcase />
+
+        <article>
+          <span className={"mono"}>{"06"}</span>
+          <div>
+            <h2>{"Concept details"}</h2>
+            <p>
+              {
+                "The invitation content is illustrative. Its displayed wedding date is September 14, 2026, and the RSVP link currently uses an all-zero WhatsApp number, so the demo should not be used to submit a real RSVP."
+              }
+            </p>
+          </div>
+        </article>
+
+        <div className={"wedding-case-links"}>
+          <a
+            href={"https://sara-james-wedding.vercel.app/"}
+            target={"_blank"}
+            rel={"noopener noreferrer"}
+          >
+            {"View live demo ↗"}
+          </a>
+          <Link to={"/projects"}>{"Back to projects"}</Link>
+        </div>
+      </section>
+      <Section17 />
+    </>
+  );
+}
+
+const employeesDashboardImage = {
+  src: "/projects/Employees-dashboard/dashboard.png",
+  alt: "Employees Report workforce and HR analytics dashboard",
+};
+
+function EmployeesDashboardCaseStudy() {
+  return (
+    <>
+      <motion.section
+        className={"wrap page-intro"}
+        id={"home"}
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.55, ease: "easeOut" }}
+      >
+        <Link className={"crumb"} to={"/projects"}>
+          {"Home / Projects / Employees Dashboard"}
+        </Link>
+        <div className={"eyebrow"}>
+          <span className={"mini-line"}></span>
+          {"DATA ANALYTICS & BI / CONCEPT PROJECT"}
+        </div>
+        <h1>
+          {"Employees Report — Workforce & HR Analytics Dashboard"}
+          <span className={"lime-dot"}>{"."}</span>
+        </h1>
+        <p>
+          {
+            "A workforce analytics concept for exploring employee distribution, operational centers, departments and hiring trends."
+          }
+        </p>
+      </motion.section>
+
+      <section className={"section wrap case-study dashboard-case-study"}>
+        <div className={"case-meta"}>
+          <span>{"Project type: Concept project"}</span>
+          <span>{"Category: Data Analytics & BI"}</span>
+          <span>{"Coverage: Five centers and five territories"}</span>
+        </div>
+
+        <CaseStudyGallery
+          images={[employeesDashboardImage]}
+          renderImages={(openImage) => (
+            <figure className={"dashboard-case-hero"}>
+              <button
+                type={"button"}
+                className={"dashboard-image-trigger"}
+                onClick={() => openImage(0)}
+                aria-label={"Open dashboard image: " + employeesDashboardImage.alt}
+              >
+                <img
+                  src={employeesDashboardImage.src}
+                  alt={employeesDashboardImage.alt}
+                  fetchPriority={"high"}
+                />
+              </button>
+            </figure>
+          )}
+        />
+
+        <article>
+          <span className={"mono"}>{"01"}</span>
+          <div>
+            <h2>{"Project overview"}</h2>
+            <p>
+              {
+                "The Employees Report brings workforce indicators into one dashboard view for HR teams, managers and decision-makers. The supplied concept displays 689 employees, $1.4M in monthly salary, 9,441 overtime hours, 523 unpaid leaves and an average job rating of 3.59 out of 5."
+              }
+            </p>
+            <p>
+              {
+                "Its coverage includes the East, Main, North, South and West centers, alongside Egypt, Lebanon, Saudi Arabia, Syria and the United Arab Emirates."
+              }
+            </p>
+          </div>
+        </article>
+        <article>
+          <span className={"mono"}>{"02"}</span>
+          <div>
+            <h2>{"The challenge"}</h2>
+            <p>
+              {
+                "This concept addresses common reporting-design concerns: crowded KPI hierarchy, filters that compete for attention, and workforce differences that can be difficult to compare at a glance. These are design goals for the dashboard, not verified issues from a real client engagement."
+              }
+            </p>
+          </div>
+        </article>
+        <article>
+          <span className={"mono"}>{"03"}</span>
+          <div>
+            <h2>{"The solution"}</h2>
+            <p>
+              {
+                "A compact KPI row leads into a coordinated set of employee-by-center, department, regional and gender views, with hiring history alongside them. Center and employee-related filters are grouped in a left-side panel to keep the main charts in view."
+              }
+            </p>
+          </div>
+        </article>
+        <article>
+          <span className={"mono"}>{"04"}</span>
+          <div>
+            <h2>{"Key features"}</h2>
+            <ul>
+              <li>{"Executive workforce KPIs for employees, salary, overtime, leave and job rating."}</li>
+              <li>{"Operational-center selection for East, Main, North, South and West."}</li>
+              <li>{"Departmental workforce distribution, including Manufacturing (140), Quality Control (89) and Account Management (84)."}</li>
+              <li>{"Historical hiring trend from 2016 to 2020, with a visible peak of 248 in 2019."}</li>
+              <li>{"Gender and geographic workforce distribution views."}</li>
+              <li>{"Department, gender, name and country filter controls."}</li>
+            </ul>
+          </div>
+        </article>
+        <article>
+          <span className={"mono"}>{"05"}</span>
+          <div>
+            <h2>{"Technology and implementation"}</h2>
+            <p>
+              {
+                "The supplied material contains a dashboard screenshot but no implementation source or project documentation. The technology stack and data connections cannot be verified from the available asset."
+              }
+            </p>
+          </div>
+        </article>
+        <article>
+          <span className={"mono"}>{"06"}</span>
+          <div>
+            <h2>{"Concept outcome"}</h2>
+            <p>
+              {
+                "The concept demonstrates how workforce KPIs, filter controls and department, location and time-based views can be organized on one reporting canvas. The displayed figures are part of the supplied concept image and do not represent verified live company data or measured business results."
+              }
+            </p>
+          </div>
+        </article>
+
+        <div className={"dashboard-case-links"}>
+          <Link to={"/projects"}>{"Back to projects"}</Link>
+        </div>
+      </section>
+      <Section17 />
+    </>
+  );
+}
+
+const financialDashboardImage = {
+  src: "/projects/Fainancial-dashboard/finance_dashboard.png",
+  alt: "Financials Dashboard executive revenue and profitability analytics dashboard",
+};
+
+function FinancialDashboardCaseStudy() {
+  return (
+    <>
+      <motion.section
+        className={"wrap page-intro"}
+        id={"home"}
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.55, ease: "easeOut" }}
+      >
+        <Link className={"crumb"} to={"/projects"}>
+          {"Home / Projects / Financial Dashboard"}
+        </Link>
+        <div className={"eyebrow"}>
+          <span className={"mini-line"}></span>
+          {"DATA ANALYTICS & BI / CONCEPT PROJECT"}
+        </div>
+        <h1>
+          {"Financials Dashboard — Executive Revenue & Profitability Analytics"}
+          <span className={"lime-dot"}>{"."}</span>
+        </h1>
+        <p>
+          {
+            "An executive-oriented financial analytics concept for exploring sales, profitability, discounts, product performance and customer segments."
+          }
+        </p>
+      </motion.section>
+
+      <section className={"section wrap case-study dashboard-case-study"}>
+        <div className={"case-meta"}>
+          <span>{"Project type: Concept project"}</span>
+          <span>{"Category: Data Analytics & BI"}</span>
+          <span>{"Reporting period: FY 2013–2014"}</span>
+        </div>
+
+        <CaseStudyGallery
+          images={[financialDashboardImage]}
+          renderImages={(openImage) => (
+            <figure className={"dashboard-case-hero"}>
+              <button
+                type={"button"}
+                className={"dashboard-image-trigger"}
+                onClick={() => openImage(0)}
+                aria-label={"Open dashboard image: " + financialDashboardImage.alt}
+              >
+                <img
+                  src={financialDashboardImage.src}
+                  alt={financialDashboardImage.alt}
+                  fetchPriority={"high"}
+                />
+              </button>
+            </figure>
+          )}
+        />
+
+        <article>
+          <span className={"mono"}>{"01"}</span>
+          <div>
+            <h2>{"Project overview"}</h2>
+            <p>
+              {
+                "The Financials Dashboard brings headline sales, profit, units and discount indicators into an executive reporting view. The supplied screenshot displays $113.5M in sales, $16.2M in profit, 1.1M units sold and $13.3K in average discounts for FY 2013–2014."
+              }
+            </p>
+            <p>
+              {
+                "Its country controls cover Canada, France, Germany, Mexico and the United States."
+              }
+            </p>
+          </div>
+        </article>
+        <article>
+          <span className={"mono"}>{"02"}</span>
+          <div>
+            <h2>{"The challenge"}</h2>
+            <p>
+              {
+                "This concept explores a common financial-reporting design challenge: making sales, profit and discounts easy to distinguish while keeping product, country and customer-segment comparisons readable. These are presentation goals, not verified issues experienced by a real company."
+              }
+            </p>
+          </div>
+        </article>
+        <article>
+          <span className={"mono"}>{"03"}</span>
+          <div>
+            <h2>{"The solution"}</h2>
+            <p>
+              {
+                "A dark dashboard canvas groups four headline KPIs above the analytical views. Blue sales marks, green profit marks and amber discount accents separate the measures, while the country controls sit in a dedicated top row."
+              }
+            </p>
+            <p>
+              {
+                "The lower charts place country sales, annual sales and profit, and product-by-segment comparisons alongside the discount-band and product-ranking views."
+              }
+            </p>
+          </div>
+        </article>
+        <article>
+          <span className={"mono"}>{"04"}</span>
+          <div>
+            <h2>{"Key features"}</h2>
+            <ul>
+              <li>{"Executive KPI overview for sales, profit, units sold and average discounts."}</li>
+              <li>{"Country filter controls for Canada, France, Germany, Mexico and the United States."}</li>
+              <li>{"Sales and profit trend comparison across FY 2013–2014."}</li>
+              <li>{"Discount distribution by None (6.36%), Low (29.71%), Medium (32.19%) and High (31.74%)."}</li>
+              <li>{"Product performance ranking and sales-by-segment comparison."}</li>
+              <li>{"Country sales comparison across the five displayed markets."}</li>
+            </ul>
+          </div>
+        </article>
+        <article>
+          <span className={"mono"}>{"05"}</span>
+          <div>
+            <h2>{"Technology and implementation"}</h2>
+            <p>
+              {
+                "The supplied material contains a dashboard screenshot but no implementation source or project documentation. The dashboard platform, charting tools and data connections cannot be verified from the available asset."
+              }
+            </p>
+          </div>
+        </article>
+        <article>
+          <span className={"mono"}>{"06"}</span>
+          <div>
+            <h2>{"Concept outcome"}</h2>
+            <p>
+              {
+                "The concept demonstrates a way to scan headline financial indicators and compare country, discount, product and segment views from one canvas. Some plotted product and country amounts do not reconcile with the headline sales KPI, so detailed breakdown values should be treated as illustrative rather than reconciled financial data."
+              }
+            </p>
+          </div>
+        </article>
+
+        <div className={"dashboard-case-links"}>
+          <Link to={"/projects"}>{"Back to projects"}</Link>
+        </div>
+      </section>
+      <Section17 />
+    </>
+  );
+}
+
 export const routeTitles: Record<string, string> = {
   "/": "We engineer digital solutions that move businesses forward.",
   "/about": "Engineering with purpose .",
@@ -3248,6 +3908,9 @@ export const routeTitles: Record<string, string> = {
   "/terms": "Terms of Service .",
   "/projects/fluenzy-academy": "Fluenzy Academy .",
   "/projects/hallaniyat-island": "Hallaniyat Island .",
+  "/projects/wedding-invitation": "Wedding Invitation Website .",
+  "/projects/employees-dashboard": "Employees Dashboard .",
+  "/projects/financial-dashboard": "Financial Dashboard .",
   "/services/web-development": "Web Development .",
   "/services/ai-automation": "AI & Intelligent Automation .",
   "/services/data-analytics": "Data Analytics & Business Intelligence .",
@@ -3340,6 +4003,9 @@ export const routes: Record<string, () => ReactNode> = {
       <Section17 />
     </>
   ),
+  "/projects/wedding-invitation": () => <WeddingInvitationCaseStudy />,
+  "/projects/employees-dashboard": () => <EmployeesDashboardCaseStudy />,
+  "/projects/financial-dashboard": () => <FinancialDashboardCaseStudy />,
   "/services/web-development": () => (
     <>
       <Section29 />
