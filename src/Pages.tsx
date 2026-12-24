@@ -178,7 +178,7 @@ export function Footer() {
                 <CandyCaneIcon />
                 <StockingIcon />
               </span>
-              {"Happy holidays from SOLVIXY"}
+              {"Happy holidays from SOLVIXY. Wishing you a bright 2027."}
             </span>
           )}
           <div>

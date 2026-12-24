@@ -5234,3 +5234,37 @@ h3 {
   line-height: 1.2;
   vertical-align: middle;
 }
+
+/* Winter / Christmas — Round 4 Step 2: Lower Home Winter Story */
+.solvixy-winter .approach-section,
+.solvixy-winter #approach {
+  background-image: radial-gradient(55% 65% at 12% 85%, rgba(168, 78, 75, 0.14), transparent 65%);
+}
+
+.solvixy-winter .faq-q,
+.solvixy-winter .faq-item summary {
+  position: relative;
+}
+
+.solvixy-winter .faq-q::before,
+.solvixy-winter .faq-item summary::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1.5px solid var(--winter-gold);
+  margin-right: 10px;
+  vertical-align: middle;
+}
+
+.solvixy-winter .winter-micro-copy {
+  font-size: 0.92rem;
+  color: var(--winter-gold);
+  margin: 6px 0 0;
+  font-style: italic;
+}
+
+[data-theme="light"] .solvixy-winter .winter-micro-copy {
+  color: #7c5e24;
+}
