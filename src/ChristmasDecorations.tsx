@@ -1,5 +1,3 @@
-import { SnowFall } from "./SnowFall";
-
 const STRING_BULBS = [
   { x: 6, y: 18, color: "gold", delay: "0s" },
   { x: 14, y: 27, color: "red", delay: "0.45s" },
@@ -25,7 +23,6 @@ const SPARKLES = [
 export function ChristmasDecorations() {
   return (
     <div className="winter-hero-art" aria-hidden="true">
-      <SnowFall />
       <div className="winter-aurora" />
 
       {/* Twinkling string lights garland along top of hero */}

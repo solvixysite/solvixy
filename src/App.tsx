@@ -8,6 +8,9 @@ import {
   useSpring,
 } from "framer-motion";
 import { routes, routeTitles, Footer } from "./Pages";
+import { isWinterThemeActive } from "./winter";
+import { SnowFall } from "./SnowFall";
+import { WinterGarland } from "./WinterGarland";
 import { BriefContext, type Brief } from "./Interactive";
 const nav = [
   ["/", "Home"],
@@ -167,6 +170,7 @@ function Header({ route }: { route: string }) {
           transformOrigin: "left",
         }}
       />
+      {isWinterThemeActive() && <WinterGarland />}
     </header>
   );
 }
@@ -192,12 +196,15 @@ export default function App() {
     main.current?.focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: "instant" });
   }, [route]);
+  const winter = isWinterThemeActive();
   return (
     <BriefContext.Provider value={{ brief, setBrief }}>
-      <a className="skip-link" href="#main">
-        Skip to content
-      </a>
-      <Header route={route} />
+      <div className={winter ? "solvixy-winter" : undefined}>
+        {winter && <SnowFall variant={route === "/" ? "home" : "inner"} />}
+        <a className="skip-link" href="#main">
+          Skip to content
+        </a>
+        <Header route={route} />
       <AnimatePresence mode="wait" initial={false}>
         <motion.main
           id="main"
@@ -233,6 +240,7 @@ export default function App() {
           <path d="M12 19V5m-6 6 6-6 6 6" />
         </svg>
       </motion.button>
+      </div>
     </BriefContext.Provider>
   );
 }

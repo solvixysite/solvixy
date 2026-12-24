@@ -11,7 +11,7 @@ interface Flake {
   depth: number;
 }
 
-export function SnowFall() {
+export function SnowFall({ variant = "home" }: { variant?: "home" | "inner" }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -30,13 +30,37 @@ export function SnowFall() {
     let flakes: Flake[] = [];
 
     const createFlakes = (w: number, h: number): Flake[] => {
-      const count = w < 768 ? 25 : 60;
+      const isMobile = w < 768;
+      const count =
+        variant === "home"
+          ? isMobile
+            ? 28
+            : 70
+          : isMobile
+            ? 12
+            : 28;
       const list: Flake[] = [];
       for (let i = 0; i < count; i++) {
-        const depth = i % 3; // 0 = far, 1 = mid, 2 = near
-        const r = depth === 0 ? 1.2 + Math.random() * 0.9 : depth === 1 ? 2 + Math.random() * 1.2 : 3 + Math.random() * 1.5;
-        const vy = depth === 0 ? 0.35 + Math.random() * 0.25 : depth === 1 ? 0.65 + Math.random() * 0.35 : 1.0 + Math.random() * 0.5;
-        const opacity = depth === 0 ? 0.25 + Math.random() * 0.2 : depth === 1 ? 0.4 + Math.random() * 0.25 : 0.6 + Math.random() * 0.3;
+        const depth = i % 3;
+        const scale = variant === "inner" ? 0.72 : 1;
+        const r =
+          (depth === 0
+            ? 1.2 + Math.random() * 0.9
+            : depth === 1
+              ? 2 + Math.random() * 1.2
+              : 3.1 + Math.random() * 1.6) * scale;
+        const vy =
+          depth === 0
+            ? 0.35 + Math.random() * 0.25
+            : depth === 1
+              ? 0.65 + Math.random() * 0.35
+              : 1.0 + Math.random() * 0.5;
+        const opacity =
+          (depth === 0
+            ? 0.22 + Math.random() * 0.18
+            : depth === 1
+              ? 0.38 + Math.random() * 0.22
+              : 0.55 + Math.random() * 0.28) * (variant === "inner" ? 0.75 : 1);
         list.push({
           x: Math.random() * w,
           y: Math.random() * h,
@@ -52,12 +76,9 @@ export function SnowFall() {
     };
 
     const resize = () => {
-      const parent = canvas.parentElement;
-      if (!parent) return;
-      const rect = parent.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = rect.width;
-      height = rect.height;
+      width = window.innerWidth;
+      height = window.innerHeight;
       canvas.width = Math.max(1, Math.floor(width * dpr));
       canvas.height = Math.max(1, Math.floor(height * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -78,7 +99,9 @@ export function SnowFall() {
       lastTime = now;
 
       ctx.clearRect(0, 0, width, height);
-      const isLight = document.documentElement.dataset.theme === "light" || document.body.dataset.theme === "light";
+      const isLight =
+        document.documentElement.dataset.theme === "light" ||
+        document.body.dataset.theme === "light";
 
       for (const f of flakes) {
         f.phase += 0.015 * dt;
@@ -119,7 +142,13 @@ export function SnowFall() {
       window.removeEventListener("resize", resize);
       document.removeEventListener("visibilitychange", onVisibility);
     };
-  }, []);
+  }, [variant]);
 
-  return <canvas ref={canvasRef} className="winter-snow-canvas" aria-hidden="true" />;
+  return (
+    <canvas
+      ref={canvasRef}
+      className={`winter-snow-canvas winter-snow-canvas-${variant}`}
+      aria-hidden="true"
+    />
+  );
 }

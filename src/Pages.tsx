@@ -1,6 +1,8 @@
 import { motion } from "framer-motion";
 import { StudioHero } from "./StudioHero";
 import { SeasonOffers } from "./SeasonOffers";
+import { SnowDrift } from "./SnowDrift";
+import { WinterGarland } from "./WinterGarland";
 import { isWinterThemeActive } from "./winter";
 
 import {
@@ -16,8 +18,11 @@ import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 
 export function Footer() {
+  const winter = isWinterThemeActive();
   return (
     <footer className={"footer"}>
+      {winter && <SnowDrift variant={2} className="winter-footer-drift" />}
+      {winter && <WinterGarland className="winter-footer-garland" />}
       <div className={"wrap"}>
         <div className={"footer-grid"}>
           <div>
@@ -164,6 +169,7 @@ export function Footer() {
         </div>
         <div className={"footer-bottom"}>
           <span>{"© 2026 SOLVIXY"}</span>
+          {winter && <span className="winter-footer-greeting">{"Happy holidays from SOLVIXY"}</span>}
           <div>
             <Link to={"/privacy"}>{"Privacy Policy"}</Link>
             <Link to={"/terms"}>{"Terms of Service"}</Link>
@@ -3238,7 +3244,7 @@ export const routeTitles: Record<string, string> = {
 
 export const routes: Record<string, () => ReactNode> = {
   "/": () => (
-    <div className={isWinterThemeActive() ? "solvixy-winter" : undefined}>
+    <>
       <Section1 />
       <Section2 />
       {isWinterThemeActive() && <SeasonOffers />}
@@ -3252,7 +3258,7 @@ export const routes: Record<string, () => ReactNode> = {
       {/* <Section10 /> */}
       <Section11 />
       <Section12 />
-    </div>
+    </>
   ),
   "/about": () => (
     <>

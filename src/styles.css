@@ -4731,3 +4731,138 @@ h3 {
     animation: none;
   }
 }
+
+/* Winter / Christmas — Site-Wide Tokens, Header, Footer, Snow & Inner Pages */
+.solvixy-winter {
+  --winter-gold: #c6a66b;
+  --winter-red: #a84e4b;
+  --winter-lime: #a3e635;
+  --winter-evergreen: #285845;
+  --winter-cream: #f0dfbd;
+  --winter-snow: rgba(236, 242, 248, 0.9);
+  --winter-snow-shadow: rgba(148, 168, 190, 0.25);
+  position: relative;
+}
+
+.solvixy-winter .winter-snow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.solvixy-winter .header {
+  z-index: 40;
+}
+
+.solvixy-winter main,
+.solvixy-winter .footer {
+  position: relative;
+  z-index: 2;
+}
+
+.solvixy-winter .lightbox,
+.solvixy-winter [role="dialog"] {
+  z-index: 100;
+}
+
+.solvixy-winter .winter-header-garland {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 10px;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.solvixy-winter .winter-header-wire {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 2px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(198, 166, 107, 0.45), rgba(163, 230, 53, 0.35), transparent);
+}
+
+.solvixy-winter .winter-header-bulb {
+  position: absolute;
+  top: 4px;
+  width: 5px;
+  height: 7px;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  animation: winterBulbGlow 3.6s ease-in-out infinite;
+}
+
+.solvixy-winter .page-intro {
+  position: relative;
+  background-image: radial-gradient(60% 70% at 85% 15%, rgba(198, 166, 107, 0.08), transparent 70%);
+}
+
+.solvixy-winter .v5-btn-primary:hover {
+  box-shadow: 0 0 0 1px rgba(198, 166, 107, 0.55), 0 8px 24px rgba(198, 166, 107, 0.18);
+}
+
+.solvixy-winter .winter-snow-drift {
+  position: relative;
+  width: 100%;
+  height: 28px;
+  overflow: hidden;
+  pointer-events: none;
+  line-height: 0;
+}
+
+.solvixy-winter .winter-snow-drift-flip {
+  transform: scaleY(-1);
+}
+
+.solvixy-winter .winter-snow-drift svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.solvixy-winter .winter-snow-drift-path {
+  fill: rgba(232, 240, 248, 0.12);
+}
+
+[data-theme="light"] .solvixy-winter .winter-snow-drift-path {
+  fill: rgba(255, 255, 255, 0.72);
+}
+
+.solvixy-winter .footer {
+  position: relative;
+  overflow: hidden;
+}
+
+.solvixy-winter .winter-footer-drift {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  transform: scaleY(-1);
+}
+
+.solvixy-winter .winter-footer-garland {
+  top: 0;
+  bottom: auto;
+}
+
+.solvixy-winter .winter-footer-greeting {
+  color: var(--winter-gold);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+[data-theme="light"] .solvixy-winter .winter-footer-greeting {
+  color: #7c5e24;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .solvixy-winter .winter-header-bulb {
+    animation: none !important;
+  }
+}
