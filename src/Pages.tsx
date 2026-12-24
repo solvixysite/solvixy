@@ -4,7 +4,7 @@ import { SeasonOffers } from "./SeasonOffers";
 import { SnowDrift } from "./SnowDrift";
 import { WinterGarland } from "./WinterGarland";
 import { CandyCaneIcon, GingerbreadIcon, MiniTreeIcon, StockingIcon } from "./WinterIcons";
-import { isWinterThemeActive } from "./winter";
+import { useWinterTheme } from "./WinterContext";
 
 import {
   Discovery,
@@ -19,7 +19,7 @@ import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 
 export function Footer() {
-  const winter = isWinterThemeActive();
+  const winter = useWinterTheme();
   return (
     <footer className={"footer"}>
       {winter && <SnowDrift variant={2} className="winter-footer-drift" />}
@@ -194,6 +194,22 @@ export function Footer() {
 
 function Section1() {
   return <StudioHero />;
+}
+
+export function NotFoundPage() {
+  return (
+    <section className={"wrap page-intro"}>
+      <div className={"eyebrow"}>404</div>
+      <h1>
+        {"Page not found"}
+        <span className={"lime-dot"}>{"."}</span>
+      </h1>
+      <p>{"The page you are looking for does not exist."}</p>
+      <Link className={"button primary"} to={"/"}>
+        {"Return home"}
+      </Link>
+    </section>
+  );
 }
 
 function Section2() {
@@ -1230,15 +1246,17 @@ function Section22() {
 }
 
 function Section23() {
-  const [language, setLanguage] = useState<"en" | "ar">(() => {
+  const [language, setLanguage] = useState<"en" | "ar">("en");
+
+  useEffect(() => {
     try {
-      return localStorage.getItem("solvixy-privacy-language") === "ar"
-        ? "ar"
-        : "en";
+      setLanguage(
+        localStorage.getItem("solvixy-privacy-language") === "ar" ? "ar" : "en",
+      );
     } catch {
-      return "en";
+      // Language preference remains available for the current session.
     }
-  });
+  }, []);
 
   useEffect(() => {
     try {
@@ -1765,15 +1783,17 @@ function Section24() {
 }
 
 function Section25() {
-  const [language, setLanguage] = useState<"en" | "ar">(() => {
+  const [language, setLanguage] = useState<"en" | "ar">("en");
+
+  useEffect(() => {
     try {
-      return localStorage.getItem("solvixy-terms-language") === "ar"
-        ? "ar"
-        : "en";
+      setLanguage(
+        localStorage.getItem("solvixy-terms-language") === "ar" ? "ar" : "en",
+      );
     } catch {
-      return "en";
+      // Language preference remains available for the current session.
     }
-  });
+  }, []);
 
   useEffect(() => {
     try {
@@ -3937,7 +3957,7 @@ export const routeTitles: Record<string, string> = {
 
 export const routes: Record<string, () => ReactNode> = {
   "/": () => {
-    const winter = isWinterThemeActive();
+    const winter = useWinterTheme();
     return (
       <>
         <Section1 />

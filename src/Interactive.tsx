@@ -7,10 +7,11 @@ import {
   useId,
 } from "react";
 import type { FormEvent, ReactNode } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { Link, useNavigate } from "react-router-dom";
 import { services, stages, faqs, socials } from "./data";
 import { ServiceArtwork } from "./StudioHero";
+import { useReducedMotionPreference } from "./useReducedMotionPreference";
 export type Brief = { service: string; description: string };
 export const BriefContext = createContext<{
   brief: Brief | null;
@@ -64,7 +65,7 @@ export function ServiceIcon({ index }: { index: number }) {
   );
 }
 function Expand({ open, children }: { open: boolean; children: ReactNode }) {
-  const reduced = useReducedMotion();
+  const reduced = useReducedMotionPreference();
   return (
     <AnimatePresence initial={false}>
       {open && (
@@ -85,7 +86,7 @@ function ServiceCard({ index }: { index: number }) {
   const s = services[index];
   const [open, setOpen] = useState(false);
   const id = useId();
-  const reduced = useReducedMotion();
+  const reduced = useReducedMotionPreference();
   return (
     <motion.article
       className="service-card v3-service"
@@ -167,7 +168,7 @@ export function ServiceGrid() {
 export function CapabilityExplorer() {
   const [active, setActive] = useState(0);
   const s = services[active];
-  const reduced = useReducedMotion();
+  const reduced = useReducedMotionPreference();
   return (
     <motion.div
       className="system-map v3-map"

@@ -3,15 +3,16 @@ import { Link, useLocation } from "react-router-dom";
 import {
   AnimatePresence,
   motion,
-  useReducedMotion,
   useScroll,
   useSpring,
 } from "framer-motion";
-import { routes, routeTitles, Footer } from "./Pages";
+import { routes, routeTitles, Footer, NotFoundPage } from "./Pages";
 import { isWinterThemeActive } from "./winter";
 import { SnowFall } from "./SnowFall";
 import { WinterGarland } from "./WinterGarland";
 import { BriefContext, type Brief } from "./Interactive";
+import { WinterProvider } from "./WinterContext";
+import { useReducedMotionPreference } from "./useReducedMotionPreference";
 const nav = [
   ["/", "Home"],
   ["/services", "Services"],
@@ -19,20 +20,29 @@ const nav = [
   ["/about", "About Us"],
   ["/contact", "Contact"],
 ];
-function Header({ route }: { route: string }) {
+function Header({ route, winter }: { route: string; winter: boolean }) {
   const [open, setOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
-  const [theme, setTheme] = useState(
-    document.documentElement.dataset.theme === "dark" ? "dark" : "light",
-  );
+  const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const themeInitialized = useRef(false);
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, {
     stiffness: 150,
     damping: 28,
     restDelta: 0.001,
   });
-  const reduced = useReducedMotion();
+  const reduced = useReducedMotionPreference();
   useEffect(() => {
+    if (!themeInitialized.current) {
+      themeInitialized.current = true;
+      const initialTheme =
+        document.documentElement.dataset.theme === "light" ? "light" : "dark";
+      if (initialTheme !== theme) {
+        setTheme(initialTheme);
+        return;
+      }
+    }
+
     document.documentElement.dataset.theme = theme;
     document
       .querySelector('meta[name="theme-color"]')
@@ -170,7 +180,7 @@ function Header({ route }: { route: string }) {
           transformOrigin: "left",
         }}
       />
-      {isWinterThemeActive() && <WinterGarland />}
+      {winter && <WinterGarland />}
     </header>
   );
 }
@@ -180,8 +190,20 @@ export default function App() {
   const [brief, setBrief] = useState<Brief | null>(null);
   const [back, setBack] = useState(false);
   const main = useRef<HTMLElement>(null);
-  const reduced = useReducedMotion();
-  const Page = routes[route] || routes["/"];
+  const reduced = useReducedMotionPreference();
+  const Page = routes[route] || NotFoundPage;
+  const [winter, setWinter] = useState(() => {
+    if (typeof document !== "undefined") {
+      const prerendered = document.documentElement.dataset.prerenderWinter;
+      if (prerendered === "true" || prerendered === "false") {
+        return prerendered === "true";
+      }
+    }
+    return isWinterThemeActive();
+  });
+  useEffect(() => {
+    setWinter(isWinterThemeActive());
+  }, []);
   useEffect(() => {
     const scroll = () => setBack(window.scrollY > 650);
 
@@ -192,19 +214,19 @@ export default function App() {
     };
   }, []);
   useEffect(() => {
-    document.title = `${routeTitles[route] || "Engineering digital solutions"} | SOLVIXY`;
+    document.title = `${routeTitles[route] || "Page not found"} | SOLVIXY`;
     main.current?.focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: "instant" });
   }, [route]);
-  const winter = isWinterThemeActive();
   return (
     <BriefContext.Provider value={{ brief, setBrief }}>
+      <WinterProvider active={winter}>
       <div className={winter ? "solvixy-winter" : undefined}>
         {winter && <SnowFall variant={route === "/" ? "home" : "inner"} />}
         <a className="skip-link" href="#main">
           Skip to content
         </a>
-        <Header route={route} />
+        <Header route={route} winter={winter} />
       <AnimatePresence mode="wait" initial={false}>
         <motion.main
           id="main"
@@ -241,6 +263,7 @@ export default function App() {
         </svg>
       </motion.button>
       </div>
+      </WinterProvider>
     </BriefContext.Provider>
   );
 }

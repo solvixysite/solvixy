@@ -1,9 +1,10 @@
 import { useState } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { services } from "./data";
 import { Link } from "react-router-dom";
 import { ChristmasDecorations } from "./ChristmasDecorations";
-import { isWinterThemeActive } from "./winter";
+import { useWinterTheme } from "./WinterContext";
+import { useReducedMotionPreference } from "./useReducedMotionPreference";
 
 const MotionLink = motion.create(Link);
 
@@ -52,7 +53,8 @@ export function ServiceArtwork({ index }: { index: number }) {
 
 export function StudioHero() {
   const [active, setActive] = useState(0);
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionPreference();
+  const winter = useWinterTheme();
   const d = demos[active];
   const spring = { type: "spring" as const, stiffness: 125, damping: 24 };
   const show = { opacity: 1, y: 0 };
@@ -60,7 +62,7 @@ export function StudioHero() {
 
   return (
     <section className="v5-hero" id="home">
-      {isWinterThemeActive() && <ChristmasDecorations />}
+      {winter && <ChristmasDecorations />}
       <div className="wrap">
         <div className="v5-hero-inner">
           <motion.div
@@ -72,7 +74,7 @@ export function StudioHero() {
             <div className="v5-overline">
               <i />
               Independent technology studio
-              {isWinterThemeActive() && (
+              {winter && (
                 <a href="#season-offers" className="winter-hero-chip">
                   <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4Z" />

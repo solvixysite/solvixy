@@ -58,10 +58,10 @@ const studioHeroSrc = readFileSync("src/StudioHero.tsx", "utf8");
 const pagesSrc = readFileSync("src/Pages.tsx", "utf8");
 const seasonOffersSrc = readFileSync("src/SeasonOffers.tsx", "utf8");
 
-if (!/isWinterThemeActive\(\)\s*&&\s*<ChristmasDecorations/.test(studioHeroSrc)) {
-  throw new Error("ChristmasDecorations must be gated by isWinterThemeActive() in src/StudioHero.tsx");
+if (!/useWinterTheme/.test(studioHeroSrc) || !/winter\s*&&\s*<ChristmasDecorations/.test(studioHeroSrc)) {
+  throw new Error("ChristmasDecorations must use the prerender-safe winter context in src/StudioHero.tsx");
 }
-if (!/(isWinterThemeActive\(\)|winter)\s*&&\s*<SeasonOffers/.test(pagesSrc)) {
+if (!/winter\s*&&\s*<SeasonOffers/.test(pagesSrc)) {
   throw new Error("SeasonOffers must be gated by isWinterThemeActive() in src/Pages.tsx");
 }
 if (/\d\s*%/.test(seasonOffersSrc) || /\b\d+\s*off\b|\boff\s+\d+\b/i.test(seasonOffersSrc)) {
