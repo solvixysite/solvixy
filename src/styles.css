@@ -5299,3 +5299,43 @@ h3 {
 .solvixy-winter .winter-hero-chip:hover {
   transform: translateY(calc(-50% - 1px));
 }
+
+/* Winter / Christmas — Round 5 Step 1: Surface-Aware Tokens (on-dark vs on-light) */
+.solvixy-winter,
+[data-theme="light"] .solvixy-winter .dark,
+[data-theme="light"] .solvixy-winter .contact,
+[data-theme="light"] .solvixy-winter .footer,
+[data-theme="light"] .solvixy-winter .v5-studio,
+[data-theme="light"] .solvixy-winter .system-map {
+  --winter-snow: rgba(236, 242, 248, 0.92);
+  --winter-snow-edge: rgba(148, 168, 190, 0.35);
+  --winter-gold: #c6a66b;
+  --winter-gold-deep: #9a7b3e;
+  --winter-red: #a84e4b;
+  --winter-green: #285845;
+  --winter-cream: #f0dfbd;
+  --winter-bulb-red: #d64545;
+  --winter-bulb-green: #a3e635;
+  --winter-bulb-amber: #e3b341;
+  --winter-bulb-blue: #60a5fa;
+  --winter-glow: rgba(198, 166, 107, 0.28);
+  --winter-shadow: rgba(0, 0, 0, 0.35);
+  --winter-wire: rgba(198, 166, 107, 0.38);
+}
+
+[data-theme="light"] .solvixy-winter {
+  --winter-snow: #cfe0f1;
+  --winter-snow-edge: rgba(111, 143, 179, 0.7);
+  --winter-gold: #b7791f;
+  --winter-gold-deep: #a16207;
+  --winter-red: #d62f3f;
+  --winter-green: #2f9e5b;
+  --winter-cream: #e8dcc4;
+  --winter-bulb-red: #d62f3f;
+  --winter-bulb-green: #2f9e5b;
+  --winter-bulb-amber: #e3a008;
+  --winter-bulb-blue: #2d7dd2;
+  --winter-glow: rgba(183, 121, 31, 0.25);
+  --winter-shadow: rgba(31, 42, 34, 0.18);
+  --winter-wire: #2b3a2f;
+}

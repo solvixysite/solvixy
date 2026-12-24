@@ -90,6 +90,20 @@ export function SnowFall({ variant = "home" }: { variant?: "home" | "inner" }) {
 
     resize();
 
+    let isLight =
+      document.documentElement.dataset.theme === "light" ||
+      document.body.dataset.theme === "light";
+
+    const themeObserver = new MutationObserver(() => {
+      isLight =
+        document.documentElement.dataset.theme === "light" ||
+        document.body.dataset.theme === "light";
+    });
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+
     const unsubPointer = subscribeWinterPointer();
     let lastTime = performance.now();
     const tick = (now: number) => {
@@ -101,9 +115,6 @@ export function SnowFall({ variant = "home" }: { variant?: "home" | "inner" }) {
       lastTime = now;
 
       ctx.clearRect(0, 0, width, height);
-      const isLight =
-        document.documentElement.dataset.theme === "light" ||
-        document.body.dataset.theme === "light";
       const ptr = getWinterPointerState();
 
       for (const f of flakes) {
@@ -154,6 +165,7 @@ export function SnowFall({ variant = "home" }: { variant?: "home" | "inner" }) {
 
     return () => {
       cancelAnimationFrame(rafId);
+      themeObserver.disconnect();
       unsubPointer();
       window.removeEventListener("resize", resize);
       document.removeEventListener("visibilitychange", onVisibility);
