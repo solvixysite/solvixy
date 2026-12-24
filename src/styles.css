@@ -5268,3 +5268,14 @@ h3 {
 [data-theme="light"] .solvixy-winter .winter-micro-copy {
   color: #7c5e24;
 }
+
+/* Winter / Christmas — Round 4 Step 3: Inner Pages */
+.solvixy-winter .page-intro:not(.legal-intro) {
+  border-bottom: 1px solid rgba(198, 166, 107, 0.22);
+}
+
+.solvixy-winter .service-card:hover .winter-icon,
+.solvixy-winter .v5-service-card:hover .winter-icon {
+  transform: rotate(6deg) scale(1.06);
+  transition: transform 0.25s ease;
+}
