@@ -4981,3 +4981,131 @@ h3 {
     animation: none;
   }
 }
+
+/* Winter / Christmas — Step 2: Festive Button Personalities */
+.solvixy-winter .button.primary,
+.solvixy-winter .v5-btn-primary,
+.solvixy-winter .nav-cta {
+  position: relative;
+  overflow: visible;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.solvixy-winter .button.primary::after,
+.solvixy-winter .v5-btn-primary::after {
+  content: "";
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: -3px;
+  height: 3px;
+  border-radius: 999px;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--winter-red) 0 5px,
+    var(--winter-cream) 5px 10px
+  );
+  background-size: 200% 100%;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.solvixy-winter .button.primary:hover::after,
+.solvixy-winter .button.primary:focus-visible::after,
+.solvixy-winter .v5-btn-primary:hover::after,
+.solvixy-winter .v5-btn-primary:focus-visible::after {
+  opacity: 1;
+  animation: winterCandySlide 4s linear infinite;
+}
+
+.solvixy-winter .nav-cta::before {
+  content: "✦";
+  position: absolute;
+  top: -6px;
+  right: -4px;
+  font-size: 11px;
+  line-height: 1;
+  color: var(--winter-gold);
+  pointer-events: none;
+  transform-origin: top center;
+  transition: transform 0.3s ease;
+}
+
+.solvixy-winter .nav-cta:hover::before {
+  transform: rotate(14deg) scale(1.15);
+}
+
+.solvixy-winter .button.secondary,
+.solvixy-winter .v5-btn-secondary {
+  backdrop-filter: blur(8px);
+  border-color: rgba(236, 242, 248, 0.32);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.solvixy-winter .button.secondary:hover,
+.solvixy-winter .v5-btn-secondary:hover {
+  border-color: var(--winter-gold);
+  box-shadow: 0 0 16px var(--winter-glow), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+.solvixy-winter .back-top {
+  border-color: var(--winter-gold);
+  box-shadow: 0 6px 20px var(--winter-shadow), 0 0 0 2px rgba(40, 88, 69, 0.45);
+}
+
+.solvixy-winter .v5-tab.active,
+.solvixy-winter [role="tab"][aria-selected="true"] {
+  position: relative;
+  border-bottom: 2px solid var(--winter-red);
+}
+
+.solvixy-winter .v5-tab.active::before,
+.solvixy-winter [role="tab"][aria-selected="true"]::before {
+  content: "✦";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 9px;
+  color: var(--winter-gold);
+  pointer-events: none;
+}
+
+.solvixy-winter .goal.selected,
+.solvixy-winter .phase-choice.selected,
+.solvixy-winter .goal[aria-pressed="true"],
+.solvixy-winter .phase-choice[aria-pressed="true"] {
+  border-color: var(--winter-gold);
+  box-shadow: 0 0 0 1px var(--winter-gold), 0 6px 18px var(--winter-glow);
+}
+
+.solvixy-winter .footer a:hover,
+.solvixy-winter .text-link:hover {
+  text-decoration-color: var(--winter-red);
+}
+
+.solvixy-winter button:focus-visible,
+.solvixy-winter a:focus-visible,
+.solvixy-winter input:focus-visible,
+.solvixy-winter textarea:focus-visible,
+.solvixy-winter select:focus-visible {
+  outline: 3px solid var(--winter-lime);
+  outline-offset: 2px;
+}
+
+[data-theme="light"] .solvixy-winter button:focus-visible,
+[data-theme="light"] .solvixy-winter a:focus-visible,
+[data-theme="light"] .solvixy-winter input:focus-visible,
+[data-theme="light"] .solvixy-winter textarea:focus-visible,
+[data-theme="light"] .solvixy-winter select:focus-visible {
+  outline: 3px solid #181818;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .solvixy-winter .button.primary:hover::after,
+  .solvixy-winter .v5-btn-primary:hover::after {
+    animation: none;
+  }
+}
