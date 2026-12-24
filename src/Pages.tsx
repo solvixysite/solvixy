@@ -324,7 +324,7 @@ function ConceptDashboardCard({
   );
 }
 
-function ProjectCards() {
+function ProjectCards({ showConceptIntro = false }: { showConceptIntro?: boolean }) {
   return (
     <div className={"project-grid"}>
       <Link
@@ -384,6 +384,25 @@ function ProjectCards() {
           <span className={"text-link"}>{"View case study ↗"}</span>
         </div>
       </Link>
+
+      {showConceptIntro && (
+        <div className={"split-heading project-group-heading"}>
+          <div className={"section-heading"}>
+            <div className={"eyebrow"}>
+              <span className={"index"}>{"04"}</span>
+              <span className={"mini-line"}></span>
+              {"02 / CONCEPT PROJECTS"}
+            </div>
+            <h3>{"Concept projects. Creative possibilities."}</h3>
+            <p>
+              {
+                "Explore self-initiated projects crafted by the Solvixy team to showcase our capabilities, explore ideas, and demonstrate what's possible through thoughtful digital solutions."
+              }
+            </p>
+          </div>
+          <span className={"mono dark-muted"}>{"SOLVIXY CONCEPT WORK"}</span>
+        </div>
+      )}
 
       <Link
         className={"project-card"}
@@ -1175,7 +1194,7 @@ function Section21() {
           </div>
           <span className={"mono dark-muted"}>{"REAL CLIENT WORK"}</span>
         </div>
-        <ProjectCards />
+        <ProjectCards showConceptIntro={true} />
       </div>
     </section>
   );
