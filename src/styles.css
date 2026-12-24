@@ -5222,3 +5222,15 @@ h3 {
     opacity: 0.4;
   }
 }
+
+/* Winter / Christmas — Step 4: Polish & Hero Height Parity */
+.solvixy-winter .v5-overline {
+  line-height: 1.2;
+}
+
+.solvixy-winter .winter-hero-chip {
+  padding: 1px 9px;
+  font-size: 11px;
+  line-height: 1.2;
+  vertical-align: middle;
+}

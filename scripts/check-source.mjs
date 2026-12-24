@@ -82,3 +82,18 @@ if (/[\$€£]|\b(price|discount|free)\b/i.test(seasonOffersSrc)) {
   throw new Error("SeasonOffers copy must not contain price or discount words");
 }
 console.log("PASS: site-wide winter wrapper and SeasonOffers price-word checks.");
+
+const winterIconsSrc = readFileSync("src/WinterIcons.tsx", "utf8");
+const svgCount = (winterIconsSrc.match(/<svg\b/g) || []).length;
+const ariaHiddenCount = (winterIconsSrc.match(/aria-hidden="true"/g) || []).length;
+if (svgCount === 0 || svgCount !== ariaHiddenCount) {
+  throw new Error(`Every SVG in src/WinterIcons.tsx must have aria-hidden="true" (${ariaHiddenCount}/${svgCount})`);
+}
+
+const emojiRe = /[\u{1F300}-\u{1FAFF}]/u;
+for (const file of ["src/App.tsx", "src/Pages.tsx", "src/StudioHero.tsx", "src/SeasonOffers.tsx", "src/WinterIcons.tsx", "src/WinterGarland.tsx", "src/ChristmasDecorations.tsx"]) {
+  if (emojiRe.test(readFileSync(file, "utf8"))) {
+    throw new Error(`Emoji character found in ${file}`);
+  }
+}
+console.log("PASS: WinterIcons aria-hidden and no-emoji checks.");
