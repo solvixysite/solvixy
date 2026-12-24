@@ -27,9 +27,9 @@ export function ChristmasDecorations() {
   const b1 = useRef<SVGSVGElement>(null);
   const b2 = useRef<SVGSVGElement>(null);
   const b3 = useRef<SVGSVGElement>(null);
-  useWinterPendulum(b1, 0.05);
-  useWinterPendulum(b2, 0.045);
-  useWinterPendulum(b3, 0.055);
+  useWinterPendulum(b1, 0.16);
+  useWinterPendulum(b2, 0.15);
+  useWinterPendulum(b3, 0.18);
 
   return (
     <div className="winter-hero-art" aria-hidden="true">
@@ -37,14 +37,6 @@ export function ChristmasDecorations() {
 
       {/* Twinkling string lights garland along top of hero */}
       <div className="winter-garland-bar">
-        <svg viewBox="0 0 100 36" preserveAspectRatio="none" className="winter-garland-wire">
-          <path
-            d="M0 10 Q15 32 31 14 Q48 34 69 14 Q84 32 100 10"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="0.4"
-          />
-        </svg>
         {STRING_BULBS.map((b, i) => (
           <span
             key={i}

@@ -112,7 +112,7 @@ export function getWinterPointerState(): WinterPointerState {
   return state;
 }
 
-export function useWinterPendulum(ref: RefObject<HTMLElement | SVGElement | null>, strength = 0.045) {
+export function useWinterPendulum(ref: RefObject<HTMLElement | SVGElement | null>, strength = 0.14) {
   useEffect(() => {
     const el = ref.current;
     if (!el || !isWinterThemeActive()) return;
@@ -148,15 +148,15 @@ export function useWinterPendulum(ref: RefObject<HTMLElement | SVGElement | null
           const dx = state.x - cx;
           const dy = state.y - cy;
           const dist = Math.hypot(dx, dy);
-          if (dist < 110) {
-            const falloff = 1 - dist / 110;
+          if (dist < 145) {
+            const falloff = 1 - dist / 145;
             omega += state.vx * strength * falloff;
           }
         }
-        // Damped harmonic pendulum
-        const restoring = -0.065 * angle;
-        omega = (omega + restoring) * 0.94;
-        angle = Math.max(-24, Math.min(24, angle + omega));
+        // Fast, responsive damped harmonic pendulum
+        const restoring = -0.14 * angle;
+        omega = (omega + restoring) * 0.92;
+        angle = Math.max(-34, Math.min(34, angle + omega));
         el.style.transform = `rotate(${angle.toFixed(2)}deg)`;
       }
       rafId = requestAnimationFrame(step);
