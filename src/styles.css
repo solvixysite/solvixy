@@ -5359,3 +5359,53 @@ h3 {
 [data-theme="light"] .solvixy-winter .discovery {
   border-bottom: 4px solid var(--winter-snow-edge);
 }
+
+/* Winter / Christmas — Round 5 Step 3: Light-Surface Lights, Ornaments & Motifs */
+[data-theme="light"] .solvixy-winter .winter-header-wire,
+[data-theme="light"] .solvixy-winter .winter-garland-wire {
+  color: var(--winter-wire);
+  background: var(--winter-wire);
+  opacity: 0.75;
+}
+
+[data-theme="light"] .solvixy-winter .winter-bulb,
+[data-theme="light"] .solvixy-winter .winter-header-bulb {
+  border: 1px solid rgba(31, 42, 34, 0.55);
+}
+
+[data-theme="light"] .solvixy-winter .winter-bulb-gold {
+  background: var(--winter-bulb-amber);
+  box-shadow: 0 2px 6px rgba(227, 160, 8, 0.45), 0 1px 2px rgba(31, 42, 34, 0.25);
+}
+
+[data-theme="light"] .solvixy-winter .winter-bulb-red {
+  background: var(--winter-bulb-red);
+  box-shadow: 0 2px 6px rgba(214, 47, 63, 0.45), 0 1px 2px rgba(31, 42, 34, 0.25);
+}
+
+[data-theme="light"] .solvixy-winter .winter-bulb-lime {
+  background: var(--winter-bulb-green);
+  box-shadow: 0 2px 6px rgba(47, 158, 91, 0.45), 0 1px 2px rgba(31, 42, 34, 0.25);
+}
+
+[data-theme="light"] .solvixy-winter .winter-sparkle {
+  color: var(--winter-gold);
+}
+
+[data-theme="light"] .solvixy-winter .winter-sparkle svg {
+  stroke: var(--winter-gold-deep);
+  stroke-width: 1;
+  filter: drop-shadow(0 1px 2px rgba(31, 42, 34, 0.22));
+}
+
+[data-theme="light"] .solvixy-winter .winter-bauble,
+[data-theme="light"] .solvixy-winter .winter-tree,
+[data-theme="light"] .solvixy-winter .winter-reindeer,
+[data-theme="light"] .solvixy-winter .winter-icon {
+  filter: drop-shadow(0 2px 4px var(--winter-shadow));
+}
+
+[data-theme="light"] .solvixy-winter .button.primary::after,
+[data-theme="light"] .solvixy-winter .v5-btn-primary::after {
+  border: 1px solid rgba(31, 42, 34, 0.35);
+}
