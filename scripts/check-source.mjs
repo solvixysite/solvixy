@@ -103,3 +103,13 @@ if (!/isWinterThemeActive\(\)/.test(engineSrc)) {
   throw new Error("src/winterEngine.ts must gate listeners and rAF behind isWinterThemeActive()");
 }
 console.log("PASS: winterEngine.ts winter-gate check.");
+
+const cssSrc = readFileSync("src/styles.css", "utf8");
+const winterBlock = cssSrc.slice(cssSrc.indexOf("/* Winter / Christmas"));
+if (/mix-blend-mode\s*:\s*(screen|lighten|plus-lighter)/i.test(winterBlock)) {
+  throw new Error("Do not use additive mix-blend-mode inside .solvixy-winter rules");
+}
+if (!/\[data-theme="light"\]\s+\.solvixy-winter/.test(winterBlock)) {
+  throw new Error("Both on-dark and on-light winter token sets must exist in src/styles.css");
+}
+console.log("PASS: winter token sets and no-additive-blend checks.");
