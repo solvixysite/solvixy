@@ -1,5 +1,10 @@
 import { motion } from "framer-motion";
 import { StudioHero } from "./StudioHero";
+import { SeasonOffers } from "./SeasonOffers";
+import { SnowDrift } from "./SnowDrift";
+import { WinterGarland } from "./WinterGarland";
+import { CandyCaneIcon, GingerbreadIcon, MiniTreeIcon, StockingIcon } from "./WinterIcons";
+import { isWinterThemeActive } from "./winter";
 
 import {
   Discovery,
@@ -14,8 +19,11 @@ import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 
 export function Footer() {
+  const winter = isWinterThemeActive();
   return (
     <footer className={"footer"}>
+      {winter && <SnowDrift variant={2} className="winter-footer-drift" />}
+      {winter && <WinterGarland className="winter-footer-garland" />}
       <div className={"wrap"}>
         <div className={"footer-grid"}>
           <div>
@@ -162,6 +170,17 @@ export function Footer() {
         </div>
         <div className={"footer-bottom"}>
           <span>{"© 2026 SOLVIXY"}</span>
+          {winter && (
+            <span className="winter-footer-greeting">
+              <span className="winter-footer-motifs" aria-hidden="true">
+                <MiniTreeIcon />
+                <GingerbreadIcon />
+                <CandyCaneIcon />
+                <StockingIcon />
+              </span>
+              {"Happy holidays from SOLVIXY. Wishing you a bright 2027."}
+            </span>
+          )}
           <div>
             <Link to={"/privacy"}>{"Privacy Policy"}</Link>
             <Link to={"/terms"}>{"Terms of Service"}</Link>
@@ -677,7 +696,6 @@ function Section13() {
         {"Home / About Us"}
       </Link>
       <div className={"eyebrow"}>
-        {/* <span className={"index"}>{"SVX"}</span> */}
         <span className={"mini-line"}></span>
         {"About Us"}
       </div>
@@ -994,8 +1012,7 @@ function Section18() {
         {"Home / SERVICES"}
       </Link>
       <div className={"eyebrow"}>
-        <span className={"index"}>{"SVX"}</span>
-        <span className={"mini-line"}></span>
+                <span className={"mini-line"}></span>
         {"SERVICES"}
       </div>
       <h1>
@@ -1043,8 +1060,7 @@ function Section20() {
         {"Home / PORTFOLIO"}
       </Link>
       <div className={"eyebrow"}>
-        {/* <span className={"index"}>{"SVX"}</span>
-        <span className={"mini-line"}></span> */}
+        {/*         <span className={"mini-line"}></span> */}
         {"PORTFOLIO"}
       </div>
       <h1>
@@ -1099,8 +1115,7 @@ function Section22() {
         {"Home / CONTACT"}
       </Link>
       <div className={"eyebrow"}>
-        <span className={"index"}>{"SVX"}</span>
-        <span className={"mini-line"}></span>
+                <span className={"mini-line"}></span>
         {"CONTACT"}
       </div>
       <h1>
@@ -1153,8 +1168,7 @@ function Section23() {
         </Link>
 
         <div className={"eyebrow"}>
-          <span className={"index"}>{"SVX"}</span>
-          <span className={"mini-line"}></span>
+                    <span className={"mini-line"}></span>
           {"LEGAL"}
         </div>
 
@@ -1689,8 +1703,7 @@ function Section25() {
         </Link>
 
         <div className={"eyebrow"}>
-          <span className={"index"}>{"SVX"}</span>
-          <span className={"mini-line"}></span>
+                    <span className={"mini-line"}></span>
           {"LEGAL"}
         </div>
 
@@ -2870,8 +2883,7 @@ function FluenzyAcademyCaseStudy() {
           {"Home / Projects / Fluenzy Academy"}
         </Link>
         <div className={"eyebrow"}>
-          <span className={"index"}>{"SVX"}</span>
-          <span className={"mini-line"}></span>
+                    <span className={"mini-line"}></span>
           {"WEB DEVELOPMENT / CLIENT PROJECT"}
         </div>
         <h1>
@@ -3055,8 +3067,7 @@ function HallaniyatIslandCaseStudy() {
           {"Home / Projects / Hallaniyat Island"}
         </Link>
         <div className={"eyebrow"}>
-          <span className={"index"}>{"SVX"}</span>
-          <span className={"mini-line"}></span>
+                    <span className={"mini-line"}></span>
           {"WEB APPLICATION / CLIENT PROJECT"}
         </div>
         <h1>
@@ -3242,39 +3253,36 @@ export const routeTitles: Record<string, string> = {
   "/services/data-analytics": "Data Analytics & Business Intelligence .",
 };
 
-function isWinterThemeActive() {
-  const parts = new Intl.DateTimeFormat("en-CA", {
-    timeZone: "Africa/Cairo",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).formatToParts(new Date());
-
-  const date = [
-    parts.find((part) => part.type === "year")?.value,
-    parts.find((part) => part.type === "month")?.value,
-    parts.find((part) => part.type === "day")?.value,
-  ].join("-");
-
-  return date >= "2026-12-23" && date <= "2027-01-15";
-}
 export const routes: Record<string, () => ReactNode> = {
-  "/": () => (
-    <div className={isWinterThemeActive() ? "solvixy-winter" : undefined}>
-      <Section1 />
-      <Section2 />
-      <Section3 />
-      <Section4 />
-      <Section5 />
-      <Section6 />
-      <Section7 />
-      {/* <Section8 /> */}
-      <Section9 />
-      {/* <Section10 /> */}
-      <Section11 />
-      <Section12 />
-    </div>
-  ),
+  "/": () => {
+    const winter = isWinterThemeActive();
+    return (
+      <>
+        <Section1 />
+        {winter && <SnowDrift variant={0} />}
+        <Section2 />
+        {winter && <SeasonOffers />}
+        {winter && <SnowDrift variant={1} flip />}
+        <Section3 />
+        {winter && <SnowDrift variant={2} />}
+        <Section4 />
+        {winter && <SnowDrift variant={0} flip />}
+        <Section5 />
+        {winter && <SnowDrift variant={1} />}
+        <Section6 />
+        {winter && <SnowDrift variant={2} flip />}
+        <Section7 />
+        {/* <Section8 /> */}
+        {winter && <SnowDrift variant={0} />}
+        <Section9 />
+        {/* <Section10 /> */}
+        {winter && <SnowDrift variant={1} flip />}
+        <Section11 />
+        {winter && <SnowDrift variant={2} />}
+        <Section12 />
+      </>
+    );
+  },
   "/about": () => (
     <>
       <Section13 />

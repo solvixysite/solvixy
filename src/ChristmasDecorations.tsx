@@ -1,52 +1,129 @@
-/** Decorative artwork for the temporary Home page Christmas treatment. */
+import { useRef } from "react";
+import { useWinterPendulum } from "./winterEngine";
+
+const STRING_BULBS = [
+  { x: 6, y: 18, color: "gold", delay: "0s" },
+  { x: 14, y: 27, color: "red", delay: "0.45s" },
+  { x: 22, y: 22, color: "lime", delay: "0.9s" },
+  { x: 31, y: 14, color: "gold", delay: "1.35s" },
+  { x: 40, y: 24, color: "red", delay: "0.25s" },
+  { x: 50, y: 28, color: "lime", delay: "0.7s" },
+  { x: 60, y: 22, color: "gold", delay: "1.15s" },
+  { x: 69, y: 14, color: "red", delay: "1.6s" },
+  { x: 78, y: 23, color: "lime", delay: "0.35s" },
+  { x: 86, y: 27, color: "gold", delay: "0.8s" },
+  { x: 94, y: 17, color: "red", delay: "1.25s" },
+];
+
+const SPARKLES = [
+  { left: "10%", top: "24%", delay: "0.2s", size: "sm" },
+  { left: "44%", top: "18%", delay: "1.1s", size: "md" },
+  { left: "53%", top: "64%", delay: "0.6s", size: "sm" },
+  { left: "88%", top: "22%", delay: "1.5s", size: "md" },
+  { left: "93%", top: "56%", delay: "0.9s", size: "sm" },
+];
+
 export function ChristmasDecorations() {
+  const b1 = useRef<SVGSVGElement>(null);
+  const b2 = useRef<SVGSVGElement>(null);
+  const b3 = useRef<SVGSVGElement>(null);
+  useWinterPendulum(b1, 0.16);
+  useWinterPendulum(b2, 0.15);
+  useWinterPendulum(b3, 0.18);
+
   return (
     <div className="winter-hero-art" aria-hidden="true">
-      <svg className="winter-bauble winter-bauble-one" viewBox="0 0 48 116">
-        <path d="M24 0v54" className="winter-string" />
-        <path d="M19 53h10v8H19z" className="winter-gold-fill" />
-        <circle cx="24" cy="77" r="18" className="winter-red-fill" />
-        <path d="M13 72c3-7 9-11 14-11" className="winter-bauble-shine" />
-        <path d="M11 85c7 7 19 7 26 0" className="winter-bauble-detail" />
-      </svg>
-      <svg className="winter-bauble winter-bauble-two" viewBox="0 0 48 138">
-        <path d="M24 0v76" className="winter-string" />
-        <path d="M19 75h10v8H19z" className="winter-gold-fill" />
-        <circle cx="24" cy="101" r="18" className="winter-lime-fill" />
-        <path d="M13 96c3-7 9-11 14-11" className="winter-bauble-shine" />
-        <path d="M24 84v34" className="winter-bauble-detail" />
-      </svg>
-      <svg className="winter-bauble winter-bauble-three" viewBox="0 0 48 116">
-        <path d="M24 0v54" className="winter-string" />
-        <path d="M19 53h10v8H19z" className="winter-gold-fill" />
-        <circle cx="24" cy="77" r="18" className="winter-cream-fill" />
-        <path d="M13 72c3-7 9-11 14-11" className="winter-bauble-shine" />
-        <path d="M11 85c7 7 19 7 26 0" className="winter-bauble-detail" />
+      <div className="winter-aurora" />
+
+      {/* Twinkling string lights garland along top of hero */}
+      <div className="winter-garland-bar">
+        {STRING_BULBS.map((b, i) => (
+          <span
+            key={i}
+            className={`winter-bulb winter-bulb-${b.color}`}
+            style={{ left: `${b.x}%`, top: `${b.y}px`, animationDelay: b.delay }}
+          />
+        ))}
+      </div>
+
+      {/* Sparkle 4-point stars */}
+      {SPARKLES.map((s, i) => (
+        <span
+          key={i}
+          className={`winter-sparkle winter-sparkle-${s.size}`}
+          style={{ left: s.left, top: s.top, animationDelay: s.delay }}
+        >
+          <svg viewBox="0 0 24 24">
+            <path d="M12 1 L14.5 9.5 L23 12 L14.5 14.5 L12 23 L9.5 14.5 L1 12 L9.5 9.5 Z" />
+          </svg>
+        </span>
+      ))}
+
+      {/* Hanging ornaments */}
+      <svg ref={b1} className="winter-bauble winter-bauble-one" viewBox="0 0 64 128">
+        <line x1="32" y1="0" x2="32" y2="52" className="winter-string" />
+        <rect x="25" y="52" width="14" height="8" rx="2" className="winter-gold-fill" />
+        <circle cx="32" cy="88" r="26" className="winter-red-fill" />
+        <ellipse cx="23" cy="77" rx="7" ry="11" className="winter-bauble-shine" />
+        <path d="M12 88 Q32 98 52 88" className="winter-bauble-detail" />
+        <circle cx="32" cy="88" r="26" className="winter-bauble-glint" />
       </svg>
 
-      <svg className="winter-tree" viewBox="0 0 124 176">
-        <path d="M62 5 52 20l6-1-17 24 8-2-21 28 14-3-24 31h28v25h32V97h28L82 66l14 3-21-28 8 2L66 19l6 1z" className="winter-evergreen-fill" />
-        <path d="M56 120h12v36H56z" className="winter-wood-fill" />
-        <path d="m62 11 3 7h7l-6 4 2 7-6-4-6 4 2-7-6-4h7z" className="winter-gold-fill" />
-        <circle cx="48" cy="55" r="4" className="winter-red-fill" />
-        <circle cx="75" cy="62" r="4" className="winter-lime-fill" />
-        <circle cx="57" cy="78" r="4" className="winter-gold-fill" />
-        <circle cx="84" cy="88" r="4" className="winter-red-fill" />
-        <circle cx="40" cy="92" r="4" className="winter-cream-fill" />
-        <path d="M45 67c10 5 23 6 34 1M37 101c15 6 34 7 50 0" className="winter-garland" />
-        <path d="M36 159h52" className="winter-ground" />
+      <svg ref={b2} className="winter-bauble winter-bauble-two" viewBox="0 0 56 106">
+        <line x1="28" y1="0" x2="28" y2="38" className="winter-string" />
+        <rect x="22" y="38" width="12" height="7" rx="2" className="winter-gold-fill" />
+        <circle cx="28" cy="70" r="22" className="winter-gold-fill" />
+        <ellipse cx="20" cy="61" rx="6" ry="9" className="winter-bauble-shine" />
+        <circle cx="28" cy="70" r="22" className="winter-bauble-glint" />
       </svg>
 
-      <svg className="winter-reindeer" viewBox="0 0 150 132">
-        <path d="M53 34 43 21l1-13m-1 13L29 17l-7-11m9 12L20 29 8 27m103 12 8-14-2-12m2 12 14-5 8-10m-9 11 10 10 12-1" className="winter-antlers" />
-        <path d="M43 46c0-15 12-25 29-25h28c16 0 25 12 25 27v22c0 18-14 30-33 30H67c-20 0-32-13-32-31V55c0-4 3-7 8-9z" className="winter-reindeer-fill" />
-        <path d="M50 91v24m21-14v20m37-30v24m-20-14v20" className="winter-legs" />
-        <path d="M42 56c-10-8-15-4-15 2 0 7 8 10 15 7" className="winter-muzzle" />
-        <circle cx="45" cy="62" r="5" className="winter-nose" />
-        <circle cx="62" cy="48" r="3" className="winter-eye" />
-        <path d="M83 24c5 10 10 16 18 20" className="winter-scarf" />
-        <path d="m93 38 9-10 6 13" className="winter-scarf-tail" />
-        <path d="M124 55c10-4 13 1 16 6" className="winter-tail" />
+      <svg ref={b3} className="winter-bauble winter-bauble-three" viewBox="0 0 56 116">
+        <line x1="28" y1="0" x2="28" y2="48" className="winter-string" />
+        <rect x="22" y="48" width="12" height="7" rx="2" className="winter-gold-fill" />
+        <circle cx="28" cy="80" r="22" className="winter-lime-fill" />
+        <ellipse cx="20" cy="71" rx="6" ry="9" className="winter-bauble-shine" />
+        <circle cx="28" cy="80" r="22" className="winter-bauble-glint" />
+      </svg>
+
+      {/* Richer layered Christmas tree with glowing star, lights & snow mound */}
+      <svg className="winter-tree" viewBox="0 0 220 260">
+        <ellipse cx="110" cy="242" rx="88" ry="12" className="winter-ground" />
+        <rect x="97" y="206" width="26" height="34" rx="4" className="winter-wood-fill" />
+        <polygon points="110,88 32,208 188,208" className="winter-evergreen-fill" />
+        <polygon points="110,56 48,158 172,158" className="winter-evergreen-fill" />
+        <polygon points="110,28 68,108 152,108" className="winter-evergreen-fill" />
+        <path d="M74 96 Q110 112 146 96" className="winter-garland" />
+        <path d="M56 146 Q110 166 164 146" className="winter-garland" />
+        <path d="M40 194 Q110 214 180 194" className="winter-garland" />
+        <circle cx="90" cy="92" r="4" className="winter-tree-light winter-gold-fill" />
+        <circle cx="128" cy="96" r="4" className="winter-tree-light winter-red-fill" />
+        <circle cx="76" cy="144" r="4.5" className="winter-tree-light winter-lime-fill" />
+        <circle cx="112" cy="152" r="4.5" className="winter-tree-light winter-gold-fill" />
+        <circle cx="146" cy="144" r="4.5" className="winter-tree-light winter-red-fill" />
+        <circle cx="64" cy="192" r="5" className="winter-tree-light winter-red-fill" />
+        <circle cx="104" cy="198" r="5" className="winter-tree-light winter-lime-fill" />
+        <circle cx="142" cy="192" r="5" className="winter-tree-light winter-gold-fill" />
+        <polygon
+          points="110,8 115,20 128,20 118,28 122,40 110,33 98,40 102,28 92,20 105,20"
+          className="winter-tree-star winter-gold-fill"
+        />
+      </svg>
+
+      {/* Refined reindeer */}
+      <svg className="winter-reindeer" viewBox="0 0 190 190">
+        <ellipse cx="95" cy="176" rx="64" ry="9" className="winter-ground" />
+        <path d="M126 52 L134 26 M134 26 L124 14 M134 26 L146 18" className="winter-antlers" />
+        <path d="M138 52 L152 28 M152 28 L145 14 M152 28 L164 22" className="winter-antlers" />
+        <ellipse cx="88" cy="118" rx="40" ry="24" className="winter-reindeer-fill" />
+        <path d="M62 134 L54 172 M80 138 L78 172 M104 138 L104 172 M118 134 L126 172" className="winter-legs" />
+        <path d="M116 106 L128 68 L144 68 L140 104 Z" className="winter-reindeer-fill" />
+        <ellipse cx="142" cy="70" rx="20" ry="15" className="winter-reindeer-fill" />
+        <ellipse cx="159" cy="73" rx="8" ry="6" className="winter-muzzle" />
+        <circle cx="164" cy="71" r="4.5" className="winter-nose" />
+        <circle cx="146" cy="65" r="2.4" className="winter-eye" />
+        <path d="M122 92 Q134 99 144 91" className="winter-scarf" />
+        <path d="M122 96 L112 118" className="winter-scarf-tail" />
+        <path d="M48 112 Q39 102 48 96" className="winter-tail" />
       </svg>
     </div>
   );

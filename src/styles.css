@@ -4342,3 +4342,1070 @@ h3 {
     width: 34px;
   }
 }
+
+
+/* Winter / Christmas — Enhanced Experience */
+.solvixy-winter .winter-snow-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.solvixy-winter .winter-aurora {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 45% at 22% 18%, rgba(198, 166, 107, 0.11), transparent 70%),
+    radial-gradient(50% 40% at 82% 24%, rgba(163, 230, 53, 0.08), transparent 70%),
+    radial-gradient(70% 50% at 50% 95%, rgba(40, 88, 69, 0.14), transparent 75%);
+  z-index: 0;
+}
+
+[data-theme="light"] .solvixy-winter .winter-aurora {
+  background:
+    radial-gradient(60% 45% at 22% 18%, rgba(198, 166, 107, 0.14), transparent 70%),
+    radial-gradient(50% 40% at 82% 24%, rgba(163, 230, 53, 0.1), transparent 70%);
+}
+
+.solvixy-winter .winter-garland-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 44px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.solvixy-winter .winter-garland-wire {
+  width: 100%;
+  height: 36px;
+  color: rgba(198, 166, 107, 0.35);
+}
+
+.solvixy-winter .winter-bulb {
+  position: absolute;
+  width: 7px;
+  height: 10px;
+  border-radius: 50% 50% 55% 55%;
+  transform: translate(-50%, -50%);
+  animation: winterBulbGlow 3.2s ease-in-out infinite;
+}
+
+.solvixy-winter .winter-bulb-gold {
+  background: #c6a66b;
+  box-shadow: 0 0 10px 2px rgba(198, 166, 107, 0.65);
+}
+
+.solvixy-winter .winter-bulb-red {
+  background: #a84e4b;
+  box-shadow: 0 0 10px 2px rgba(168, 78, 75, 0.65);
+}
+
+.solvixy-winter .winter-bulb-lime {
+  background: #a3e635;
+  box-shadow: 0 0 10px 2px rgba(163, 230, 53, 0.55);
+}
+
+.solvixy-winter .winter-sparkle {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+  color: #c6a66b;
+  animation: winterSparklePulse 3.6s ease-in-out infinite;
+}
+
+.solvixy-winter .winter-sparkle-sm {
+  width: 12px;
+  height: 12px;
+}
+
+.solvixy-winter .winter-sparkle-md {
+  width: 18px;
+  height: 18px;
+}
+
+.solvixy-winter .winter-sparkle svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+  filter: drop-shadow(0 0 4px rgba(198, 166, 107, 0.55));
+}
+
+.solvixy-winter .winter-bauble {
+  transform-origin: top center;
+  animation: winterBaubleSway 5.5s ease-in-out infinite;
+}
+
+.solvixy-winter .winter-bauble-two {
+  animation-duration: 6.4s;
+  animation-delay: -1.8s;
+}
+
+.solvixy-winter .winter-bauble-three {
+  animation-duration: 5.9s;
+  animation-delay: -3.1s;
+}
+
+.solvixy-winter .winter-bauble-glint {
+  fill: rgba(240, 223, 189, 0.16);
+  opacity: 0;
+  animation: winterGlint 6s ease-in-out infinite;
+}
+
+.solvixy-winter .winter-tree-light {
+  animation: winterBulbGlow 2.8s ease-in-out infinite;
+}
+
+.solvixy-winter .winter-tree-light:nth-of-type(even) {
+  animation-delay: 1.4s;
+}
+
+.solvixy-winter .winter-tree-star {
+  filter: drop-shadow(0 0 8px rgba(198, 166, 107, 0.75));
+}
+
+.solvixy-winter .v5-hero h1 em {
+  background: linear-gradient(110deg, #f0dfbd 0%, #c6a66b 40%, #a3e635 60%, #f0dfbd 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: winterHeadlineShimmer 7s linear infinite;
+}
+
+[data-theme="light"] .solvixy-winter .v5-hero h1 em {
+  background: linear-gradient(110deg, #285845 0%, #9a7b3e 45%, #4d7c0f 65%, #285845 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.solvixy-winter .v5-studio-card {
+  position: relative;
+  border-color: rgba(198, 166, 107, 0.38);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(163, 230, 53, 0.16);
+}
+
+@keyframes winterBulbGlow {
+  0%, 100% {
+    opacity: 0.45;
+    transform: translate(-50%, -50%) scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+}
+
+@keyframes winterSparklePulse {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.75);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes winterBaubleSway {
+  0%, 100% {
+    transform: rotate(-1.8deg);
+  }
+  50% {
+    transform: rotate(1.8deg);
+  }
+}
+
+@keyframes winterGlint {
+  0%, 75%, 100% {
+    opacity: 0;
+  }
+  85% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes winterHeadlineShimmer {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 220% center;
+  }
+}
+
+@media (max-width: 768px) {
+  .solvixy-winter .winter-sparkle {
+    display: none;
+  }
+  .solvixy-winter .winter-bulb:nth-child(even) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .solvixy-winter .winter-snow-canvas {
+    display: none;
+  }
+  .solvixy-winter .winter-bulb,
+  .solvixy-winter .winter-sparkle,
+  .solvixy-winter .winter-bauble,
+  .solvixy-winter .winter-bauble-glint,
+  .solvixy-winter .winter-tree-light,
+  .solvixy-winter .v5-hero h1 em {
+    animation: none !important;
+  }
+  .solvixy-winter .v5-hero h1 em {
+    background: none;
+    color: inherit;
+  }
+}
+
+/* Winter / Christmas — Hero Chip & Season Offers */
+.solvixy-winter .winter-hero-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 12px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  color: #f0dfbd;
+  background: rgba(198, 166, 107, 0.14);
+  border: 1px solid rgba(198, 166, 107, 0.45);
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.solvixy-winter .winter-hero-chip svg {
+  width: 12px;
+  height: 12px;
+  fill: #a3e635;
+  flex-shrink: 0;
+}
+
+.solvixy-winter .winter-hero-chip:hover {
+  transform: translateY(-1px);
+  background: rgba(198, 166, 107, 0.22);
+  border-color: rgba(163, 230, 53, 0.65);
+}
+
+.solvixy-winter .winter-hero-chip:focus-visible {
+  outline: 2px solid #a3e635;
+  outline-offset: 2px;
+}
+
+[data-theme="light"] .solvixy-winter .winter-hero-chip {
+  color: #181818;
+  background: rgba(198, 166, 107, 0.2);
+  border-color: rgba(154, 123, 62, 0.5);
+}
+
+[data-theme="light"] .solvixy-winter .winter-hero-chip svg {
+  fill: #285845;
+}
+
+.solvixy-winter .winter-offers-section {
+  padding: 56px 0;
+}
+
+.solvixy-winter .winter-offers-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  padding: 44px 40px;
+  background:
+    radial-gradient(80% 90% at 95% 10%, rgba(163, 230, 53, 0.08), transparent 60%),
+    radial-gradient(70% 80% at 5% 90%, rgba(198, 166, 107, 0.1), transparent 60%),
+    #181818;
+  border: 1px solid rgba(198, 166, 107, 0.35);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.28);
+}
+
+[data-theme="light"] .solvixy-winter .winter-offers-card {
+  background:
+    radial-gradient(80% 90% at 95% 10%, rgba(163, 230, 53, 0.12), transparent 60%),
+    radial-gradient(70% 80% at 5% 90%, rgba(198, 166, 107, 0.16), transparent 60%),
+    #f9f7f2;
+  border-color: rgba(154, 123, 62, 0.4);
+  box-shadow: 0 16px 40px rgba(24, 24, 24, 0.08);
+}
+
+.solvixy-winter .winter-offers-top-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #c6a66b, #a3e635, #a84e4b, #c6a66b);
+  background-size: 200% 100%;
+  animation: winterHeadlineShimmer 8s linear infinite;
+}
+
+.solvixy-winter .winter-offers-content {
+  max-width: 680px;
+}
+
+.solvixy-winter .winter-offers-eyebrow {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #c6a66b;
+  margin-bottom: 12px;
+}
+
+[data-theme="light"] .solvixy-winter .winter-offers-eyebrow {
+  color: #7c5e24;
+}
+
+.solvixy-winter .winter-offers-title {
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  line-height: 1.15;
+  margin: 0 0 14px;
+  color: #f4f6f2;
+}
+
+[data-theme="light"] .solvixy-winter .winter-offers-title {
+  color: #181818;
+}
+
+.solvixy-winter .winter-offers-body {
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: #d6dcd3;
+  margin: 0 0 26px;
+}
+
+[data-theme="light"] .solvixy-winter .winter-offers-body {
+  color: #2f352e;
+}
+
+.solvixy-winter .winter-offers-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.solvixy-winter .winter-offers-actions a:focus-visible {
+  outline: 2px solid #a3e635;
+  outline-offset: 3px;
+}
+
+.solvixy-winter .winter-offers-note {
+  margin: 16px 0 0;
+  font-size: 0.875rem;
+  color: #b7c0b3;
+}
+
+[data-theme="light"] .solvixy-winter .winter-offers-note {
+  color: #4b5448;
+}
+
+@media (max-width: 768px) {
+  .solvixy-winter .winter-hero-chip {
+    margin-left: 0;
+    margin-top: 8px;
+  }
+  .solvixy-winter .winter-offers-section {
+    padding: 40px 0;
+  }
+  .solvixy-winter .winter-offers-card {
+    padding: 32px 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .solvixy-winter .winter-offers-top-accent {
+    animation: none;
+  }
+}
+
+/* Winter / Christmas — Site-Wide Tokens, Header, Footer, Snow & Inner Pages */
+.solvixy-winter {
+  --winter-gold: #c6a66b;
+  --winter-red: #a84e4b;
+  --winter-lime: #a3e635;
+  --winter-evergreen: #285845;
+  --winter-cream: #f0dfbd;
+  --winter-snow: rgba(236, 242, 248, 0.9);
+  --winter-snow-shadow: rgba(148, 168, 190, 0.25);
+  position: relative;
+}
+
+.solvixy-winter .winter-snow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.solvixy-winter .header {
+  z-index: 40;
+}
+
+.solvixy-winter main,
+.solvixy-winter .footer {
+  position: relative;
+  z-index: 2;
+}
+
+.solvixy-winter .lightbox,
+.solvixy-winter [role="dialog"] {
+  z-index: 100;
+}
+
+.solvixy-winter .winter-header-garland {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 10px;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.solvixy-winter .winter-header-wire {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 2px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(198, 166, 107, 0.45), rgba(163, 230, 53, 0.35), transparent);
+}
+
+.solvixy-winter .winter-header-bulb {
+  position: absolute;
+  top: 4px;
+  width: 5px;
+  height: 7px;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  animation: winterBulbGlow 3.6s ease-in-out infinite;
+}
+
+.solvixy-winter .page-intro {
+  position: relative;
+  background-image: radial-gradient(60% 70% at 85% 15%, rgba(198, 166, 107, 0.08), transparent 70%);
+}
+
+.solvixy-winter .v5-btn-primary:hover {
+  box-shadow: 0 0 0 1px rgba(198, 166, 107, 0.55), 0 8px 24px rgba(198, 166, 107, 0.18);
+}
+
+.solvixy-winter .winter-snow-drift {
+  position: relative;
+  width: 100%;
+  height: 28px;
+  overflow: hidden;
+  pointer-events: none;
+  line-height: 0;
+}
+
+.solvixy-winter .winter-snow-drift-flip {
+  transform: scaleY(-1);
+}
+
+.solvixy-winter .winter-snow-drift svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.solvixy-winter .winter-snow-drift-path {
+  fill: rgba(232, 240, 248, 0.12);
+}
+
+[data-theme="light"] .solvixy-winter .winter-snow-drift-path {
+  fill: rgba(255, 255, 255, 0.72);
+}
+
+.solvixy-winter .footer {
+  position: relative;
+  overflow: hidden;
+}
+
+.solvixy-winter .winter-footer-drift {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  transform: scaleY(-1);
+}
+
+.solvixy-winter .winter-footer-garland {
+  top: 0;
+  bottom: auto;
+}
+
+.solvixy-winter .winter-footer-greeting {
+  color: var(--winter-gold);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+[data-theme="light"] .solvixy-winter .winter-footer-greeting {
+  color: #7c5e24;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .solvixy-winter .winter-header-bulb {
+    animation: none !important;
+  }
+}
+
+/* Winter / Christmas — Full-Page Home Atmosphere & Section Details */
+.solvixy-winter .v5-service-card,
+.solvixy-winter .service-card {
+  position: relative;
+  border-top: 2px solid rgba(236, 242, 248, 0.35);
+}
+
+.solvixy-winter .v5-service-card:hover,
+.solvixy-winter .service-card:hover {
+  border-top-color: var(--winter-gold);
+  box-shadow: 0 12px 32px rgba(198, 166, 107, 0.12);
+}
+
+.solvixy-winter .discovery {
+  background-image:
+    radial-gradient(circle at 92% 14%, rgba(198, 166, 107, 0.1), transparent 42%),
+    radial-gradient(circle at 8% 86%, rgba(163, 230, 53, 0.06), transparent 40%);
+}
+
+.solvixy-winter .projects-dark,
+.solvixy-winter #projects {
+  background-image: radial-gradient(70% 45% at 50% 0%, rgba(198, 166, 107, 0.08), transparent 70%);
+}
+
+.solvixy-winter .process-step.active .process-dot,
+.solvixy-winter .timeline-dot.active {
+  box-shadow: 0 0 0 4px rgba(198, 166, 107, 0.25), 0 0 14px rgba(163, 230, 53, 0.55);
+}
+
+.solvixy-winter .faq-section .eyebrow::before,
+.solvixy-winter #faq .v5-overline::before {
+  content: "❄ ";
+  color: var(--winter-gold);
+}
+
+.solvixy-winter #contact,
+.solvixy-winter .contact-section {
+  background-image: radial-gradient(60% 55% at 85% 25%, rgba(198, 166, 107, 0.09), transparent 65%);
+}
+
+@media (max-width: 768px) {
+  .solvixy-winter .v5-overline {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  .solvixy-winter .winter-hero-chip {
+    margin-left: 6px;
+    margin-top: 0;
+    padding: 3px 8px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+}
+
+/* Winter / Christmas — Round 3 Tokens & Reusable Building Blocks */
+.solvixy-winter {
+  --winter-green: #285845;
+  --winter-glow: rgba(198, 166, 107, 0.28);
+  --winter-shadow: rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="light"] .solvixy-winter {
+  --winter-gold: #9a7b3e;
+  --winter-red: #9f3e3b;
+  --winter-green: #22543d;
+  --winter-cream: #f7efe0;
+  --winter-snow: #ffffff;
+  --winter-glow: rgba(154, 123, 62, 0.22);
+  --winter-shadow: rgba(24, 24, 24, 0.14);
+}
+
+.solvixy-winter .winter-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+.solvixy-winter .winter-candy-stripe {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--winter-red) 0 6px,
+    var(--winter-cream) 6px 12px
+  );
+  background-size: 200% 200%;
+  animation: winterCandySlide 6s linear infinite;
+}
+
+.solvixy-winter .winter-frost-edge {
+  border: 1px solid rgba(236, 242, 248, 0.35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.solvixy-winter .winter-ribbon {
+  background: linear-gradient(90deg, var(--winter-red), var(--winter-gold), var(--winter-red));
+}
+
+.solvixy-winter .winter-snowcap {
+  border-top: 2px solid var(--winter-snow);
+}
+
+@keyframes winterCandySlide {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 48px 0%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .solvixy-winter .winter-candy-stripe {
+    animation: none;
+  }
+}
+
+/* Winter / Christmas — Step 2: Festive Button Personalities */
+.solvixy-winter .button.primary,
+.solvixy-winter .v5-btn-primary,
+.solvixy-winter .nav-cta {
+  position: relative;
+  overflow: visible;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.solvixy-winter .button.primary::after,
+.solvixy-winter .v5-btn-primary::after {
+  content: "";
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: -3px;
+  height: 3px;
+  border-radius: 999px;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--winter-red) 0 5px,
+    var(--winter-cream) 5px 10px
+  );
+  background-size: 200% 100%;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.solvixy-winter .button.primary:hover::after,
+.solvixy-winter .button.primary:focus-visible::after,
+.solvixy-winter .v5-btn-primary:hover::after,
+.solvixy-winter .v5-btn-primary:focus-visible::after {
+  opacity: 1;
+  animation: winterCandySlide 4s linear infinite;
+}
+
+.solvixy-winter .nav-cta::before {
+  content: "✦";
+  position: absolute;
+  top: -6px;
+  right: -4px;
+  font-size: 11px;
+  line-height: 1;
+  color: var(--winter-gold);
+  pointer-events: none;
+  transform-origin: top center;
+  transition: transform 0.3s ease;
+}
+
+.solvixy-winter .nav-cta:hover::before {
+  transform: rotate(14deg) scale(1.15);
+}
+
+.solvixy-winter .button.secondary,
+.solvixy-winter .v5-btn-secondary {
+  backdrop-filter: blur(8px);
+  border-color: rgba(236, 242, 248, 0.32);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.solvixy-winter .button.secondary:hover,
+.solvixy-winter .v5-btn-secondary:hover {
+  border-color: var(--winter-gold);
+  box-shadow: 0 0 16px var(--winter-glow), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+.solvixy-winter .back-top {
+  border-color: var(--winter-gold);
+  box-shadow: 0 6px 20px var(--winter-shadow), 0 0 0 2px rgba(40, 88, 69, 0.45);
+}
+
+.solvixy-winter .v5-tab.active,
+.solvixy-winter [role="tab"][aria-selected="true"] {
+  position: relative;
+  border-bottom: 2px solid var(--winter-red);
+}
+
+.solvixy-winter .v5-tab.active::before,
+.solvixy-winter [role="tab"][aria-selected="true"]::before {
+  content: "✦";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 9px;
+  color: var(--winter-gold);
+  pointer-events: none;
+}
+
+.solvixy-winter .goal.selected,
+.solvixy-winter .phase-choice.selected,
+.solvixy-winter .goal[aria-pressed="true"],
+.solvixy-winter .phase-choice[aria-pressed="true"] {
+  border-color: var(--winter-gold);
+  box-shadow: 0 0 0 1px var(--winter-gold), 0 6px 18px var(--winter-glow);
+}
+
+.solvixy-winter .footer a:hover,
+.solvixy-winter .text-link:hover {
+  text-decoration-color: var(--winter-red);
+}
+
+.solvixy-winter button:focus-visible,
+.solvixy-winter a:focus-visible,
+.solvixy-winter input:focus-visible,
+.solvixy-winter textarea:focus-visible,
+.solvixy-winter select:focus-visible {
+  outline: 3px solid var(--winter-lime);
+  outline-offset: 2px;
+}
+
+[data-theme="light"] .solvixy-winter button:focus-visible,
+[data-theme="light"] .solvixy-winter a:focus-visible,
+[data-theme="light"] .solvixy-winter input:focus-visible,
+[data-theme="light"] .solvixy-winter textarea:focus-visible,
+[data-theme="light"] .solvixy-winter select:focus-visible {
+  outline: 3px solid #181818;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .solvixy-winter .button.primary:hover::after,
+  .solvixy-winter .v5-btn-primary:hover::after {
+    animation: none;
+  }
+}
+
+/* Winter / Christmas — Step 3: Cards & Containers */
+.solvixy-winter .project-card {
+  position: relative;
+  overflow: hidden;
+  border-color: rgba(198, 166, 107, 0.28);
+}
+
+.solvixy-winter .project-card::after {
+  content: "";
+  position: absolute;
+  top: 12px;
+  right: -28px;
+  width: 96px;
+  height: 14px;
+  transform: rotate(45deg);
+  background: linear-gradient(90deg, var(--winter-red), var(--winter-gold));
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+.solvixy-winter .discovery {
+  border: 1px solid rgba(236, 242, 248, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 18px 44px var(--winter-shadow);
+  border-bottom: 4px solid var(--winter-snow);
+}
+
+.solvixy-winter .process-num,
+.solvixy-winter .why-item .num {
+  border: 1px solid var(--winter-gold);
+  box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.22), 0 0 10px var(--winter-glow);
+}
+
+.solvixy-winter .faq-item[open] {
+  border-top: 2px solid var(--winter-snow);
+}
+
+.solvixy-winter .metric {
+  border-top-color: var(--winter-gold);
+}
+
+.solvixy-winter .contact-form,
+.solvixy-winter form.contact-card {
+  border-top: 3px solid var(--winter-gold);
+  box-shadow: 0 18px 42px var(--winter-shadow);
+}
+
+.solvixy-winter .contact-form input:focus,
+.solvixy-winter .contact-form textarea:focus,
+.solvixy-winter .contact-form select:focus {
+  box-shadow: 0 0 0 3px var(--winter-glow);
+}
+
+.solvixy-winter .case-section {
+  border-left: 3px solid var(--winter-red);
+  padding-left: 20px;
+}
+
+.solvixy-winter .winter-offers-motifs {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.solvixy-winter .winter-offers-motifs .winter-icon {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  opacity: 0.85;
+}
+
+.solvixy-winter .winter-offers-ornament-a {
+  top: 14px;
+  right: 54px;
+}
+
+.solvixy-winter .winter-offers-ornament-b {
+  top: 18px;
+  right: 20px;
+}
+
+.solvixy-winter .winter-offers-gingerbread {
+  bottom: 14px;
+  right: 58px;
+}
+
+.solvixy-winter .winter-offers-candycane {
+  bottom: 14px;
+  right: 20px;
+}
+
+.solvixy-winter .winter-footer-greeting {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.solvixy-winter .winter-footer-motifs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.solvixy-winter .winter-footer-motifs .winter-icon {
+  width: 16px;
+  height: 16px;
+}
+
+@media (max-width: 768px) {
+  .solvixy-winter .winter-offers-motifs {
+    opacity: 0.4;
+  }
+}
+
+/* Winter / Christmas — Step 4: Polish & Hero Height Parity */
+.solvixy-winter .v5-overline {
+  line-height: 1.2;
+}
+
+.solvixy-winter .winter-hero-chip {
+  padding: 1px 9px;
+  font-size: 11px;
+  line-height: 1.2;
+  vertical-align: middle;
+}
+
+/* Winter / Christmas — Round 4 Step 2: Lower Home Winter Story */
+.solvixy-winter .approach-section,
+.solvixy-winter #approach {
+  background-image: radial-gradient(55% 65% at 12% 85%, rgba(168, 78, 75, 0.14), transparent 65%);
+}
+
+.solvixy-winter .faq-q,
+.solvixy-winter .faq-item summary {
+  position: relative;
+}
+
+.solvixy-winter .faq-q::before,
+.solvixy-winter .faq-item summary::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1.5px solid var(--winter-gold);
+  margin-right: 10px;
+  vertical-align: middle;
+}
+
+.solvixy-winter .winter-micro-copy {
+  font-size: 0.92rem;
+  color: var(--winter-gold);
+  margin: 6px 0 0;
+  font-style: italic;
+}
+
+[data-theme="light"] .solvixy-winter .winter-micro-copy {
+  color: #7c5e24;
+}
+
+/* Winter / Christmas — Round 4 Step 3: Inner Pages */
+.solvixy-winter .page-intro:not(.legal-intro) {
+  border-bottom: 1px solid rgba(198, 166, 107, 0.22);
+}
+
+.solvixy-winter .service-card:hover .winter-icon,
+.solvixy-winter .v5-service-card:hover .winter-icon {
+  transform: rotate(6deg) scale(1.06);
+  transition: transform 0.25s ease;
+}
+
+/* Winter / Christmas — Round 4 Step 4: Exact Hero Height Parity */
+.solvixy-winter .v5-overline {
+  position: relative;
+}
+
+.solvixy-winter .winter-hero-chip {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  margin: 0;
+  padding: 2px 9px;
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+.solvixy-winter .winter-hero-chip:hover {
+  transform: translateY(calc(-50% - 1px));
+}
+
+/* Winter / Christmas — Round 5 Step 1: Surface-Aware Tokens (on-dark vs on-light) */
+.solvixy-winter,
+[data-theme="light"] .solvixy-winter .dark,
+[data-theme="light"] .solvixy-winter .contact,
+[data-theme="light"] .solvixy-winter .footer,
+[data-theme="light"] .solvixy-winter .v5-studio,
+[data-theme="light"] .solvixy-winter .system-map {
+  --winter-snow: rgba(236, 242, 248, 0.92);
+  --winter-snow-edge: rgba(148, 168, 190, 0.35);
+  --winter-gold: #c6a66b;
+  --winter-gold-deep: #9a7b3e;
+  --winter-red: #a84e4b;
+  --winter-green: #285845;
+  --winter-cream: #f0dfbd;
+  --winter-bulb-red: #d64545;
+  --winter-bulb-green: #a3e635;
+  --winter-bulb-amber: #e3b341;
+  --winter-bulb-blue: #60a5fa;
+  --winter-glow: rgba(198, 166, 107, 0.28);
+  --winter-shadow: rgba(0, 0, 0, 0.35);
+  --winter-wire: rgba(198, 166, 107, 0.38);
+}
+
+[data-theme="light"] .solvixy-winter {
+  --winter-snow: #cfe0f1;
+  --winter-snow-edge: rgba(111, 143, 179, 0.7);
+  --winter-gold: #b7791f;
+  --winter-gold-deep: #a16207;
+  --winter-red: #d62f3f;
+  --winter-green: #2f9e5b;
+  --winter-cream: #e8dcc4;
+  --winter-bulb-red: #d62f3f;
+  --winter-bulb-green: #2f9e5b;
+  --winter-bulb-amber: #e3a008;
+  --winter-bulb-blue: #2d7dd2;
+  --winter-glow: rgba(183, 121, 31, 0.25);
+  --winter-shadow: rgba(31, 42, 34, 0.18);
+  --winter-wire: #2b3a2f;
+}
+
+/* Winter / Christmas — Round 5 Step 2: Light-Surface Snow Drifts & Rims */
+[data-theme="light"] .solvixy-winter .winter-snow-drift-path {
+  fill: var(--winter-snow);
+  stroke: var(--winter-snow-edge);
+  stroke-width: 1.5;
+}
+
+[data-theme="light"] .solvixy-winter .winter-snow-drift {
+  filter: drop-shadow(0 3px 6px rgba(111, 143, 179, 0.25));
+}
+
+[data-theme="light"] .solvixy-winter .v5-service-card,
+[data-theme="light"] .solvixy-winter .service-card {
+  border-top: 2px solid var(--winter-snow-edge);
+}
+
+[data-theme="light"] .solvixy-winter .discovery {
+  border-bottom: 4px solid var(--winter-snow-edge);
+}
+
+/* Winter / Christmas — Round 5 Step 3: Light-Surface Lights, Ornaments & Motifs */
+[data-theme="light"] .solvixy-winter .winter-header-wire,
+[data-theme="light"] .solvixy-winter .winter-garland-wire {
+  color: var(--winter-wire);
+  background: var(--winter-wire);
+  opacity: 0.75;
+}
+
+[data-theme="light"] .solvixy-winter .winter-bulb,
+[data-theme="light"] .solvixy-winter .winter-header-bulb {
+  border: 1px solid rgba(31, 42, 34, 0.55);
+}
+
+[data-theme="light"] .solvixy-winter .winter-bulb-gold {
+  background: var(--winter-bulb-amber);
+  box-shadow: 0 2px 6px rgba(227, 160, 8, 0.45), 0 1px 2px rgba(31, 42, 34, 0.25);
+}
+
+[data-theme="light"] .solvixy-winter .winter-bulb-red {
+  background: var(--winter-bulb-red);
+  box-shadow: 0 2px 6px rgba(214, 47, 63, 0.45), 0 1px 2px rgba(31, 42, 34, 0.25);
+}
+
+[data-theme="light"] .solvixy-winter .winter-bulb-lime {
+  background: var(--winter-bulb-green);
+  box-shadow: 0 2px 6px rgba(47, 158, 91, 0.45), 0 1px 2px rgba(31, 42, 34, 0.25);
+}
+
+[data-theme="light"] .solvixy-winter .winter-sparkle {
+  color: var(--winter-gold);
+}
+
+[data-theme="light"] .solvixy-winter .winter-sparkle svg {
+  stroke: var(--winter-gold-deep);
+  stroke-width: 1;
+  filter: drop-shadow(0 1px 2px rgba(31, 42, 34, 0.22));
+}
+
+[data-theme="light"] .solvixy-winter .winter-bauble,
+[data-theme="light"] .solvixy-winter .winter-tree,
+[data-theme="light"] .solvixy-winter .winter-reindeer,
+[data-theme="light"] .solvixy-winter .winter-icon {
+  filter: drop-shadow(0 2px 4px var(--winter-shadow));
+}
+
+[data-theme="light"] .solvixy-winter .button.primary::after,
+[data-theme="light"] .solvixy-winter .v5-btn-primary::after {
+  border: 1px solid rgba(31, 42, 34, 0.35);
+}
