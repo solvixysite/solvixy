@@ -5409,3 +5409,39 @@ h3 {
 [data-theme="light"] .solvixy-winter .v5-btn-primary::after {
   border: 1px solid rgba(31, 42, 34, 0.35);
 }
+
+/* Winter / Christmas — Mobile Baubles Fix (<= 760px) */
+@media (max-width: 760px) {
+  .solvixy-winter .winter-bauble {
+    top: 0;
+    width: 34px;
+  }
+  .solvixy-winter .winter-bauble-one {
+    left: 6%;
+  }
+  .solvixy-winter .winter-bauble-two {
+    display: block;
+    left: 50%;
+  }
+  .solvixy-winter .winter-bauble-three {
+    right: 6%;
+  }
+}
+
+/* Winter / Christmas — Mobile Hero Chip Fix (<= 760px) */
+@media (max-width: 760px) {
+  .solvixy-winter .v5-overline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .solvixy-winter .winter-hero-chip {
+    position: static;
+    transform: none;
+    margin: 0;
+  }
+  .solvixy-winter .winter-hero-chip:hover {
+    transform: translateY(-1px);
+  }
+}
