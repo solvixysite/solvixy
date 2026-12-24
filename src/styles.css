@@ -5279,3 +5279,23 @@ h3 {
   transform: rotate(6deg) scale(1.06);
   transition: transform 0.25s ease;
 }
+
+/* Winter / Christmas — Round 4 Step 4: Exact Hero Height Parity */
+.solvixy-winter .v5-overline {
+  position: relative;
+}
+
+.solvixy-winter .winter-hero-chip {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  margin: 0;
+  padding: 2px 9px;
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+.solvixy-winter .winter-hero-chip:hover {
+  transform: translateY(calc(-50% - 1px));
+}

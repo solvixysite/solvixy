@@ -97,3 +97,9 @@ for (const file of ["src/App.tsx", "src/Pages.tsx", "src/StudioHero.tsx", "src/S
   }
 }
 console.log("PASS: WinterIcons aria-hidden and no-emoji checks.");
+
+const engineSrc = readFileSync("src/winterEngine.ts", "utf8");
+if (!/isWinterThemeActive\(\)/.test(engineSrc)) {
+  throw new Error("src/winterEngine.ts must gate listeners and rAF behind isWinterThemeActive()");
+}
+console.log("PASS: winterEngine.ts winter-gate check.");
