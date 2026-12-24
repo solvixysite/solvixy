@@ -5427,3 +5427,21 @@ h3 {
     right: 6%;
   }
 }
+
+/* Winter / Christmas — Mobile Hero Chip Fix (<= 760px) */
+@media (max-width: 760px) {
+  .solvixy-winter .v5-overline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .solvixy-winter .winter-hero-chip {
+    position: static;
+    transform: none;
+    margin: 0;
+  }
+  .solvixy-winter .winter-hero-chip:hover {
+    transform: translateY(-1px);
+  }
+}
