@@ -49,3 +49,18 @@ assert.doesNotMatch(all, /cdn\.jsdelivr\.net|\/api\/contact/);
 console.log(
   "PASS: 12 routes, internal route links, 3 service groups, 18 use cases, four social channels, brand assets, team removal, local-only form and Framer Motion imports.",
 );
+
+const studioHeroSrc = readFileSync("src/StudioHero.tsx", "utf8");
+const pagesSrc = readFileSync("src/Pages.tsx", "utf8");
+const seasonOffersSrc = readFileSync("src/SeasonOffers.tsx", "utf8");
+
+if (!/isWinterThemeActive\(\)\s*&&\s*<ChristmasDecorations/.test(studioHeroSrc)) {
+  throw new Error("ChristmasDecorations must be gated by isWinterThemeActive() in src/StudioHero.tsx");
+}
+if (!/isWinterThemeActive\(\)\s*&&\s*<SeasonOffers/.test(pagesSrc)) {
+  throw new Error("SeasonOffers must be gated by isWinterThemeActive() in src/Pages.tsx");
+}
+if (/\d\s*%/.test(seasonOffersSrc) || /\b\d+\s*off\b|\boff\s+\d+\b/i.test(seasonOffersSrc)) {
+  throw new Error("SeasonOffers copy must not contain percentage or numeric discount claims");
+}
+console.log("PASS: seasonal winter gate and SeasonOffers copy checks.");

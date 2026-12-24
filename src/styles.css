@@ -4567,3 +4567,167 @@ h3 {
     color: inherit;
   }
 }
+
+/* Winter / Christmas — Hero Chip & Season Offers */
+.solvixy-winter .winter-hero-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 12px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  color: #f0dfbd;
+  background: rgba(198, 166, 107, 0.14);
+  border: 1px solid rgba(198, 166, 107, 0.45);
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.solvixy-winter .winter-hero-chip svg {
+  width: 12px;
+  height: 12px;
+  fill: #a3e635;
+  flex-shrink: 0;
+}
+
+.solvixy-winter .winter-hero-chip:hover {
+  transform: translateY(-1px);
+  background: rgba(198, 166, 107, 0.22);
+  border-color: rgba(163, 230, 53, 0.65);
+}
+
+.solvixy-winter .winter-hero-chip:focus-visible {
+  outline: 2px solid #a3e635;
+  outline-offset: 2px;
+}
+
+[data-theme="light"] .solvixy-winter .winter-hero-chip {
+  color: #181818;
+  background: rgba(198, 166, 107, 0.2);
+  border-color: rgba(154, 123, 62, 0.5);
+}
+
+[data-theme="light"] .solvixy-winter .winter-hero-chip svg {
+  fill: #285845;
+}
+
+.solvixy-winter .winter-offers-section {
+  padding: 56px 0;
+}
+
+.solvixy-winter .winter-offers-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  padding: 44px 40px;
+  background:
+    radial-gradient(80% 90% at 95% 10%, rgba(163, 230, 53, 0.08), transparent 60%),
+    radial-gradient(70% 80% at 5% 90%, rgba(198, 166, 107, 0.1), transparent 60%),
+    #181818;
+  border: 1px solid rgba(198, 166, 107, 0.35);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.28);
+}
+
+[data-theme="light"] .solvixy-winter .winter-offers-card {
+  background:
+    radial-gradient(80% 90% at 95% 10%, rgba(163, 230, 53, 0.12), transparent 60%),
+    radial-gradient(70% 80% at 5% 90%, rgba(198, 166, 107, 0.16), transparent 60%),
+    #f9f7f2;
+  border-color: rgba(154, 123, 62, 0.4);
+  box-shadow: 0 16px 40px rgba(24, 24, 24, 0.08);
+}
+
+.solvixy-winter .winter-offers-top-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #c6a66b, #a3e635, #a84e4b, #c6a66b);
+  background-size: 200% 100%;
+  animation: winterHeadlineShimmer 8s linear infinite;
+}
+
+.solvixy-winter .winter-offers-content {
+  max-width: 680px;
+}
+
+.solvixy-winter .winter-offers-eyebrow {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #c6a66b;
+  margin-bottom: 12px;
+}
+
+[data-theme="light"] .solvixy-winter .winter-offers-eyebrow {
+  color: #7c5e24;
+}
+
+.solvixy-winter .winter-offers-title {
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  line-height: 1.15;
+  margin: 0 0 14px;
+  color: #f4f6f2;
+}
+
+[data-theme="light"] .solvixy-winter .winter-offers-title {
+  color: #181818;
+}
+
+.solvixy-winter .winter-offers-body {
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: #d6dcd3;
+  margin: 0 0 26px;
+}
+
+[data-theme="light"] .solvixy-winter .winter-offers-body {
+  color: #2f352e;
+}
+
+.solvixy-winter .winter-offers-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.solvixy-winter .winter-offers-actions a:focus-visible {
+  outline: 2px solid #a3e635;
+  outline-offset: 3px;
+}
+
+.solvixy-winter .winter-offers-note {
+  margin: 16px 0 0;
+  font-size: 0.875rem;
+  color: #b7c0b3;
+}
+
+[data-theme="light"] .solvixy-winter .winter-offers-note {
+  color: #4b5448;
+}
+
+@media (max-width: 768px) {
+  .solvixy-winter .winter-hero-chip {
+    margin-left: 0;
+    margin-top: 8px;
+  }
+  .solvixy-winter .winter-offers-section {
+    padding: 40px 0;
+  }
+  .solvixy-winter .winter-offers-card {
+    padding: 32px 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .solvixy-winter .winter-offers-top-accent {
+    animation: none;
+  }
+}

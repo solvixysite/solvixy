@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { StudioHero } from "./StudioHero";
+import { SeasonOffers } from "./SeasonOffers";
 import { isWinterThemeActive } from "./winter";
 
 import {
@@ -3248,6 +3249,7 @@ export const routes: Record<string, () => ReactNode> = {
     <div className={isWinterThemeActive() ? "solvixy-winter" : undefined}>
       <Section1 />
       <Section2 />
+      {isWinterThemeActive() && <SeasonOffers />}
       <Section3 />
       <Section4 />
       <Section5 />
