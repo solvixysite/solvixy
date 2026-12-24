@@ -143,10 +143,27 @@ export function SnowFall({ variant = "home" }: { variant?: "home" | "inner" }) {
 
         ctx.beginPath();
         ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fillStyle = isLight
-          ? `rgba(140, 165, 130, ${f.opacity * 0.65})`
-          : `rgba(240, 223, 189, ${f.opacity})`;
-        ctx.fill();
+        if (isLight) {
+          const alpha = Math.min(0.95, Math.max(0.75, f.opacity + 0.35));
+          ctx.fillStyle = `rgba(232, 241, 250, ${alpha})`;
+          ctx.fill();
+          ctx.lineWidth = 1;
+          ctx.strokeStyle = `rgba(111, 143, 179, ${alpha * 0.85})`;
+          ctx.stroke();
+          if (f.r >= 4) {
+            ctx.beginPath();
+            for (let a = 0; a < 3; a++) {
+              const ang = (a * Math.PI) / 3;
+              ctx.moveTo(f.x - Math.cos(ang) * f.r, f.y - Math.sin(ang) * f.r);
+              ctx.lineTo(f.x + Math.cos(ang) * f.r, f.y + Math.sin(ang) * f.r);
+            }
+            ctx.strokeStyle = `rgba(111, 143, 179, 0.75)`;
+            ctx.stroke();
+          }
+        } else {
+          ctx.fillStyle = `rgba(240, 223, 189, ${f.opacity})`;
+          ctx.fill();
+        }
       }
 
       rafId = requestAnimationFrame(tick);

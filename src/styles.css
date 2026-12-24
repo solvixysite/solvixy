@@ -5339,3 +5339,23 @@ h3 {
   --winter-shadow: rgba(31, 42, 34, 0.18);
   --winter-wire: #2b3a2f;
 }
+
+/* Winter / Christmas — Round 5 Step 2: Light-Surface Snow Drifts & Rims */
+[data-theme="light"] .solvixy-winter .winter-snow-drift-path {
+  fill: var(--winter-snow);
+  stroke: var(--winter-snow-edge);
+  stroke-width: 1.5;
+}
+
+[data-theme="light"] .solvixy-winter .winter-snow-drift {
+  filter: drop-shadow(0 3px 6px rgba(111, 143, 179, 0.25));
+}
+
+[data-theme="light"] .solvixy-winter .v5-service-card,
+[data-theme="light"] .solvixy-winter .service-card {
+  border-top: 2px solid var(--winter-snow-edge);
+}
+
+[data-theme="light"] .solvixy-winter .discovery {
+  border-bottom: 4px solid var(--winter-snow-edge);
+}
