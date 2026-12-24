@@ -15,7 +15,7 @@ for (const m of pages.matchAll(/href=\{"#(\/[^"\n]*)"\}/g))
   assert.ok(routes.includes(m[1]), `Broken route: ${m[1]}`);
 assert.doesNotMatch(
   all,
-  /The people behind the technology|Omar El-Sayed|#\/team|svx-demo-card/,
+  /The people behind the technology|Omar El-Sayed|#\/team/,
 );
 for (const slug of ["web-development", "data-analytics", "ai-automation"])
   assert.ok(routes.includes("/services/" + slug));
@@ -64,3 +64,12 @@ if (/\d\s*%/.test(seasonOffersSrc) || /\b\d+\s*off\b|\boff\s+\d+\b/i.test(season
   throw new Error("SeasonOffers copy must not contain percentage or numeric discount claims");
 }
 console.log("PASS: seasonal winter gate and SeasonOffers copy checks.");
+
+const noBrandAbbr = new RegExp("s" + "vx", "i");
+for (const file of ["src/App.tsx", "src/Pages.tsx", "src/Interactive.tsx", "src/StudioHero.tsx", "src/styles.css", "scripts/check-source.mjs", "README.md"]) {
+  const txt = readFileSync(file, "utf8");
+  if (noBrandAbbr.test(txt)) {
+    throw new Error(`Forbidden abbreviation found in ${file}`);
+  }
+}
+console.log("PASS: no forbidden abbreviation in source, scripts, or README.");

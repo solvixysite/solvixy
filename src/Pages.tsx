@@ -679,7 +679,6 @@ function Section13() {
         {"Home / About Us"}
       </Link>
       <div className={"eyebrow"}>
-        {/* <span className={"index"}>{"SVX"}</span> */}
         <span className={"mini-line"}></span>
         {"About Us"}
       </div>
@@ -996,8 +995,7 @@ function Section18() {
         {"Home / SERVICES"}
       </Link>
       <div className={"eyebrow"}>
-        <span className={"index"}>{"SVX"}</span>
-        <span className={"mini-line"}></span>
+                <span className={"mini-line"}></span>
         {"SERVICES"}
       </div>
       <h1>
@@ -1045,8 +1043,7 @@ function Section20() {
         {"Home / PORTFOLIO"}
       </Link>
       <div className={"eyebrow"}>
-        {/* <span className={"index"}>{"SVX"}</span>
-        <span className={"mini-line"}></span> */}
+        {/*         <span className={"mini-line"}></span> */}
         {"PORTFOLIO"}
       </div>
       <h1>
@@ -1101,8 +1098,7 @@ function Section22() {
         {"Home / CONTACT"}
       </Link>
       <div className={"eyebrow"}>
-        <span className={"index"}>{"SVX"}</span>
-        <span className={"mini-line"}></span>
+                <span className={"mini-line"}></span>
         {"CONTACT"}
       </div>
       <h1>
@@ -1155,8 +1151,7 @@ function Section23() {
         </Link>
 
         <div className={"eyebrow"}>
-          <span className={"index"}>{"SVX"}</span>
-          <span className={"mini-line"}></span>
+                    <span className={"mini-line"}></span>
           {"LEGAL"}
         </div>
 
@@ -1691,8 +1686,7 @@ function Section25() {
         </Link>
 
         <div className={"eyebrow"}>
-          <span className={"index"}>{"SVX"}</span>
-          <span className={"mini-line"}></span>
+                    <span className={"mini-line"}></span>
           {"LEGAL"}
         </div>
 
@@ -2872,8 +2866,7 @@ function FluenzyAcademyCaseStudy() {
           {"Home / Projects / Fluenzy Academy"}
         </Link>
         <div className={"eyebrow"}>
-          <span className={"index"}>{"SVX"}</span>
-          <span className={"mini-line"}></span>
+                    <span className={"mini-line"}></span>
           {"WEB DEVELOPMENT / CLIENT PROJECT"}
         </div>
         <h1>
@@ -3057,8 +3050,7 @@ function HallaniyatIslandCaseStudy() {
           {"Home / Projects / Hallaniyat Island"}
         </Link>
         <div className={"eyebrow"}>
-          <span className={"index"}>{"SVX"}</span>
-          <span className={"mini-line"}></span>
+                    <span className={"mini-line"}></span>
           {"WEB APPLICATION / CLIENT PROJECT"}
         </div>
         <h1>

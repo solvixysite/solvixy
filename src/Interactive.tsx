@@ -272,7 +272,7 @@ export function CapabilityExplorer() {
       </div>
       <div className="map-caption">
         <span>CHOOSE A CAPABILITY</span>
-        <span>SVX / 01</span>
+        <span>SOLVIXY</span>
       </div>
     </motion.div>
   );
