@@ -4044,6 +4044,13 @@ export const routeMetadata: Record<string, RouteMetadata> = {
   },
 };
 
+const canonicalOrigin = "https://solvixy.site";
+
+export function canonicalUrlForRoute(route: string): string {
+  const path = route === "/" ? "/" : `/${route.replace(/^\/+|\/+$/g, "")}`;
+  return `${canonicalOrigin}${path}`;
+}
+
 export const routes: Record<string, () => ReactNode> = {
   "/": () => {
     const winter = useWinterTheme();

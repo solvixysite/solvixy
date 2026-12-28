@@ -10,6 +10,7 @@ import {
   routes,
   routeMetadata,
   fallbackRouteMetadata,
+  canonicalUrlForRoute,
   Footer,
   NotFoundPage,
 } from "./Pages";
@@ -241,6 +242,21 @@ export default function App() {
       "og:description",
       metadata.ogDescription,
     );
+    const canonicalUrl = routeMetadata[route]
+      ? canonicalUrlForRoute(route)
+      : null;
+    let canonicalTag =
+      document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonicalUrl) {
+      if (!canonicalTag) {
+        canonicalTag = document.createElement("link");
+        canonicalTag.rel = "canonical";
+        document.head.append(canonicalTag);
+      }
+      canonicalTag.href = canonicalUrl;
+    } else {
+      canonicalTag?.remove();
+    }
     main.current?.focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: "instant" });
   }, [route]);
