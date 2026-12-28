@@ -18,12 +18,29 @@ function escapeHtml(value) {
     .replaceAll("'", "&#39;");
 }
 
+function assertExactTags(route, label, head, pattern, expectedTags) {
+  const actualTags = [...head.matchAll(pattern)].map(([tag]) => tag);
+  if (actualTags.length !== expectedTags.length) {
+    throw new Error(
+      `Cannot prerender ${route}: expected ${expectedTags.length} ${label} tag(s), found ${actualTags.length}.`,
+    );
+  }
+  for (const expectedTag of expectedTags) {
+    if (actualTags.filter((tag) => tag === expectedTag).length !== 1) {
+      throw new Error(
+        `Cannot prerender ${route}: expected exactly one matching ${label} tag.`,
+      );
+    }
+  }
+}
+
 try {
   const {
     isWinterThemeActive,
     prerenderRoutes,
     renderRoute,
     canonicalUrlForRoute,
+    socialMetadataForRoute,
     routeMetadata,
     fallbackRouteMetadata,
   } = await vite.ssrLoadModule(
@@ -45,29 +62,48 @@ try {
     );
   }
 
-  function createRouteDocument(route, metadata, markup, canonicalUrl) {
+  function createRouteDocument(
+    route,
+    metadata,
+    markup,
+    canonicalUrl,
+    socialMetadata,
+  ) {
     const expectedH1 = markup.match(/<h1\b[^>]*>[\s\S]*?<\/h1>/)?.[0];
     if (!expectedH1) {
       throw new Error(`Cannot prerender ${route}: the rendered route has no primary H1.`);
     }
 
     const renderedRoot = `<div id="root">${markup}</div>`;
+    const titleTag = `<title>${escapeHtml(metadata.title)}</title>`;
     const descriptionTag = `<meta name="description" content="${escapeHtml(metadata.description)}" />`;
     const canonicalTag = canonicalUrl
       ? `<link rel="canonical" href="${escapeHtml(canonicalUrl)}" />`
       : null;
-    const openGraphTags = [
-      `<meta property="og:title" content="${escapeHtml(metadata.ogTitle)}" />`,
-      `<meta property="og:description" content="${escapeHtml(metadata.ogDescription)}" />`,
-    ].join("\n    ");
+    const openGraphTags =
+      socialMetadata?.openGraph.map(
+        ({ property, content }) =>
+          `<meta property="${property}" content="${escapeHtml(content)}" />`,
+      ) ?? [];
+    const twitterTags =
+      socialMetadata?.twitter.map(
+        ({ name, content }) =>
+          `<meta name="${name}" content="${escapeHtml(content)}" />`,
+      ) ?? [];
+    const socialTags = [...openGraphTags, ...twitterTags];
+    const headTags = [
+      ...(canonicalTag ? [canonicalTag] : []),
+      ...socialTags,
+    ].map((tag) => `    ${tag}`);
     const html = template
       .replace(rootPlaceholder, renderedRoot)
-      .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(metadata.title)}</title>`)
+      .replace(/<title>[\s\S]*?<\/title>/, titleTag)
       .replace(/<meta\s+name=["']description["'][^>]*>/i, descriptionTag)
-      .replace(/\s*<meta\s+property=["']og:(?:title|description)["'][^>]*>/gi, "")
+      .replace(/\s*<meta\s+property=["']og:[^"']+["'][^>]*>/gi, "")
+      .replace(/\s*<meta\s+name=["']twitter:[^"']+["'][^>]*>/gi, "")
       .replace(
         "</head>",
-        `    ${canonicalTag ? `${canonicalTag}\n    ` : ""}${openGraphTags}\n  </head>`,
+        `${headTags.length ? `${headTags.join("\n")}\n` : ""}  </head>`,
       )
       .replace(
         '<html lang="en">',
@@ -80,16 +116,39 @@ try {
     if (!html.includes(expectedH1)) {
       throw new Error(`Cannot prerender ${route}: its primary H1 is missing from the generated document.`);
     }
-    const expectedMetadataTags = [
-      descriptionTag,
-      ...openGraphTags.split("\n    "),
-      ...(canonicalTag ? [canonicalTag] : []),
-    ];
-    for (const tag of expectedMetadataTags) {
-      if (!html.includes(tag)) {
-        throw new Error(`Cannot prerender ${route}: expected metadata is missing from the generated document.`);
-      }
+    const head = html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)?.[1];
+    if (!head) {
+      throw new Error(`Cannot prerender ${route}: the generated document has no head.`);
     }
+    assertExactTags(route, "title", head, /<title\b[^>]*>[\s\S]*?<\/title>/gi, [titleTag]);
+    assertExactTags(
+      route,
+      "description",
+      head,
+      /<meta\b(?=[^>]*\bname=["']description["'])[^>]*>/gi,
+      [descriptionTag],
+    );
+    assertExactTags(
+      route,
+      "canonical",
+      head,
+      /<link\b(?=[^>]*\brel=["']canonical["'])[^>]*>/gi,
+      canonicalTag ? [canonicalTag] : [],
+    );
+    assertExactTags(
+      route,
+      "Open Graph",
+      head,
+      /<meta\b(?=[^>]*\bproperty=["']og:[^"']+["'])[^>]*>/gi,
+      openGraphTags,
+    );
+    assertExactTags(
+      route,
+      "Twitter",
+      head,
+      /<meta\b(?=[^>]*\bname=["']twitter:[^"']+["'])[^>]*>/gi,
+      twitterTags,
+    );
 
     return html;
   }
@@ -106,6 +165,7 @@ try {
       metadata,
       markup,
       canonicalUrlForRoute(route),
+      socialMetadataForRoute(route),
     );
 
     await mkdir(dirname(outputPath), { recursive: true });

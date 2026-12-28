@@ -4051,6 +4051,43 @@ export function canonicalUrlForRoute(route: string): string {
   return `${canonicalOrigin}${path}`;
 }
 
+const socialImage = {
+  url: "https://solvixy.site/og/solvixy-social-preview.png",
+  width: "1733",
+  height: "908",
+  alt: "Solvixy social preview showing the SOLVIXY logo, the headline “Turn Your Ideas Into Digital Solutions,” and a laptop displaying analytics and AI graphics.",
+};
+
+export function socialMetadataForRoute(route: string) {
+  const metadata = routeMetadata[route];
+  if (!metadata) {
+    return null;
+  }
+
+  const canonicalUrl = canonicalUrlForRoute(route);
+
+  return {
+    openGraph: [
+      { property: "og:title", content: metadata.ogTitle },
+      { property: "og:description", content: metadata.ogDescription },
+      { property: "og:image", content: socialImage.url },
+      { property: "og:image:width", content: socialImage.width },
+      { property: "og:image:height", content: socialImage.height },
+      { property: "og:image:alt", content: socialImage.alt },
+      { property: "og:url", content: canonicalUrl },
+      { property: "og:type", content: "website" },
+      { property: "og:site_name", content: "Solvixy" },
+    ],
+    twitter: [
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: metadata.ogTitle },
+      { name: "twitter:description", content: metadata.ogDescription },
+      { name: "twitter:image", content: socialImage.url },
+      { name: "twitter:image:alt", content: socialImage.alt },
+    ],
+  };
+}
+
 export const routes: Record<string, () => ReactNode> = {
   "/": () => {
     const winter = useWinterTheme();

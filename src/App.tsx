@@ -11,6 +11,7 @@ import {
   routeMetadata,
   fallbackRouteMetadata,
   canonicalUrlForRoute,
+  socialMetadataForRoute,
   Footer,
   NotFoundPage,
 } from "./Pages";
@@ -225,7 +226,13 @@ export default function App() {
     document.title = metadata.title;
 
     function updateMetaTag(selector: string, attribute: "name" | "property", key: string, content: string) {
-      let tag = document.head.querySelector<HTMLMetaElement>(selector);
+      const tags = document.head.querySelectorAll<HTMLMetaElement>(selector);
+      let tag = tags.item(0);
+      tags.forEach((duplicate, index) => {
+        if (index > 0) {
+          duplicate.remove();
+        }
+      });
       if (!tag) {
         tag = document.createElement("meta");
         tag.setAttribute(attribute, key);
@@ -235,19 +242,38 @@ export default function App() {
     }
 
     updateMetaTag('meta[name="description"]', "name", "description", metadata.description);
-    updateMetaTag('meta[property="og:title"]', "property", "og:title", metadata.ogTitle);
-    updateMetaTag(
-      'meta[property="og:description"]',
-      "property",
-      "og:description",
-      metadata.ogDescription,
-    );
+    const socialMetadata = socialMetadataForRoute(route);
+    if (socialMetadata) {
+      for (const { property, content } of socialMetadata.openGraph) {
+        updateMetaTag(
+          `meta[property="${property}"]`,
+          "property",
+          property,
+          content,
+        );
+      }
+      for (const { name, content } of socialMetadata.twitter) {
+        updateMetaTag(`meta[name="${name}"]`, "name", name, content);
+      }
+    } else {
+      document.head
+        .querySelectorAll<HTMLMetaElement>(
+          'meta[property^="og:"], meta[name^="twitter:"]',
+        )
+        .forEach((tag) => tag.remove());
+    }
     const canonicalUrl = routeMetadata[route]
       ? canonicalUrlForRoute(route)
       : null;
-    let canonicalTag =
-      document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    const canonicalTags =
+      document.head.querySelectorAll<HTMLLinkElement>('link[rel="canonical"]');
+    let canonicalTag = canonicalTags.item(0);
     if (canonicalUrl) {
+      canonicalTags.forEach((duplicate, index) => {
+        if (index > 0) {
+          duplicate.remove();
+        }
+      });
       if (!canonicalTag) {
         canonicalTag = document.createElement("link");
         canonicalTag.rel = "canonical";
@@ -255,7 +281,7 @@ export default function App() {
       }
       canonicalTag.href = canonicalUrl;
     } else {
-      canonicalTag?.remove();
+      canonicalTags.forEach((tag) => tag.remove());
     }
     main.current?.focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: "instant" });
