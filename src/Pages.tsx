@@ -5,6 +5,7 @@ import { SnowDrift } from "./SnowDrift";
 import { WinterGarland } from "./WinterGarland";
 import { CandyCaneIcon, GingerbreadIcon, MiniTreeIcon, StockingIcon } from "./WinterIcons";
 import { useWinterTheme } from "./WinterContext";
+import { services } from "./data";
 
 import {
   Discovery,
@@ -409,7 +410,9 @@ function ProjectCards({ showConceptIntro = false }: { showConceptIntro?: boolean
               <span className={"mini-line"}></span>
               {"02 / CONCEPT PROJECTS"}
             </div>
-            <h3>{"Concept projects. Creative possibilities."}</h3>
+            <h2 className={"project-group-title"}>
+              {"Concept projects. Creative possibilities."}
+            </h2>
             <p>
               {
                 "Explore self-initiated projects crafted by the Solvixy team to showcase our capabilities, explore ideas, and demonstrate what's possible through thoughtful digital solutions."
@@ -1201,7 +1204,9 @@ function Section21() {
               <span className={"mini-line"}></span>
               {"01 / CLIENT PROJECTS"}
             </div>
-            <h3>{"Real projects. Real business needs."}</h3>
+            <h2 className={"project-group-title"}>
+              {"Real projects. Real business needs."}
+            </h2>
             <p>
               {
                 "Explore digital solutions developed for real businesses, from initial requirements to implemented products."
@@ -4086,6 +4091,103 @@ export function socialMetadataForRoute(route: string) {
       { name: "twitter:image:alt", content: socialImage.alt },
     ],
   };
+}
+
+type OrganizationStructuredData = {
+  "@type": "Organization";
+  "@id": string;
+  name: string;
+  url: string;
+  description: string;
+  logo: string;
+  email: string;
+  knowsAbout: string[];
+};
+
+type WebsiteStructuredData = {
+  "@type": "WebSite";
+  "@id": string;
+  url: string;
+  name: string;
+  publisher: { "@id": string };
+  description: string;
+};
+
+type ServiceStructuredData = {
+  "@type": "Service";
+  "@id": string;
+  name: string;
+  description: string;
+  url: string;
+  provider: { "@id": string };
+};
+
+export type RouteStructuredData =
+  | {
+      "@context": "https://schema.org";
+      "@graph": [OrganizationStructuredData, WebsiteStructuredData];
+    }
+  | ({
+      "@context": "https://schema.org";
+    } & ServiceStructuredData);
+
+const organizationStructuredDataId = "https://solvixy.site/#organization";
+
+export function structuredDataForRoute(
+  route: string,
+): RouteStructuredData | null {
+  if (route === "/") {
+    const organization: OrganizationStructuredData = {
+      "@type": "Organization",
+      "@id": organizationStructuredDataId,
+      name: "Solvixy",
+      url: "https://solvixy.site/",
+      description: "Multidisciplinary engineering, built around the needs of your business.",
+      logo: "https://solvixy.site/logo-light.png",
+      email: "solvixy.site@gmail.com",
+      knowsAbout: services.map(({ title }) => title),
+    };
+    const website: WebsiteStructuredData = {
+      "@type": "WebSite",
+      "@id": "https://solvixy.site/#website",
+      url: "https://solvixy.site/",
+      name: "Solvixy",
+      publisher: { "@id": organizationStructuredDataId },
+      description:
+        "Web experiences that engage. Data that informs. AI that makes work simpler. We engineer digital solutions around your business.",
+    };
+
+    return {
+      "@context": "https://schema.org",
+      "@graph": [organization, website],
+    };
+  }
+
+  const service = services.find(
+    ({ slug }) => route === `/services/${slug}`,
+  );
+  if (!service) {
+    return null;
+  }
+
+  const url = canonicalUrlForRoute(route);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${url}#service`,
+    name: service.title,
+    description: service.description,
+    url,
+    provider: { "@id": organizationStructuredDataId },
+  };
+}
+
+export function serializeStructuredData(data: RouteStructuredData): string {
+  const serialized = JSON.stringify(data);
+  if (serialized === undefined) {
+    throw new Error("Structured data could not be serialized.");
+  }
+  return serialized.replace(/</g, "\\u003c");
 }
 
 export const routes: Record<string, () => ReactNode> = {

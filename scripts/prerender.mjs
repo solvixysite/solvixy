@@ -41,6 +41,8 @@ try {
     renderRoute,
     canonicalUrlForRoute,
     socialMetadataForRoute,
+    serializeStructuredData,
+    structuredDataForRoute,
     routeMetadata,
     fallbackRouteMetadata,
   } = await vite.ssrLoadModule(
@@ -68,6 +70,7 @@ try {
     markup,
     canonicalUrl,
     socialMetadata,
+    structuredData,
   ) {
     const expectedH1 = markup.match(/<h1\b[^>]*>[\s\S]*?<\/h1>/)?.[0];
     if (!expectedH1) {
@@ -91,9 +94,13 @@ try {
           `<meta name="${name}" content="${escapeHtml(content)}" />`,
       ) ?? [];
     const socialTags = [...openGraphTags, ...twitterTags];
+    const structuredDataTag = structuredData
+      ? `<script type="application/ld+json" id="solvixy-structured-data">${serializeStructuredData(structuredData)}</script>`
+      : null;
     const headTags = [
       ...(canonicalTag ? [canonicalTag] : []),
       ...socialTags,
+      ...(structuredDataTag ? [structuredDataTag] : []),
     ].map((tag) => `    ${tag}`);
     const html = template
       .replace(rootPlaceholder, renderedRoot)
@@ -101,6 +108,10 @@ try {
       .replace(/<meta\s+name=["']description["'][^>]*>/i, descriptionTag)
       .replace(/\s*<meta\s+property=["']og:[^"']+["'][^>]*>/gi, "")
       .replace(/\s*<meta\s+name=["']twitter:[^"']+["'][^>]*>/gi, "")
+      .replace(
+        /\s*<script\b(?=[^>]*\btype\s*=\s*["']application\/ld\+json["'])[^>]*>[\s\S]*?<\/script>/gi,
+        "",
+      )
       .replace(
         "</head>",
         `${headTags.length ? `${headTags.join("\n")}\n` : ""}  </head>`,
@@ -149,6 +160,32 @@ try {
       /<meta\b(?=[^>]*\bname=["']twitter:[^"']+["'])[^>]*>/gi,
       twitterTags,
     );
+    const jsonLdPattern =
+      /<script\b(?=[^>]*\btype=["']application\/ld\+json["'])[^>]*>[\s\S]*?<\/script>/gi;
+    assertExactTags(
+      route,
+      "JSON-LD",
+      html,
+      jsonLdPattern,
+      structuredDataTag ? [structuredDataTag] : [],
+    );
+    for (const [script] of html.matchAll(
+      /<script\b(?=[^>]*\btype=["']application\/ld\+json["'])[^>]*>([\s\S]*?)<\/script>/gi,
+    )) {
+      const payload = script.match(
+        /<script\b[^>]*>([\s\S]*?)<\/script>/i,
+      )?.[1];
+      if (payload === undefined) {
+        throw new Error(`Cannot prerender ${route}: JSON-LD script content is missing.`);
+      }
+      try {
+        JSON.parse(payload);
+      } catch (error) {
+        throw new Error(
+          `Cannot prerender ${route}: JSON-LD is not valid JSON (${error.message}).`,
+        );
+      }
+    }
 
     return html;
   }
@@ -166,6 +203,7 @@ try {
       markup,
       canonicalUrlForRoute(route),
       socialMetadataForRoute(route),
+      structuredDataForRoute(route),
     );
 
     await mkdir(dirname(outputPath), { recursive: true });

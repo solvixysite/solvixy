@@ -730,6 +730,9 @@ button:disabled {
 .project-group-heading {
   grid-column: 1 / -1;
 }
+.project-group-title {
+  font-size: clamp(21px, 2.1vw, 29px);
+}
 .project-card {
   border: 1px solid #43483e;
   border-radius: 10px;
@@ -3223,10 +3226,15 @@ h3 {
 .v5-demo[hidden] {
   display: none;
 }
-.v5-demo h3 {
+.v5-demo .v5-demo-title {
   font-size: 19px;
+  font-weight: 700;
   letter-spacing: -0.03em;
+  line-height: 1.05;
   color: #f4f6f2;
+}
+:root[data-theme="dark"] .v5-demo .v5-demo-title {
+  font-weight: 650;
 }
 .v5-demo p {
   color: #acb7a7;
@@ -3769,7 +3777,7 @@ h3 {
     font-size: 11px;
   }
 
-  .v5-demo h3 {
+  .v5-demo .v5-demo-title {
     font-size: 16px;
   }
 

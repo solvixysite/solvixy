@@ -12,6 +12,8 @@ import {
   fallbackRouteMetadata,
   canonicalUrlForRoute,
   socialMetadataForRoute,
+  serializeStructuredData,
+  structuredDataForRoute,
   Footer,
   NotFoundPage,
 } from "./Pages";
@@ -261,6 +263,29 @@ export default function App() {
           'meta[property^="og:"], meta[name^="twitter:"]',
         )
         .forEach((tag) => tag.remove());
+    }
+    const structuredData = structuredDataForRoute(route);
+    const structuredDataScripts =
+      document.head.querySelectorAll<HTMLScriptElement>(
+        'script#solvixy-structured-data[type="application/ld+json"]',
+      );
+    if (structuredData) {
+      let structuredDataScript = structuredDataScripts.item(0);
+      structuredDataScripts.forEach((duplicate, index) => {
+        if (index > 0) {
+          duplicate.remove();
+        }
+      });
+      if (!structuredDataScript) {
+        structuredDataScript = document.createElement("script");
+        structuredDataScript.id = "solvixy-structured-data";
+        structuredDataScript.type = "application/ld+json";
+        document.head.append(structuredDataScript);
+      }
+      structuredDataScript.textContent =
+        serializeStructuredData(structuredData);
+    } else {
+      structuredDataScripts.forEach((script) => script.remove());
     }
     const canonicalUrl = routeMetadata[route]
       ? canonicalUrlForRoute(route)

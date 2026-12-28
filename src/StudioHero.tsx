@@ -176,7 +176,7 @@ export function StudioHero() {
               >
                 <div className="v5-demo-top">
                   <div>
-                    <h3>{d.title}</h3>
+                    <p className="v5-demo-title">{d.title}</p>
                     <p>{d.subtitle}</p>
                   </div>
                   <span className="v5-demo-badge">CONCEPT</span>

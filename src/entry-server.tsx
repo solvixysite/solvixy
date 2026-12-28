@@ -4,7 +4,9 @@ import { StaticRouter } from "react-router-dom";
 import App from "./App";
 import {
   canonicalUrlForRoute,
+  serializeStructuredData,
   socialMetadataForRoute,
+  structuredDataForRoute,
   routes,
   routeMetadata,
   fallbackRouteMetadata,
@@ -14,7 +16,9 @@ import { isWinterThemeActive } from "./winter";
 export const prerenderRoutes = Object.keys(routes);
 export {
   canonicalUrlForRoute,
+  serializeStructuredData,
   socialMetadataForRoute,
+  structuredDataForRoute,
   isWinterThemeActive,
   routeMetadata,
   fallbackRouteMetadata,
