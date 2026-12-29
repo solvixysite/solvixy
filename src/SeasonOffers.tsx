@@ -37,11 +37,11 @@ export function SeasonOffers() {
                 href={arabic ? ARABIC_WHATSAPP_URL : ENGLISH_WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="v5-btn-primary winter-offers-primary"
+                className="button primary winter-offers-primary"
               >
                 {arabic ? "اسأل عن العروض ↗" : "Ask about the offers ↗"}
               </a>
-              <Link to={arabic ? "/ar/contact" : "/contact"} className="v5-btn-secondary winter-offers-secondary">
+              <Link to={arabic ? "/ar/contact" : "/contact"} className="button secondary winter-offers-secondary">
                 {arabic ? "ابدأ مشروعًا" : "Start a project"}
               </Link>
             </div>

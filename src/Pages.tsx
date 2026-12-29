@@ -16,7 +16,8 @@ import {
 } from "./Interactive";
 
 import { Link } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import type { ReactNode } from "react";
 import { useLocale } from "./locale";
 
@@ -877,7 +878,7 @@ function Section12() {
             </div>
           </div>
         </div>
-        <ContactForm />
+        <ContactForm localized />
       </div>
     </section>
   );
@@ -2912,30 +2913,84 @@ function CaseStudyGallery({
   localized = false,
 }: {
   images: CaseStudyGalleryImage[];
-  renderImages?: (openImage: (index: number) => void) => ReactNode;
+  renderImages?: (
+    openImage: (index: number, trigger?: HTMLElement | null) => void,
+  ) => ReactNode;
   localized?: boolean;
 }) {
   const arabic = useLocale() === "ar" && localized;
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const triggerRef = useRef<HTMLElement | null>(null);
+  const dialogRef = useRef<HTMLDivElement | null>(null);
+  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+  const isOpen = activeIndex !== null;
+  const hasMultiple = images.length > 1;
+
+  function openLightbox(index: number, trigger?: HTMLElement | null) {
+    if (trigger) {
+      triggerRef.current = trigger;
+    } else if (
+      typeof document !== "undefined" &&
+      document.activeElement instanceof HTMLElement
+    ) {
+      triggerRef.current = document.activeElement;
+    }
+    setActiveIndex(index);
+  }
+
+  function closeLightbox() {
+    setActiveIndex(null);
+  }
 
   useEffect(() => {
-    if (activeIndex === null) return;
+    if (!isOpen) return;
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    const appRoot = document.getElementById("root");
+    const previousInert = appRoot?.inert ?? false;
+    const previousAriaHidden = appRoot?.getAttribute("aria-hidden") ?? null;
+    if (appRoot) {
+      appRoot.inert = true;
+      appRoot.setAttribute("aria-hidden", "true");
+    }
+    closeButtonRef.current?.focus();
 
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
-        setActiveIndex(null);
+        event.preventDefault();
+        closeLightbox();
+        return;
       }
 
-      if (event.key === "ArrowRight") {
+      if (event.key === "Tab") {
+        const container = dialogRef.current;
+        if (!container) return;
+        const focusable = [...container.querySelectorAll<HTMLElement>("button:not([disabled])")];
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        const active = document.activeElement;
+
+        if (event.shiftKey) {
+          if (active === first || !container.contains(active)) {
+            event.preventDefault();
+            last.focus();
+          }
+        } else if (active === last || !container.contains(active)) {
+          event.preventDefault();
+          first.focus();
+        }
+        return;
+      }
+
+      if (hasMultiple && !event.repeat && event.key === "ArrowRight") {
         setActiveIndex((current) =>
           current === null ? null : (current + 1) % images.length,
         );
       }
 
-      if (event.key === "ArrowLeft") {
+      if (hasMultiple && !event.repeat && event.key === "ArrowLeft") {
         setActiveIndex((current) =>
           current === null
             ? null
@@ -2948,90 +3003,122 @@ function CaseStudyGallery({
 
     return () => {
       document.body.style.overflow = previousOverflow;
+      if (appRoot) {
+        appRoot.inert = previousInert;
+        if (previousAriaHidden === null) {
+          appRoot.removeAttribute("aria-hidden");
+        } else {
+          appRoot.setAttribute("aria-hidden", previousAriaHidden);
+        }
+      }
       window.removeEventListener("keydown", handleKeyDown);
+      if (triggerRef.current?.isConnected) {
+        triggerRef.current.focus();
+      }
     };
-  }, [activeIndex, images.length]);
+  }, [isOpen, hasMultiple, images.length]);
 
-  function closeLightbox() {
-    setActiveIndex(null);
-  }
-
-  return (
-    <>
-      {renderImages ? (
-        renderImages((index) => setActiveIndex(index))
-      ) : (
-      <div className={"gallery"}>
-        {images.map((image, index) => (
-          <button
-            key={image.src}
-            type={"button"}
-            className={"gallery-item"}
-            onClick={() => setActiveIndex(index)}
-            aria-label={arabic ? `فتح الصورة رقم ${index + 1}` : `Open image ${index + 1}: ${image.alt}`}
-          >
-            <img src={image.src} alt={image.alt} loading={"lazy"} />
-          </button>
-        ))}
-      </div>
-      )}
-
-      {activeIndex !== null && (
-        <div
-          className={"lightbox-backdrop"}
-          role={"dialog"}
-          aria-modal={"true"}
-          aria-label={arabic ? "معرض الصور" : "Image gallery"}
-          onClick={closeLightbox}
+  const lightbox =
+    activeIndex !== null ? (
+      <div
+        ref={dialogRef}
+        className={"lightbox-backdrop"}
+        role={"dialog"}
+        aria-modal={"true"}
+        aria-label={arabic ? "معرض الصور" : "Image gallery"}
+        dir={arabic ? "rtl" : "ltr"}
+        lang={arabic ? "ar" : "en"}
+        onClick={closeLightbox}
+      >
+        <button
+          ref={closeButtonRef}
+          type={"button"}
+          className={"lightbox-close"}
+          aria-label={arabic ? "إغلاق الصورة" : "Close image"}
+          onClick={(event) => {
+            event.stopPropagation();
+            closeLightbox();
+          }}
         >
-          <button
-            type={"button"}
-            className={"lightbox-close"}
-            aria-label={arabic ? "إغلاق الصورة" : "Close image"}
-            onClick={(event) => {
-              event.stopPropagation();
-              closeLightbox();
-            }}
-          >
-            {"×"}
-          </button>
+          {"×"}
+        </button>
 
+        {hasMultiple && (
           <button
             type={"button"}
             className={"lightbox-nav lightbox-prev"}
+            dir={"ltr"}
             aria-label={arabic ? "الصورة السابقة" : "Previous image"}
             onClick={(event) => {
               event.stopPropagation();
-              setActiveIndex((activeIndex - 1 + images.length) % images.length);
+              setActiveIndex((current) =>
+                current === null
+                  ? null
+                  : (current - 1 + images.length) % images.length,
+              );
             }}
           >
             {"‹"}
           </button>
+        )}
 
-          <img
-            className={"lightbox-image"}
-            src={images[activeIndex].src}
-            alt={images[activeIndex].alt}
-            onClick={(event) => event.stopPropagation()}
-          />
+        <img
+          className={"lightbox-image"}
+          src={images[activeIndex].src}
+          alt={images[activeIndex].alt}
+          onClick={(event) => event.stopPropagation()}
+        />
 
+        {hasMultiple && (
           <button
             type={"button"}
             className={"lightbox-nav lightbox-next"}
+            dir={"ltr"}
             aria-label={arabic ? "الصورة التالية" : "Next image"}
             onClick={(event) => {
               event.stopPropagation();
-              setActiveIndex((activeIndex + 1) % images.length);
+              setActiveIndex((current) =>
+                current === null ? null : (current + 1) % images.length,
+              );
             }}
           >
             {"›"}
           </button>
+        )}
 
-          <span className={"lightbox-counter"}>
-            {`${activeIndex + 1} / ${images.length}`}
-          </span>
+        <span className={"lightbox-counter"} dir={"ltr"}>
+          {`${activeIndex + 1} / ${images.length}`}
+        </span>
+      </div>
+    ) : null;
+
+  return (
+    <>
+      {renderImages ? (
+        renderImages((index, trigger) => openLightbox(index, trigger))
+      ) : (
+        <div className={"gallery"}>
+          {images.map((image, index) => (
+            <button
+              key={image.src}
+              type={"button"}
+              className={"gallery-item"}
+              onClick={(event) => openLightbox(index, event.currentTarget)}
+              aria-label={
+                arabic
+                  ? `فتح الصورة رقم ${index + 1}`
+                  : `Open image ${index + 1}: ${image.alt}`
+              }
+            >
+              <img src={image.src} alt={image.alt} loading={"lazy"} />
+            </button>
+          ))}
         </div>
       )}
+
+      {lightbox && typeof document !== "undefined"
+        ? createPortal(lightbox, document.body)
+        : null}
     </>
   );
 }
@@ -3530,7 +3617,7 @@ function WeddingInvitationShowcase() {
           <>
             <figure className={"wedding-desktop-feature"}>
               <div className={"wedding-screen-frame"}>
-                <button type={"button"} className={"wedding-zoom-trigger"} onClick={() => openImage(0)} aria-label={arabic ? "فتح صورة الدعوة الرئيسية" : "Open image 1: " + weddingDesktopGallery[0].alt}>
+                <button type={"button"} className={"wedding-zoom-trigger"} onClick={(event) => openImage(0, event.currentTarget)} aria-label={arabic ? "فتح صورة الدعوة الرئيسية" : "Open image 1: " + weddingDesktopGallery[0].alt}>
                   <img src={weddingDesktopGallery[0].src} alt={weddingDesktopGallery[0].alt} loading={"lazy"} />
                 </button>
               </div>
@@ -3544,12 +3631,12 @@ function WeddingInvitationShowcase() {
               {weddingDesktopScreens.map((screen, index) => (
                 <figure className={"wedding-desktop-card"} key={screen.src}>
                   <div className={"wedding-screen-frame"}>
-                    <button type={"button"} className={"wedding-zoom-trigger"} onClick={() => openImage(index + 1)} aria-label={arabic ? `فتح الصورة رقم ${index + 2}: ${screen.arabicLabel}` : "Open image " + (index + 2) + ": " + screen.alt}>
+                    <button type={"button"} className={"wedding-zoom-trigger"} onClick={(event) => openImage(index + 1, event.currentTarget)} aria-label={arabic ? `فتح الصورة رقم ${index + 2}: ${screen.arabicLabel}` : "Open image " + (index + 2) + ": " + screen.alt}>
                       <img src={screen.src} alt={screen.alt} loading={"lazy"} />
                     </button>
                   </div>
                   <figcaption>
-                    <span>{String(index + 2).padStart(2, "0")} / DESKTOP</span>
+                    <span>{String(index + 2).padStart(2, "0")} / {arabic ? "سطح المكتب" : "DESKTOP"}</span>
                     <span>{arabic ? screen.arabicLabel : screen.label}</span>
                   </figcaption>
                 </figure>
@@ -3568,7 +3655,7 @@ function WeddingInvitationShowcase() {
           {weddingMobileScreens.map((screen, index) => (
             <figure className={"wedding-phone-card"} key={screen.src}>
               <div className={"wedding-phone-frame"}>
-                <button type={"button"} className={"wedding-zoom-trigger"} onClick={() => openImage(index)} aria-label={arabic ? `فتح الصورة رقم ${index + 1}: ${screen.arabicLabel}` : "Open image " + (index + 1) + ": " + screen.alt}>
+                <button type={"button"} className={"wedding-zoom-trigger"} onClick={(event) => openImage(index, event.currentTarget)} aria-label={arabic ? `فتح الصورة رقم ${index + 1}: ${screen.arabicLabel}` : "Open image " + (index + 1) + ": " + screen.alt}>
                   <img src={screen.src} alt={screen.alt} loading={"lazy"} />
                 </button>
               </div>
@@ -3626,7 +3713,7 @@ function WeddingInvitationCaseStudy({ localized = false }: { localized?: boolean
 
         <CaseStudyGallery localized={arabic} images={[weddingHeroImage]} renderImages={(openImage) => (
           <figure className={"wedding-case-hero"}>
-            <button type={"button"} className={"wedding-zoom-trigger"} onClick={() => openImage(0)} aria-label={arabic ? "فتح صورة دعوة الزفاف الرئيسية" : "Open image 1: " + weddingHeroImage.alt}>
+            <button type={"button"} className={"wedding-zoom-trigger"} onClick={(event) => openImage(0, event.currentTarget)} aria-label={arabic ? "فتح صورة دعوة الزفاف الرئيسية" : "Open image 1: " + weddingHeroImage.alt}>
               <img src={weddingHeroImage.src} alt={weddingHeroImage.alt} fetchPriority={"high"} />
             </button>
           </figure>

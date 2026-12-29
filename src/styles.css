@@ -79,7 +79,7 @@ h3 {
   font-size: clamp(21px, 2.1vw, 29px);
 }
 :focus-visible {
-  outline: 3px solid #6e9f21;
+  outline: 3px solid #456b10;
   outline-offset: 4px;
 }
 button:disabled {
@@ -1808,7 +1808,10 @@ html[dir="rtl"] main[data-route="/services"] .eyebrow {
 }
 .secondary {
   color: var(--text);
-  border-color: var(--line);
+  border-color: #6b7266;
+}
+:root[data-theme="dark"] .secondary {
+  border-color: rgba(236, 242, 248, 0.52);
 }
 .secondary:hover {
   background: var(--panel);
@@ -4433,7 +4436,7 @@ html[dir="rtl"] main[data-route="/services"] .eyebrow {
 .solvixy-winter .winter-tree {
   width: 100px;
   left: 8px;
-  bottom: 48px;
+  bottom: 92px;
 }
 
 .solvixy-winter .winter-evergreen-fill {
@@ -4465,7 +4468,7 @@ html[dir="rtl"] main[data-route="/services"] .eyebrow {
 .solvixy-winter .winter-reindeer {
   width: 106px;
   right: 20px;
-  bottom: 48px;
+  bottom: 92px;
 }
 
 .solvixy-winter .winter-antlers,
@@ -5237,8 +5240,12 @@ html[dir="rtl"] main[data-route="/services"] .eyebrow {
 .solvixy-winter .button.secondary,
 .solvixy-winter .v5-btn-secondary {
   backdrop-filter: blur(8px);
-  border-color: rgba(236, 242, 248, 0.32);
+  border-color: rgba(236, 242, 248, 0.52);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+[data-theme="light"] .solvixy-winter .button.secondary,
+[data-theme="light"] .solvixy-winter .v5-btn-secondary {
+  border-color: rgba(24, 24, 24, 0.52);
 }
 
 .solvixy-winter .button.secondary:hover,
@@ -5380,22 +5387,22 @@ html[dir="rtl"] main[data-route="/services"] .eyebrow {
 
 .solvixy-winter .winter-offers-ornament-a {
   top: 14px;
-  right: 54px;
+  inset-inline-end: 54px;
 }
 
 .solvixy-winter .winter-offers-ornament-b {
   top: 18px;
-  right: 20px;
+  inset-inline-end: 20px;
 }
 
 .solvixy-winter .winter-offers-gingerbread {
   bottom: 14px;
-  right: 58px;
+  inset-inline-end: 58px;
 }
 
 .solvixy-winter .winter-offers-candycane {
   bottom: 14px;
-  right: 20px;
+  inset-inline-end: 20px;
 }
 
 .solvixy-winter .winter-footer-greeting {
@@ -5478,16 +5485,18 @@ html[dir="rtl"] main[data-route="/services"] .eyebrow {
   transition: transform 0.25s ease;
 }
 
-/* Winter / Christmas — Round 4 Step 4: Exact Hero Height Parity */
+/* Winter / Christmas — Round 4 Step 4: Non-overlapping Hero Overline Chip */
 .solvixy-winter .v5-overline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
   position: relative;
 }
 
 .solvixy-winter .winter-hero-chip {
-  position: absolute;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
+  position: static;
+  transform: none;
   margin: 0;
   padding: 2px 9px;
   font-size: 11px;
@@ -5495,7 +5504,7 @@ html[dir="rtl"] main[data-route="/services"] .eyebrow {
 }
 
 .solvixy-winter .winter-hero-chip:hover {
-  transform: translateY(calc(-50% - 1px));
+  transform: translateY(-1px);
 }
 
 /* Winter / Christmas — Round 5 Step 1: Surface-Aware Tokens (on-dark vs on-light) */
@@ -5608,12 +5617,31 @@ html[dir="rtl"] main[data-route="/services"] .eyebrow {
   border: 1px solid rgba(31, 42, 34, 0.35);
 }
 
-/* Winter / Christmas — Mobile Baubles Fix (<= 760px) */
-@media (max-width: 760px) {
-  .solvixy-winter .winter-bauble {
-    top: 0;
-    width: 34px;
+[data-theme="light"] .solvixy-winter .winter-offers-secondary {
+  border-color: rgba(24, 24, 24, 0.52);
+}
+
+/* Winter / Christmas — Narrow-viewport & tablet ornament clearance */
+@media (max-width: 1200px) {
+  .solvixy-winter .winter-tree,
+  .solvixy-winter .winter-reindeer {
+    display: none;
   }
+}
+
+/* Winter / Christmas — Tablet & Mobile Baubles Fix (<= 1024px) */
+@media (max-width: 1024px) {
+  .solvixy-winter .v5-hero {
+    padding-top: 64px;
+  }
+  .solvixy-winter .winter-bauble {
+    top: -28px;
+    width: 28px;
+    opacity: 0.78;
+  }
+}
+
+@media (max-width: 760px) {
   .solvixy-winter .winter-bauble-one {
     left: 6%;
   }
@@ -5623,6 +5651,29 @@ html[dir="rtl"] main[data-route="/services"] .eyebrow {
   }
   .solvixy-winter .winter-bauble-three {
     right: 6%;
+  }
+}
+
+/* F5: Preserve Arabic cursive joining on tracked mono/eyebrow labels */
+html[dir="rtl"] :is(
+  .mono,
+  .eyebrow,
+  .v5-overline,
+  .v5-studio-top > span,
+  .v5-demo-bottom,
+  .v5-hero-footer,
+  .winter-offers-eyebrow,
+  .winter-hero-chip,
+  .project-badge
+) {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* F8: Hide floating back-to-top button on narrow screens to prevent overlap with controls */
+@media (max-width: 600px) {
+  .back-top {
+    display: none;
   }
 }
 

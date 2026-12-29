@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from "react";
+import { useCallback, useEffect, useState, useRef } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
   AnimatePresence,
@@ -213,6 +213,7 @@ function Header({
             onClick={() => setOpen(!open)}
           >
             <svg
+              aria-hidden="true"
               width="24"
               height="24"
               fill="none"
@@ -251,6 +252,15 @@ export default function App() {
   const [brief, setBrief] = useState<Brief | null>(null);
   const [back, setBack] = useState(false);
   const main = useRef<HTMLElement>(null);
+  const previousPathname = useRef(location.pathname);
+  const pendingMainFocus = useRef(false);
+  const attachMain = useCallback((element: HTMLElement | null) => {
+    main.current = element;
+    if (element && pendingMainFocus.current) {
+      element.focus({ preventScroll: true });
+      pendingMainFocus.current = false;
+    }
+  }, []);
   const reduced = useReducedMotionPreference();
   const [winter, setWinter] = useState(() => {
     if (typeof document !== "undefined") {
@@ -391,7 +401,15 @@ export default function App() {
         document.head.append(tag);
       }
     }
-    main.current?.focus({ preventScroll: true });
+    if (previousPathname.current !== location.pathname) {
+      previousPathname.current = location.pathname;
+      // AnimatePresence can keep the outgoing main mounted during its exit.
+      if (main.current?.dataset.route === (resolvedRoute.baseRoute || "/404") && main.current) {
+        main.current.focus({ preventScroll: true });
+      } else {
+        pendingMainFocus.current = true;
+      }
+    }
     window.scrollTo({ top: 0, behavior: "instant" });
   }, [location.pathname, resolvedRoute.baseRoute, resolvedRoute.canonicalRoute, resolvedRoute.locale, route]);
   return (
@@ -420,7 +438,7 @@ export default function App() {
         <motion.main
           id="main"
           data-route={resolvedRoute.baseRoute || "/404"}
-          ref={main}
+          ref={attachMain}
           tabIndex={-1}
           key={route}
           className="motion-page"

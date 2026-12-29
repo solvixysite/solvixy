@@ -413,17 +413,32 @@ export function ContactForm({ localized = false }: { localized?: boolean } = {})
         ["الخدمة المطلوبة", "service"],
         ["ميزانية المشروع", "budget"],
         ["وصف المشروع", "description"],
-      ].map(([label, key]) => `${label}: ${String(fd.get(key) || "")}`).join("\n");
+      ].map(([label, key]) => {
+        const raw = String(fd.get(key) || "");
+        return `${label}: ${key === "name" ? raw.trim() : raw}`;
+      }).join("\n");
     }
     return ["name", "email", "company", "service", "budget", "description"]
       .map(
-        (k) => `${k[0].toUpperCase() + k.slice(1)}: ${String(fd.get(k) || "")}`,
+        (k) => {
+          const raw = String(fd.get(k) || "");
+          return `${k[0].toUpperCase() + k.slice(1)}: ${k === "name" ? raw.trim() : raw}`;
+        },
       )
       .join("\n");
   };
 
   function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+
+    const nameInput = form.current?.elements.namedItem("name");
+    if (nameInput instanceof HTMLInputElement && !nameInput.value.trim()) {
+      nameInput.setCustomValidity(
+        arabic ? "يرجى إدخال الاسم الكامل." : "Please enter your full name.",
+      );
+      nameInput.reportValidity();
+      return;
+    }
 
     const message = arabic
       ? `مرحبًا SOLVIXY،
@@ -475,8 +490,12 @@ Please let me know the next steps.`;
             maxLength={100}
             placeholder={arabic ? "اسمك" : "Your name"}
             required
-            onInvalid={arabic ? (event) => event.currentTarget.setCustomValidity("يرجى إدخال الاسم الكامل.") : undefined}
-            onChange={arabic ? (event) => event.currentTarget.setCustomValidity("") : undefined}
+            onInvalid={(event) =>
+              event.currentTarget.setCustomValidity(
+                arabic ? "يرجى إدخال الاسم الكامل." : "Please enter your full name.",
+              )
+            }
+            onChange={(event) => event.currentTarget.setCustomValidity("")}
           />
         </label>
 
@@ -546,8 +565,8 @@ Please let me know the next steps.`;
 
       <p className="form-note">
         {arabic
-          ? "سيتم إعداد بياناتك داخل رسالة WhatsApp. لن يتم إرسال أي شيء حتى تضغط على إرسال داخل WhatsApp. "
-          : "Your details will be prepared in a WhatsApp message. Nothing is sent until you press Send in WhatsApp. "}
+          ? "المتابعة تفتح WhatsApp وتضع بياناتك المدخلة في مسودة رسالة. وتُرسل الرسالة إلى Solvixy عند الضغط على إرسال داخل WhatsApp. "
+          : "Continuing opens WhatsApp with your entered details in a draft message. The message is sent to Solvixy when you press Send in WhatsApp. "}
         <Link to="/privacy">
           {arabic ? "معلومات الخصوصية." : "Privacy information."}
         </Link>
