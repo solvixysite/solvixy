@@ -1,5 +1,5 @@
 import { useEffect, useState, useRef } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
   AnimatePresence,
   motion,
@@ -8,12 +8,15 @@ import {
 } from "framer-motion";
 import {
   routes,
-  routeMetadata,
+  routeMetadataForLocale,
   fallbackRouteMetadata,
-  canonicalUrlForRoute,
+  canonicalUrlForPath,
+  hreflangAlternatesForRoute,
   socialMetadataForRoute,
   serializeStructuredData,
   structuredDataForRoute,
+  resolveLocaleRoute,
+  localeSwitchRoute,
   Footer,
   NotFoundPage,
 } from "./Pages";
@@ -23,14 +26,21 @@ import { WinterGarland } from "./WinterGarland";
 import { BriefContext, type Brief } from "./Interactive";
 import { WinterProvider } from "./WinterContext";
 import { useReducedMotionPreference } from "./useReducedMotionPreference";
-const nav = [
-  ["/", "Home"],
-  ["/services", "Services"],
-  ["/projects", "Projects"],
-  ["/about", "About Us"],
-  ["/contact", "Contact"],
-];
-function Header({ route, winter }: { route: string; winter: boolean }) {
+import { LocaleProvider } from "./locale";
+function Header({
+  route,
+  winter,
+  locale,
+  pathname,
+  showLanguageSwitch,
+}: {
+  route: string;
+  winter: boolean;
+  locale: "en" | "ar";
+  pathname: string;
+  showLanguageSwitch: boolean;
+}) {
+  const navigate = useNavigate();
   const [open, setOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const [theme, setTheme] = useState<"dark" | "light">("dark");
@@ -73,13 +83,27 @@ function Header({ route, winter }: { route: string; winter: boolean }) {
 
     return () => window.removeEventListener("keydown", handler);
   }, [open]);
+  const arabic = locale === "ar";
+  const prefix = arabic ? "/ar" : "";
+  const localizedNav = [
+    ["/", arabic ? "الرئيسية" : "Home"],
+    ["/services", arabic ? "الخدمات" : "Services"],
+    ["/projects", arabic ? "المشاريع" : "Projects"],
+    ["/about", arabic ? "من نحن" : "About Us"],
+    ["/contact", arabic ? "تواصل معنا" : "Contact"],
+  ];
+  const switchRoute = localeSwitchRoute(pathname);
+  const switchLabel = arabic ? "English" : "العربية";
+  const switchAriaLabel = arabic
+    ? "Switch to English"
+    : "التبديل إلى العربية";
   return (
-    <header className="header">
+    <header className="header" dir={arabic ? "rtl" : "ltr"} lang={arabic ? "ar-EG" : "en"}>
       <div className="nav-inner">
         <Link
-          to="/"
+          to={arabic ? "/ar/" : "/"}
           className="logo"
-          aria-label="Solvixy home"
+          aria-label={arabic ? "الصفحة الرئيسية لسولفكسي" : "Solvixy home"}
           onClick={() => setOpen(false)}
         >
           <img
@@ -98,11 +122,14 @@ function Header({ route, winter }: { route: string; winter: boolean }) {
           />
         </Link>
         <nav
-          aria-label="Main navigation"
+          aria-label={arabic ? "التنقل الرئيسي" : "Main navigation"}
           id="main-nav"
           className={open ? "open" : ""}
         >
-          {nav.map(([href, name]) => {
+          {localizedNav.map(([href, name]) => {
+            const localizedHref = href === "/"
+              ? (arabic ? "/ar/" : "/")
+              : `${prefix}${href}`;
             const active =
               route === href || (href !== "/" && route.startsWith(href + "/"));
             return (
@@ -110,7 +137,7 @@ function Header({ route, winter }: { route: string; winter: boolean }) {
                 key={href}
                 className={active ? "current" : ""}
                 aria-current={active ? "page" : undefined}
-                to={href}
+                to={localizedHref}
                 onClick={() => setOpen(false)}
               >
                 {name}
@@ -122,9 +149,11 @@ function Header({ route, winter }: { route: string; winter: boolean }) {
           <motion.button
             className="theme-toggle"
             type="button"
-            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+            aria-label={arabic
+              ? `التبديل إلى الوضع ${theme === "dark" ? "الفاتح" : "الداكن"}`
+              : `Switch to ${theme === "dark" ? "light" : "dark"} mode`}
             aria-pressed={theme === "dark"}
-            title="Switch theme"
+            title={arabic ? "تبديل المظهر" : "Switch theme"}
             onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
             whileTap={reduced ? undefined : { scale: 0.9 }}
           >
@@ -150,12 +179,27 @@ function Header({ route, winter }: { route: string; winter: boolean }) {
               <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4" />
             </svg>
           </motion.button>
+          {showLanguageSwitch && (
+            <button
+              className="language-switch"
+              type="button"
+              lang={arabic ? "en" : "ar"}
+              aria-label={switchAriaLabel}
+              title={switchAriaLabel}
+              onClick={() => {
+                setOpen(false);
+                navigate(switchRoute);
+              }}
+            >
+              {switchLabel}
+            </button>
+          )}
           <Link
             className="nav-cta"
-            to="/contact"
+            to={arabic ? "/ar/contact" : "/contact"}
             onClick={() => setOpen(false)}
           >
-            Let's Talk ↗
+            {arabic ? "لنبدأ محادثة ↗" : "Let's Talk ↗"}
           </Link>
           <button
             ref={menuButtonRef}
@@ -163,7 +207,9 @@ function Header({ route, winter }: { route: string; winter: boolean }) {
             type="button"
             aria-controls="main-nav"
             aria-expanded={open}
-            aria-label={open ? "Close navigation" : "Open navigation"}
+            aria-label={open
+              ? (arabic ? "إغلاق قائمة التنقل" : "Close navigation")
+              : (arabic ? "فتح قائمة التنقل" : "Open navigation")}
             onClick={() => setOpen(!open)}
           >
             <svg
@@ -196,12 +242,16 @@ function Header({ route, winter }: { route: string; winter: boolean }) {
 }
 export default function App() {
   const location = useLocation();
-  const route = location.pathname;
+  const navigate = useNavigate();
+  const resolvedRoute = resolveLocaleRoute(location.pathname);
+  const route = resolvedRoute.baseRoute || location.pathname;
+  const Page = resolvedRoute.baseRoute
+    ? routes[resolvedRoute.baseRoute]
+    : NotFoundPage;
   const [brief, setBrief] = useState<Brief | null>(null);
   const [back, setBack] = useState(false);
   const main = useRef<HTMLElement>(null);
   const reduced = useReducedMotionPreference();
-  const Page = routes[route] || NotFoundPage;
   const [winter, setWinter] = useState(() => {
     if (typeof document !== "undefined") {
       const prerendered = document.documentElement.dataset.prerenderWinter;
@@ -215,6 +265,16 @@ export default function App() {
     setWinter(isWinterThemeActive());
   }, []);
   useEffect(() => {
+    if (location.pathname === "/ar") {
+      navigate("/ar/", { replace: true });
+      return;
+    }
+    document.documentElement.lang =
+      resolvedRoute.locale === "ar" ? "ar" : "en";
+    document.documentElement.dir =
+      resolvedRoute.locale === "ar" ? "rtl" : "ltr";
+  }, [location.pathname, navigate, resolvedRoute.locale]);
+  useEffect(() => {
     const scroll = () => setBack(window.scrollY > 650);
 
     window.addEventListener("scroll", scroll, { passive: true });
@@ -224,7 +284,9 @@ export default function App() {
     };
   }, []);
   useEffect(() => {
-    const metadata = routeMetadata[route] || fallbackRouteMetadata;
+    const metadata =
+      routeMetadataForLocale(route, resolvedRoute.locale) ||
+      fallbackRouteMetadata;
     document.title = metadata.title;
 
     function updateMetaTag(selector: string, attribute: "name" | "property", key: string, content: string) {
@@ -244,7 +306,7 @@ export default function App() {
     }
 
     updateMetaTag('meta[name="description"]', "name", "description", metadata.description);
-    const socialMetadata = socialMetadataForRoute(route);
+    const socialMetadata = socialMetadataForRoute(route, resolvedRoute.locale);
     if (socialMetadata) {
       for (const { property, content } of socialMetadata.openGraph) {
         updateMetaTag(
@@ -262,6 +324,14 @@ export default function App() {
         .querySelectorAll<HTMLMetaElement>(
           'meta[property^="og:"], meta[name^="twitter:"]',
         )
+        .forEach((tag) => tag.remove());
+    }
+    const alternateLocaleTags = socialMetadata?.openGraph.some(
+      ({ property }) => property === "og:locale:alternate",
+    ) ?? false;
+    if (!alternateLocaleTags) {
+      document.head
+        .querySelectorAll<HTMLMetaElement>('meta[property="og:locale:alternate"]')
         .forEach((tag) => tag.remove());
     }
     const structuredData = structuredDataForRoute(route);
@@ -287,8 +357,8 @@ export default function App() {
     } else {
       structuredDataScripts.forEach((script) => script.remove());
     }
-    const canonicalUrl = routeMetadata[route]
-      ? canonicalUrlForRoute(route)
+    const canonicalUrl = resolvedRoute.baseRoute && resolvedRoute.canonicalRoute
+      ? canonicalUrlForPath(resolvedRoute.canonicalRoute)
       : null;
     const canonicalTags =
       document.head.querySelectorAll<HTMLLinkElement>('link[rel="canonical"]');
@@ -308,21 +378,48 @@ export default function App() {
     } else {
       canonicalTags.forEach((tag) => tag.remove());
     }
+    document.head
+      .querySelectorAll<HTMLLinkElement>('link[data-solvixy-hreflang="true"]')
+      .forEach((tag) => tag.remove());
+    if (resolvedRoute.baseRoute && routeMetadataForLocale(route, resolvedRoute.locale)) {
+      for (const alternate of hreflangAlternatesForRoute(location.pathname)) {
+        const tag = document.createElement("link");
+        tag.rel = "alternate";
+        tag.hreflang = alternate.hreflang;
+        tag.href = alternate.href;
+        tag.dataset.solvixyHreflang = "true";
+        document.head.append(tag);
+      }
+    }
     main.current?.focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: "instant" });
-  }, [route]);
+  }, [location.pathname, resolvedRoute.baseRoute, resolvedRoute.canonicalRoute, resolvedRoute.locale, route]);
   return (
-    <BriefContext.Provider value={{ brief, setBrief }}>
-      <WinterProvider active={winter}>
+    <LocaleProvider locale={resolvedRoute.locale}>
+      <BriefContext.Provider value={{ brief, setBrief }}>
+        <WinterProvider active={winter}>
       <div className={winter ? "solvixy-winter" : undefined}>
         {winter && <SnowFall variant={route === "/" ? "home" : "inner"} />}
         <a className="skip-link" href="#main">
-          Skip to content
+          {resolvedRoute.locale === "ar"
+            ? "انتقل إلى المحتوى"
+            : "Skip to content"}
         </a>
-        <Header route={route} winter={winter} />
+        <Header
+          route={route}
+          winter={winter}
+          locale={resolvedRoute.locale}
+          pathname={location.pathname}
+          showLanguageSwitch={
+            resolvedRoute.baseRoute !== null &&
+            route !== "/privacy" &&
+            route !== "/terms"
+          }
+        />
       <AnimatePresence mode="wait" initial={false}>
         <motion.main
           id="main"
+          data-route={resolvedRoute.baseRoute || "/404"}
           ref={main}
           tabIndex={-1}
           key={route}
@@ -335,10 +432,12 @@ export default function App() {
           <Page />
         </motion.main>
       </AnimatePresence>
-      <Footer />
+      <Footer locale={resolvedRoute.locale} />
       <motion.button
         className={"back-top" + (back ? " visible" : "")}
-        aria-label="Back to top"
+        aria-label={resolvedRoute.locale === "ar"
+          ? "العودة إلى الأعلى"
+          : "Back to top"}
         type="button"
         whileTap={{ scale: 0.95 }}
         onClick={() =>
@@ -355,8 +454,9 @@ export default function App() {
           <path d="M12 19V5m-6 6 6-6 6 6" />
         </svg>
       </motion.button>
-      </div>
-      </WinterProvider>
-    </BriefContext.Provider>
+        </div>
+        </WinterProvider>
+        </BriefContext.Provider>
+      </LocaleProvider>
   );
 }

@@ -122,13 +122,167 @@ console.log("PASS: winter token sets and no-additive-blend checks.");
 const studioHero = readFileSync("src/StudioHero.tsx", "utf8");
 const styles = readFileSync("src/styles.css", "utf8");
 assert.match(pages, /<h2 className=\{"project-group-title"\}>/);
-assert.match(pages, /<h2 className=\{"project-group-title"\}>\s*\{"Concept projects\. Creative possibilities\."\}/);
-assert.match(pages, /<h2 className=\{"project-group-title"\}>\s*\{"Real projects\. Real business needs\."\}/);
+assert.match(pages, /Concept projects\. Creative possibilities\.|"مشاريع مفاهيمية\. إمكانيات إبداعية\."/);
+assert.match(pages, /Real projects\. Real business needs\.|مشاريع حقيقية\. احتياجات أعمال حقيقية/);
 assert.match(studioHero, /<p className="v5-demo-title">\{d\.title\}<\/p>/);
 assert.doesNotMatch(studioHero, /<h3>\{d\.title\}<\/h3>/);
 assert.match(styles, /\.project-group-title\s*\{\s*font-size:\s*clamp\(21px,\s*2\.1vw,\s*29px\);/);
 assert.match(styles, /\.v5-demo \.v5-demo-title\s*\{/);
 console.log("PASS: approved projects and homepage heading semantics.");
+
+assert.match(app, /resolveLocaleRoute\(/);
+assert.match(app, /resolvedRoute\.locale === "ar" \? "ar" : "en"/);
+assert.match(app, /resolvedRoute\.locale === "ar" \? "rtl" : "ltr"/);
+assert.match(
+  app,
+  /showLanguageSwitch=\{\s*resolvedRoute\.baseRoute !== null &&\s*route !== "\/privacy" &&\s*route !== "\/terms"\s*\}/,
+);
+assert.match(app, /navigate\("\/ar\/",\s*\{\s*replace:\s*true\s*\}\)/);
+assert.doesNotMatch(app, /window\.history\.(replaceState|pushState)/);
+assert.doesNotMatch(app, /localStorage.*locale|language.*localStorage/);
+console.log("PASS: locale foundation uses route resolution and document lang/direction, not localStorage.");
+assert.match(app, /العربية|English/);
+assert.match(app, /Switch to English|التبديل إلى العربية/);
+assert.match(pages, /lang=\{arabic \? "ar-EG" : "en"\}/);
+assert.match(pages, /dir=\{arabic \? "rtl" : "ltr"\}/);
+assert.match(pages, /سياسة الخصوصية/);
+assert.match(pages, /شروط الخدمة/);
+assert.match(pages, /localStorage\.getItem\("solvixy-privacy-language"\)/);
+assert.match(pages, /localStorage\.setItem\("solvixy-privacy-language", language\)/);
+assert.match(pages, /localStorage\.getItem\("solvixy-terms-language"\)/);
+assert.match(pages, /localStorage\.setItem\("solvixy-terms-language", language\)/);
+assert.match(pages, /onClick=\{\(\) => setLanguage\("en"\)\}/);
+assert.match(pages, /onClick=\{\(\) => setLanguage\("ar"\)\}/);
+assert.match(pages, /<Link to="\/privacy">\{arabic \? "سياسة الخصوصية" : "Privacy Policy"\}<\/Link>/);
+assert.match(pages, /<Link to="\/terms">\{arabic \? "شروط الخدمة" : "Terms of Service"\}<\/Link>/);
+const interactiveSrc = readFileSync("src/Interactive.tsx", "utf8");
+assert.match(interactiveSrc, /<Link to="\/privacy">\s*\{arabic \? "معلومات الخصوصية\." : "Privacy information\."\}/);
+console.log("PASS: shared Header/Footer locale labels and Arabic shared UI are present.");
+assert.match(pages, /ابنِ بذكاء|تجارب ويب جذابة|هندسة عبر المجال الرقمي|مشاريع مفاهيمية/);
+assert.match(pages, /Build smarter\.|Engineering across the digital spectrum\.|Concept projects\. Creative possibilities\./);
+assert.match(readFileSync("src/StudioHero.tsx", "utf8"), /تجربة ويب|استكشف الخدمات|عرض تفاعلي/);
+assert.match(readFileSync("src/Interactive.tsx", "utf8"), /حالات استخدام عملية|نقطة البداية المقترحة|أسئلة قبل البدء/);
+assert.match(readFileSync("src/data.ts", "utf8"), /arabicServices|arabicFaqs|arabicStages/);
+console.log("PASS: homepage English copy remains present and Arabic homepage copy is selected.");
+assert.match(interactiveSrc, /export function FAQ\(\{ localized = false \}/);
+assert.match(interactiveSrc, /localized && locale === "ar" \? arabicFaqs : faqs/);
+assert.match(pages, /<FAQ (?:localized \/>|localized=\{localized\} \/>)/);
+assert.match(pages, /<FAQ localized=\{localized\} \/>/);
+assert.match(pages, /<ProjectCards localized \/>/);
+assert.match(pages, /<ProjectCards showConceptIntro=\{true\}(?: localized(?:=\{localized\})?)? \/>/);
+assert.match(interactiveSrc, /هدف المشروع:/);
+assert.match(interactiveSrc, /المرحلة الحالية:/);
+assert.match(interactiveSrc, /تفاصيل إضافية:/);
+assert.doesNotMatch(readFileSync("src/data.ts", "utf8"), /وسننشر قائمة التقنيات المؤكدة|عند اعتمادها/);
+const seasonalWhatsAppSrc = readFileSync("src/SeasonOffers.tsx", "utf8");
+assert.match(seasonalWhatsAppSrc, /ENGLISH_WHATSAPP_URL/);
+assert.match(seasonalWhatsAppSrc, /ARABIC_WHATSAPP_URL/);
+assert.match(seasonalWhatsAppSrc, /encodeURIComponent/);
+console.log("PASS: shared content opt-in, Arabic briefs, technology FAQ accuracy, and locale-aware WhatsApp messages.");
+assert.match(pages, /معاينة موقع أكاديمية Fluenzy Academy الإلكتروني/);
+assert.match(pages, /معاينة موقع جزيرة Hallaniyat Island الإلكتروني/);
+assert.match(pages, /الصفحة الرئيسية لموقع دعوة الزفاف لسارة وجيمس/);
+assert.match(pages, /لوحة بيانات الموظفين وتحليلات القوى العاملة في Employees Report/);
+assert.match(pages, /لوحة Financials Dashboard لتحليلات الإيرادات والربحية التنفيذية/);
+assert.match(pages, /Fluenzy Academy website preview/);
+assert.match(pages, /Hallaniyat Island website preview/);
+assert.match(pages, /Sarah and James wedding invitation website home page/);
+assert.match(pages, /Employees Report workforce analytics dashboard/);
+assert.match(pages, /Financials Dashboard executive financial analytics dashboard/);
+console.log("PASS: all five homepage project card image alts have localized and preserved English text.");
+assert.match(pages, /هندسة هدفها واضح/);
+assert.match(pages, /مشاريع مكتملة/);
+assert.match(pages, /مشاريع عملاء/);
+assert.match(pages, /تخصصات تقنية/);
+assert.match(pages, /نهج SOLVIXY/);
+assert.match(pages, /خبرة متعددة التخصصات/);
+assert.match(pages, /تطوير قائم على احتياجات الأعمال/);
+assert.match(pages, /تعاون شامل من البداية للنهاية/);
+assert.match(pages, /Engineering with purpose/);
+assert.match(pages, /Completed projects/);
+assert.match(pages, /THE SOLVIXY APPROACH/);
+assert.match(pages, /<Section7 localized \/>/);
+assert.match(pages, /<Section17 localized \/>/);
+assert.match(readFileSync("src/styles.css", "utf8"), /main\[data-route="\/about"\]/);
+console.log("PASS: About page Arabic content, preserved English content, and localized shared sections are present.");
+assert.match(pages, /ابنِ الحل المناسب/);
+assert.match(pages, /استكشف القدرات التي تحوّل المنتجات الرقمية والأنظمة المتصلة إلى حلول عملية/);
+assert.match(pages, /<Section18 \/>\s*<Section4 localized \/>\s*<Section7 localized \/>\s*<Section19 localized \/>\s*<Section17 localized \/>/);
+assert.match(pages, /Build the right solution/);
+assert.match(pages, /Explore the capabilities that bring digital products and connected systems to life/);
+assert.match(readFileSync("src/styles.css", "utf8"), /main\[data-route="\/services"\]/);
+console.log("PASS: Services overview Arabic and English content and route-specific localization are present.");
+assert.match(pages, /تطوير الويب/);
+assert.match(pages, /من المواقع المؤسسية إلى المنصات الرقمية المتكاملة/);
+assert.match(pages, /حالات استخدام عملية/);
+assert.match(pages, /تطبيقات الويب/);
+assert.match(pages, /تطوير واجهات الويب/);
+assert.match(pages, /دعوات الزفاف/);
+assert.match(pages, /التجارة الإلكترونية/);
+assert.match(pages, /المواقع المؤسسية/);
+assert.match(pages, /الخدمات الخلفية والتكاملات/);
+assert.match(pages, /<Section29 \/>\s*<Section30 \/>\s*<Section7 localized \/>\s*<Section17 localized \/>/);
+assert.match(pages, /From corporate websites to complete business platforms/);
+assert.match(pages, /PRACTICAL USE CASES/);
+assert.match(readFileSync("src/styles.css", "utf8"), /main\[data-route="\/services\/web-development"\]/);
+console.log("PASS: Web Development page Arabic and English content and route-specific localization are present.");
+assert.match(pages, /تحليلات البيانات وذكاء الأعمال/);
+assert.match(pages, /افهم ما يحدث داخل أعمالك من خلال تقارير واضحة موثوقة وتحليلات قابلة للتنفيذ/);
+assert.match(pages, /لوحات تفاعلية/);
+assert.match(pages, /تحليلات العملاء/);
+assert.match(pages, /إعداد البيانات/);
+assert.match(pages, /توقع المبيعات/);
+assert.match(pages, /التقارير الآلية/);
+assert.match(pages, /<Section33 \/>\s*<Section34 \/>\s*<Section7 localized \/>\s*<Section17 localized \/>/);
+assert.match(pages, /Understand what is happening in your business with clear, reliable reporting and actionable analysis/);
+assert.match(pages, /Interactive dashboards/);
+assert.match(pages, /PRACTICAL USE CASES/);
+assert.match(readFileSync("src/styles.css", "utf8"), /main\[data-route="\/services\/data-analytics"\]/);
+console.log("PASS: Data Analytics page Arabic and English content and route-specific localization are present.");
+assert.match(pages, /الذكاء الاصطناعي والأتمتة/);
+assert.match(pages, /نبني ميزات ذكية وأتمتة هادفة لتوفير الوقت ودعم العمليات اليومية/);
+assert.match(pages, /المساعدات الذكية/);
+assert.match(pages, /معالجة المستندات/);
+assert.match(pages, /أتمتة سير العمل/);
+assert.match(pages, /المحادثات الذكية/);
+assert.match(pages, /البحث المدعوم بالذكاء الاصطناعي/);
+assert.match(pages, /تكامل الذكاء الاصطناعي/);
+assert.match(pages, /<Section31 \/>\s*<Section32 \/>\s*<Section7 localized \/>\s*<Section17 localized \/>/);
+assert.match(pages, /AI & Intelligent Automation/);
+assert.match(pages, /Build purposeful AI features and automations/);
+assert.match(pages, /Knowledge-grounded assistants/);
+assert.match(readFileSync("src/styles.css", "utf8"), /main\[data-route="\/services\/ai-automation"\]/);
+console.log("PASS: AI Automation page Arabic and English content and route-specific localization are present.");
+assert.match(pages, /أعمالنا على أرض الواقع/);
+assert.match(pages, /مشاريع حقيقية\. احتياجات أعمال حقيقية/);
+assert.match(pages, /أكاديمية فلونزي/);
+assert.match(pages, /جزيرة الحلانيات/);
+assert.match(pages, /موقع دعوة زفاف/);
+assert.match(pages, /لوحة بيانات الموظفين/);
+assert.match(pages, /لوحة البيانات المالية/);
+assert.match(pages, /689 موظفًا/);
+assert.match(pages, /\$1\.4M/);
+assert.match(pages, /9,441 ساعة إضافية/);
+assert.match(pages, /523 إجازة غير مدفوعة/);
+assert.match(pages, /FY 2013–2014/);
+assert.match(interactiveSrc, /أخبرنا عن مشروعك/);
+assert.match(interactiveSrc, /البريد الإلكتروني للعمل/);
+assert.match(interactiveSrc, /الخدمة المطلوبة/);
+assert.match(interactiveSrc, /ميزانية المشروع/);
+assert.match(interactiveSrc, /يرجى إدخال الاسم الكامل/);
+assert.match(interactiveSrc, /يرجى اختيار الخدمة المطلوبة/);
+assert.match(interactiveSrc, /مرحبًا SOLVIXY/);
+assert.match(interactiveSrc, /Hello SOLVIXY/);
+assert.match(pages, /<Section20 localized \/>\s*<Section21 localized \/>\s*<Section17 localized \/>/);
+assert.match(pages, /<FluenzyAcademyCaseStudy localized \/>/);
+assert.match(pages, /<HallaniyatIslandCaseStudy localized \/>/);
+assert.match(pages, /<WeddingInvitationCaseStudy localized \/>/);
+assert.match(pages, /<EmployeesDashboardCaseStudy localized \/>/);
+assert.match(pages, /<FinancialDashboardCaseStudy localized \/>/);
+assert.match(pages, /<Section22 localized \/>\s*<Section17 localized \/>\s*<Section19 localized \/>/);
+assert.match(readFileSync("src/styles.css", "utf8"), /main\[data-route="\/projects"\]/);
+assert.match(readFileSync("src/styles.css", "utf8"), /main\[data-route="\/contact"\]/);
+console.log("PASS: Projects, project details, Contact page, Arabic/English WhatsApp, and route navigation localization are present.");
 
 const vite = await createServer({
   configFile: "vite.config.ts",
@@ -139,9 +293,185 @@ const vite = await createServer({
 try {
   const {
     canonicalUrlForRoute,
+    canonicalUrlForPath,
+    routeMetadata,
+    arabicRouteMetadata,
+    routeMetadataForLocale,
+    socialMetadataForRoute,
+    hreflangAlternatesForRoute,
+    supportedLocaleRoutePairs,
     serializeStructuredData,
     structuredDataForRoute,
+    resolveLocaleRoute,
+    localeSwitchRoute,
   } = await vite.ssrLoadModule("/src/Pages.tsx");
+  const localeRoutePairs = [
+    ["/", "/ar/"],
+    ["/about", "/ar/about"],
+    ["/services", "/ar/services"],
+    ["/projects", "/ar/projects"],
+    ["/contact", "/ar/contact"],
+    ["/projects/fluenzy-academy", "/ar/projects/fluenzy-academy"],
+    ["/projects/hallaniyat-island", "/ar/projects/hallaniyat-island"],
+    ["/projects/wedding-invitation", "/ar/projects/wedding-invitation"],
+    ["/projects/employees-dashboard", "/ar/projects/employees-dashboard"],
+    ["/projects/financial-dashboard", "/ar/projects/financial-dashboard"],
+    ["/services/web-development", "/ar/services/web-development"],
+    ["/services/ai-automation", "/ar/services/ai-automation"],
+    ["/services/data-analytics", "/ar/services/data-analytics"],
+  ];
+  assert.equal(localeRoutePairs.length, 13);
+  assert.equal(Object.keys(routeMetadata).length, 15);
+  assert.deepEqual(
+    supportedLocaleRoutePairs.map(({ englishRoute, arabicRoute }) => [englishRoute, arabicRoute]),
+    localeRoutePairs,
+  );
+  assert.deepEqual(
+    Object.keys(arabicRouteMetadata).sort(),
+    localeRoutePairs.map(([englishRoute]) => englishRoute).sort(),
+  );
+  for (const [englishRoute, arabicRoute] of localeRoutePairs) {
+    const english = resolveLocaleRoute(englishRoute);
+    assert.deepEqual(english, {
+      locale: "en",
+      baseRoute: englishRoute,
+      canonicalRoute: englishRoute,
+    });
+    const arabic = resolveLocaleRoute(arabicRoute);
+    assert.deepEqual(arabic, {
+      locale: "ar",
+      baseRoute: englishRoute,
+      canonicalRoute: arabicRoute,
+    });
+    assert.equal(localeSwitchRoute(englishRoute), arabicRoute);
+    assert.equal(localeSwitchRoute(arabicRoute), englishRoute);
+
+    const englishMetadata = routeMetadata[englishRoute];
+    const localizedEnglishMetadata = routeMetadataForLocale(englishRoute, "en");
+    assert.strictEqual(localizedEnglishMetadata, englishMetadata);
+    const arabicMetadata = routeMetadataForLocale(englishRoute, "ar");
+    assert.ok(arabicMetadata, `Missing Arabic metadata for ${arabicRoute}`);
+    assert.match(arabicMetadata.title, /[\u0600-\u06FF]/);
+    assert.match(arabicMetadata.description, /[\u0600-\u06FF]/);
+    assert.notEqual(arabicMetadata.title, englishMetadata.title);
+    assert.notEqual(arabicMetadata.description, englishMetadata.description);
+    assert.equal(canonicalUrlForPath(englishRoute), `https://solvixy.site${englishRoute}`);
+    assert.equal(canonicalUrlForPath(arabicRoute), `https://solvixy.site${arabicRoute}`);
+    const expectedHreflang = [
+      { hreflang: "en", href: `https://solvixy.site${englishRoute}` },
+      { hreflang: "ar-EG", href: `https://solvixy.site${arabicRoute}` },
+    ];
+    assert.deepEqual(hreflangAlternatesForRoute(englishRoute), expectedHreflang);
+    assert.deepEqual(hreflangAlternatesForRoute(arabicRoute), expectedHreflang);
+    const englishSocialMetadata = socialMetadataForRoute(englishRoute, "en");
+    const arabicSocialMetadata = socialMetadataForRoute(englishRoute, "ar");
+    assert.ok(englishSocialMetadata && arabicSocialMetadata);
+    assert.ok(englishSocialMetadata.openGraph.some(
+      ({ property, content }) => property === "og:url" && content === expectedHreflang[0].href,
+    ));
+    assert.ok(englishSocialMetadata.openGraph.some(
+      ({ property, content }) => property === "og:title" && content === englishMetadata.ogTitle,
+    ));
+    assert.ok(englishSocialMetadata.openGraph.some(
+      ({ property, content }) => property === "og:description" && content === englishMetadata.ogDescription,
+    ));
+    assert.ok(englishSocialMetadata.openGraph.some(
+      ({ property, content }) => property === "og:locale" && content === "en_US",
+    ));
+    assert.ok(englishSocialMetadata.openGraph.some(
+      ({ property, content }) => property === "og:locale:alternate" && content === "ar_EG",
+    ));
+    assert.ok(arabicSocialMetadata.openGraph.some(
+      ({ property, content }) => property === "og:url" && content === expectedHreflang[1].href,
+    ));
+    assert.ok(arabicSocialMetadata.openGraph.some(
+      ({ property, content }) => property === "og:title" && content === arabicMetadata.ogTitle,
+    ));
+    assert.ok(arabicSocialMetadata.openGraph.some(
+      ({ property, content }) => property === "og:description" && content === arabicMetadata.ogDescription,
+    ));
+    assert.ok(arabicSocialMetadata.openGraph.some(
+      ({ property, content }) => property === "og:locale" && content === "ar_EG",
+    ));
+    assert.ok(arabicSocialMetadata.openGraph.some(
+      ({ property, content }) => property === "og:locale:alternate" && content === "en_US",
+    ));
+    assert.ok(arabicSocialMetadata.twitter.some(
+      ({ name, content }) => name === "twitter:title" && content === arabicMetadata.ogTitle,
+    ));
+    assert.ok(arabicSocialMetadata.twitter.some(
+      ({ name, content }) => name === "twitter:description" && content === arabicMetadata.ogDescription,
+    ));
+    assert.ok(englishSocialMetadata.twitter.some(
+      ({ name, content }) => name === "twitter:title" && content === englishMetadata.ogTitle,
+    ));
+    assert.ok(englishSocialMetadata.twitter.some(
+      ({ name, content }) => name === "twitter:description" && content === englishMetadata.ogDescription,
+    ));
+  }
+  assert.deepEqual(resolveLocaleRoute("/ar"), {
+    locale: "ar",
+    baseRoute: "/",
+    canonicalRoute: "/ar/",
+  });
+  assert.deepEqual(resolveLocaleRoute("/ar/"), {
+    locale: "ar",
+    baseRoute: "/",
+    canonicalRoute: "/ar/",
+  });
+  for (const legalRoute of ["/privacy", "/terms"]) {
+    assert.deepEqual(resolveLocaleRoute(legalRoute), {
+      locale: "en",
+      baseRoute: legalRoute,
+      canonicalRoute: legalRoute,
+    });
+    assert.equal(localeSwitchRoute(legalRoute), legalRoute);
+    assert.deepEqual(hreflangAlternatesForRoute(legalRoute), []);
+    assert.equal(routeMetadataForLocale(legalRoute, "ar"), undefined);
+    const unsupportedArabicLegalRoute = `/ar${legalRoute}`;
+    assert.deepEqual(resolveLocaleRoute(unsupportedArabicLegalRoute), {
+      locale: "ar",
+      baseRoute: null,
+      canonicalRoute: null,
+    });
+  }
+  assert.equal(localeSwitchRoute("/ar/privacy"), "/");
+  assert.equal(localeSwitchRoute("/ar/terms"), "/");
+  const {
+    prerenderRoutes,
+    arabicPrerenderRoutes,
+    renderRoute,
+  } = await vite.ssrLoadModule("/src/entry-server.tsx");
+  assert.equal(prerenderRoutes.length, 15);
+  assert.deepEqual(arabicPrerenderRoutes, localeRoutePairs.map(([, arabicRoute]) => arabicRoute));
+  for (const [, arabicRoute] of localeRoutePairs) {
+    const arabicMarkup = renderRoute(arabicRoute);
+    assert.match(arabicMarkup, /[\u0600-\u06FF]/, `Prerender output for ${arabicRoute} has no Arabic page content`);
+  }
+  assert.deepEqual(resolveLocaleRoute("/does-not-exist"), {
+    locale: "en",
+    baseRoute: null,
+    canonicalRoute: null,
+  });
+  assert.deepEqual(resolveLocaleRoute("/ar/does-not-exist"), {
+    locale: "ar",
+    baseRoute: null,
+    canonicalRoute: null,
+  });
+  assert.equal(localeSwitchRoute("/does-not-exist"), "/ar/");
+  assert.equal(localeSwitchRoute("/ar/does-not-exist"), "/");
+  assert.deepEqual(resolveLocaleRoute("/about/"), {
+    locale: "en",
+    baseRoute: null,
+    canonicalRoute: null,
+  });
+  assert.deepEqual(resolveLocaleRoute("/ar/about/"), {
+    locale: "ar",
+    baseRoute: null,
+    canonicalRoute: null,
+  });
+  console.log("PASS: 13 supported locale pairs, English-only legal routes, homepage normalization, and unknown/trailing-slash routes.");
+
   const organizationId = "https://solvixy.site/#organization";
   const homepage = structuredDataForRoute("/");
   assert.ok(homepage && "@graph" in homepage);

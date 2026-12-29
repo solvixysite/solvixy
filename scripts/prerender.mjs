@@ -38,8 +38,13 @@ try {
   const {
     isWinterThemeActive,
     prerenderRoutes,
+    arabicPrerenderRoutes,
+    supportedLocaleRoutePairs,
     renderRoute,
     canonicalUrlForRoute,
+    canonicalUrlForPath,
+    routeMetadataForLocale,
+    hreflangAlternatesForRoute,
     socialMetadataForRoute,
     serializeStructuredData,
     structuredDataForRoute,
@@ -48,6 +53,14 @@ try {
   } = await vite.ssrLoadModule(
     "/src/entry-server.tsx",
   );
+  if (arabicPrerenderRoutes.length !== supportedLocaleRoutePairs.length) {
+    throw new Error("Cannot prerender Arabic routes: route-pair and Arabic route counts differ.");
+  }
+  if (arabicPrerenderRoutes.some((route) => !supportedLocaleRoutePairs.some(
+    ({ arabicRoute }) => arabicRoute === route,
+  ))) {
+    throw new Error("Cannot prerender Arabic routes: an unsupported route is present in the prerender list.");
+  }
   const template = await readFile("dist/index.html", "utf8");
   const rootPlaceholder = '<div id="root"></div>';
   if (!template.includes(rootPlaceholder)) {
@@ -71,10 +84,15 @@ try {
     canonicalUrl,
     socialMetadata,
     structuredData,
+    locale = "en",
+    hreflangAlternates = [],
   ) {
     const expectedH1 = markup.match(/<h1\b[^>]*>[\s\S]*?<\/h1>/)?.[0];
     if (!expectedH1) {
       throw new Error(`Cannot prerender ${route}: the rendered route has no primary H1.`);
+    }
+    if (locale === "ar" && !/[\u0600-\u06FF]/.test(markup)) {
+      throw new Error(`Cannot prerender ${route}: the rendered page has no Arabic content.`);
     }
 
     const renderedRoot = `<div id="root">${markup}</div>`;
@@ -94,12 +112,17 @@ try {
           `<meta name="${name}" content="${escapeHtml(content)}" />`,
       ) ?? [];
     const socialTags = [...openGraphTags, ...twitterTags];
+    const hreflangTags = hreflangAlternates.map(
+      ({ hreflang, href }) =>
+        `<link rel="alternate" hreflang="${escapeHtml(hreflang)}" href="${escapeHtml(href)}" data-solvixy-hreflang="true" />`,
+    );
     const structuredDataTag = structuredData
       ? `<script type="application/ld+json" id="solvixy-structured-data">${serializeStructuredData(structuredData)}</script>`
       : null;
     const headTags = [
       ...(canonicalTag ? [canonicalTag] : []),
       ...socialTags,
+      ...hreflangTags,
       ...(structuredDataTag ? [structuredDataTag] : []),
     ].map((tag) => `    ${tag}`);
     const html = template
@@ -117,8 +140,8 @@ try {
         `${headTags.length ? `${headTags.join("\n")}\n` : ""}  </head>`,
       )
       .replace(
-        '<html lang="en">',
-        `<html lang="en" ${winterAttribute}>`,
+        /<html\b[^>]*>/i,
+        `<html lang="${locale === "ar" ? "ar" : "en"}" dir="${locale === "ar" ? "rtl" : "ltr"}" ${winterAttribute}>`,
       );
 
     if (!markup.trim() || !html.includes(renderedRoot)) {
@@ -160,6 +183,23 @@ try {
       /<meta\b(?=[^>]*\bname=["']twitter:[^"']+["'])[^>]*>/gi,
       twitterTags,
     );
+    assertExactTags(
+      route,
+      "hreflang",
+      head,
+      /<link\b(?=[^>]*\brel=["']alternate["'])(?=[^>]*\bhreflang=["'][^"']+["'])[^>]*>/gi,
+      hreflangTags,
+    );
+    const htmlAttributes = html.match(/<html\b([^>]*)>/i)?.[1] ?? "";
+    if (
+      !new RegExp(`\\blang=["']${locale === "ar" ? "ar" : "en"}["']`).test(htmlAttributes) ||
+      !new RegExp(`\\bdir=["']${locale === "ar" ? "rtl" : "ltr"}["']`).test(htmlAttributes)
+    ) {
+      throw new Error(`Cannot prerender ${route}: document language or direction is incorrect.`);
+    }
+    if (hreflangTags.length !== 0 && hreflangTags.length !== 2) {
+      throw new Error(`Cannot prerender ${route}: expected a reciprocal two-language hreflang pair.`);
+    }
     const jsonLdPattern =
       /<script\b(?=[^>]*\btype=["']application\/ld\+json["'])[^>]*>[\s\S]*?<\/script>/gi;
     assertExactTags(
@@ -204,8 +244,36 @@ try {
       canonicalUrlForRoute(route),
       socialMetadataForRoute(route),
       structuredDataForRoute(route),
+      "en",
+      hreflangAlternatesForRoute(route),
     );
 
+    await mkdir(dirname(outputPath), { recursive: true });
+    await writeFile(outputPath, html, "utf8");
+  }
+
+  for (const { englishRoute, arabicRoute } of supportedLocaleRoutePairs) {
+    if (!arabicPrerenderRoutes.includes(arabicRoute)) {
+      throw new Error(`Cannot prerender ${arabicRoute}: it is missing from the supported Arabic route list.`);
+    }
+    const markup = renderRoute(arabicRoute);
+    const metadata = routeMetadataForLocale(englishRoute, "ar");
+    if (!metadata) {
+      throw new Error(`Cannot prerender ${arabicRoute}: Arabic route metadata is missing.`);
+    }
+    const outputPath = arabicRoute === "/ar/"
+      ? "dist/ar/index.html"
+      : `dist${arabicRoute}.html`;
+    const html = createRouteDocument(
+      arabicRoute,
+      metadata,
+      markup,
+      canonicalUrlForPath(arabicRoute),
+      socialMetadataForRoute(englishRoute, "ar"),
+      structuredDataForRoute(englishRoute),
+      "ar",
+      hreflangAlternatesForRoute(arabicRoute),
+    );
     await mkdir(dirname(outputPath), { recursive: true });
     await writeFile(outputPath, html, "utf8");
   }
@@ -227,7 +295,7 @@ try {
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapEntries}\n</urlset>\n`;
   await writeFile("dist/sitemap.xml", sitemap, "utf8");
   console.log(
-    `Prerendered ${prerenderRoutes.length} routes, a 404 page, and sitemap.xml.`,
+    `Prerendered ${prerenderRoutes.length} English routes and ${arabicPrerenderRoutes.length} Arabic routes, a 404 page, and sitemap.xml.`,
   );
 } finally {
   await vite.close();

@@ -9,9 +9,10 @@ import {
 import type { FormEvent, ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Link, useNavigate } from "react-router-dom";
-import { services, stages, faqs, socials } from "./data";
+import { services, stages, faqs, socials, arabicServices, arabicStages, arabicFaqs } from "./data";
 import { ServiceArtwork } from "./StudioHero";
 import { useReducedMotionPreference } from "./useReducedMotionPreference";
+import { useLocale } from "./locale";
 export type Brief = { service: string; description: string };
 export const BriefContext = createContext<{
   brief: Brief | null;
@@ -82,8 +83,11 @@ function Expand({ open, children }: { open: boolean; children: ReactNode }) {
     </AnimatePresence>
   );
 }
-function ServiceCard({ index }: { index: number }) {
-  const s = services[index];
+function ServiceCard({ index, localized = false }: { index: number; localized?: boolean }) {
+  const locale = useLocale();
+  const arabic = localized && locale === "ar";
+  const s = (arabic ? arabicServices : services)[index];
+  const prefix = arabic ? "/ar" : "";
   const [open, setOpen] = useState(false);
   const id = useId();
   const reduced = useReducedMotionPreference();
@@ -125,7 +129,9 @@ function ServiceCard({ index }: { index: number }) {
           aria-controls={id}
           onClick={() => setOpen(!open)}
         >
-          {open ? "Hide examples" : "Explore 6 examples"}
+          {open
+            ? (arabic ? "إخفاء الأمثلة" : "Hide examples")
+            : (arabic ? "استكشف 6 أمثلة" : "Explore 6 examples")}
           <motion.span
             className="v3-plus"
             aria-hidden="true"
@@ -137,7 +143,7 @@ function ServiceCard({ index }: { index: number }) {
         <div id={id}>
           <Expand open={open}>
             <div className="v3-example-content">
-              <span className="mono">PRACTICAL USE CASES</span>
+              <span className="mono">{arabic ? "حالات استخدام عملية" : "PRACTICAL USE CASES"}</span>
               <ul>
                 {s.examples.map(([title, desc]) => (
                   <li key={title}>
@@ -150,36 +156,40 @@ function ServiceCard({ index }: { index: number }) {
           </Expand>
         </div>
       </div>
-      <Link className="text-link" to={"/services/" + s.slug}>
-        Explore service <Arrow />
+      <Link className="text-link" to={`${prefix}/services/` + s.slug}>
+        {arabic ? "استكشف الخدمة" : "Explore service"} <Arrow />
       </Link>
     </motion.article>
   );
 }
-export function ServiceGrid() {
+export function ServiceGrid({ localized = false }: { localized?: boolean } = {}) {
   return (
     <div className="service-grid">
       {services.map((s, index) => (
-        <ServiceCard key={s.slug} index={index} />
+        <ServiceCard key={s.slug} index={index} localized={localized} />
       ))}
     </div>
   );
 }
-export function CapabilityExplorer() {
+export function CapabilityExplorer({ localized = false }: { localized?: boolean } = {}) {
+  const locale = useLocale();
+  const arabic = localized && locale === "ar";
+  const prefix = arabic ? "/ar" : "";
+  const localizedServices = arabic ? arabicServices : services;
   const [active, setActive] = useState(0);
-  const s = services[active];
+  const s = localizedServices[active];
   const reduced = useReducedMotionPreference();
   return (
     <motion.div
       className="system-map v3-map"
-      aria-label="Explore our three capabilities"
+      aria-label={arabic ? "استكشف قدراتنا الثلاث" : "Explore our three capabilities"}
       initial={{ opacity: 0, scale: 0.98 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: reduced ? 0 : 0.55 }}
     >
       <div className="map-head">
-        <span>SOLVIXY / CAPABILITIES</span>
-        <strong>● INTERACTIVE</strong>
+        <span>SOLVIXY / {arabic ? "القدرات" : "CAPABILITIES"}</span>
+        <strong>● {arabic ? "تفاعلي" : "INTERACTIVE"}</strong>
       </div>
       <div className="v3-orbit">
         <svg
@@ -244,7 +254,9 @@ export function CapabilityExplorer() {
           >
             <ServiceIcon index={i} />
             <span>
-              {["Web Development", "Data & BI", "AI & Automation"][i]}
+              {arabic
+                ? ["تطوير الويب", "البيانات والذكاء", "الذكاء والأتمتة"][i]
+                : ["Web Development", "Data & BI", "AI & Automation"][i]}
             </span>
           </motion.button>
         ))}
@@ -258,21 +270,21 @@ export function CapabilityExplorer() {
             exit={{ opacity: 0, y: reduced ? 0 : -4 }}
             transition={{ duration: reduced ? 0 : 0.18 }}
           >
-            <span className="mono">0{active + 1} / 03 · CAPABILITY</span>
+            <span className="mono">0{active + 1} / 03 · {arabic ? "قدرة" : "CAPABILITY"}</span>
             <h3>{s.title}</h3>
             <p>{s.tag}</p>
           </motion.div>
         </AnimatePresence>
         <Link
-          aria-label={"Explore " + s.title}
+          aria-label={(arabic ? "استكشف " : "Explore ") + s.title}
           id="map-link"
-          to={"/services/" + s.slug}
+          to={`${prefix}/services/` + s.slug}
         >
           <Arrow />
         </Link>
       </div>
       <div className="map-caption">
-        <span>CHOOSE A CAPABILITY</span>
+        <span>{arabic ? "اختر قدرة" : "CHOOSE A CAPABILITY"}</span>
         <span>SOLVIXY</span>
       </div>
     </motion.div>
@@ -289,7 +301,24 @@ const recommendations = [
   "Review your current product, identify friction and prioritize improvements.",
   "Map your architecture, growth requirements and integration needs before the next release.",
 ];
-export function Discovery() {
+export function Discovery({ localized = false }: { localized?: boolean } = {}) {
+  const locale = useLocale();
+  const arabic = localized && locale === "ar";
+  const prefix = arabic ? "/ar" : "";
+  const localizedServices = arabic ? arabicServices : services;
+  const localizedGoals = arabic
+    ? ["ابنِ منتجًا رقميًا", "افهم بيانات الأعمال", "أتمت مهام الأعمال"]
+    : goals;
+  const localizedPhases = arabic
+    ? ["مرحلة فكرة", "منتج قائم", "جاهز للنمو"]
+    : phases;
+  const localizedRecommendations = arabic
+    ? [
+        "ابدأ بتحديد متطلباتك والمستخدمين والنتيجة التجارية المطلوبة.",
+        "راجع منتجك الحالي وحدد نقاط الاحتكاك ورتّب التحسينات حسب الأولوية.",
+        "ارسم معمارية العمل ومتطلبات النمو والتكاملات قبل الإصدار التالي.",
+      ]
+    : recommendations;
   const [goal, setGoal] = useState(0),
     [stage, setStage] = useState(0);
   const { setBrief } = useContext(BriefContext);
@@ -297,13 +326,13 @@ export function Discovery() {
   return (
     <div className="discovery-panel">
       <div className="discovery-head">
-        <span className="mono">PROJECT BRIEF / 01</span>
-        <strong>Interactive</strong>
+        <span className="mono">{arabic ? "ملخص المشروع / 01" : "PROJECT BRIEF / 01"}</span>
+        <strong>{arabic ? "تفاعلي" : "Interactive"}</strong>
       </div>
       <div className="discovery-body">
-        <h3>01. What do you want to achieve?</h3>
-        <div className="goal-grid" aria-label="Project goal">
-          {goals.map((g, i) => (
+        <h3>{arabic ? "01. ماذا تريد تحقيقه؟" : "01. What do you want to achieve?"}</h3>
+        <div className="goal-grid" aria-label={arabic ? "هدف المشروع" : "Project goal"}>
+          {localizedGoals.map((g, i) => (
             <motion.button
               whileTap={{ scale: 0.97 }}
               type="button"
@@ -316,9 +345,9 @@ export function Discovery() {
             </motion.button>
           ))}
         </div>
-        <h3>02. Where are you today?</h3>
-        <div className="phase-grid" aria-label="Project stage">
-          {phases.map((p, i) => (
+        <h3>{arabic ? "02. أين أنت الآن؟" : "02. Where are you today?"}</h3>
+        <div className="phase-grid" aria-label={arabic ? "مرحلة المشروع" : "Project stage"}>
+          {localizedPhases.map((p, i) => (
             <motion.button
               whileTap={{ scale: 0.97 }}
               key={p}
@@ -332,32 +361,35 @@ export function Discovery() {
           ))}
         </div>
         <div className="discovery-result" aria-live="polite">
-          <span className="mono">SUGGESTED STARTING POINT</span>
+          <span className="mono">{arabic ? "نقطة البداية المقترحة" : "SUGGESTED STARTING POINT"}</span>
           <motion.div
             key={`${goal}-${stage}`}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.2 }}
           >
-            <h3>{services[goal].title}</h3>
-            <p>{recommendations[stage]}</p>
+            <h3>{localizedServices[goal].title}</h3>
+            <p>{localizedRecommendations[stage]}</p>
           </motion.div>
           <button
             className="button primary"
             type="button"
             onClick={() => {
               setBrief({
-                service: services[goal].title,
-                description: `Project goal: ${goals[goal]}\nCurrent stage: ${phases[stage]}\n\nAdditional details: `,
+                service: localizedServices[goal].title,
+                description: arabic
+                  ? `هدف المشروع: ${localizedGoals[goal]}\nالمرحلة الحالية: ${localizedPhases[stage]}\n\nتفاصيل إضافية: `
+                  : `Project goal: ${localizedGoals[goal]}\nCurrent stage: ${localizedPhases[stage]}\n\nAdditional details: `,
               });
-              navigate("/contact");
+              navigate(`${prefix}/contact`);
             }}
           >
-            Continue with this brief <Arrow />
+            {arabic ? "متابعة بهذا الملخص" : "Continue with this brief"} <Arrow />
           </button>
           <p className="discovery-note">
-            This is a suggested service, not a quote. Your choices stay in this
-            browser session.
+            {arabic
+              ? "هذه خدمة مقترحة وليست عرض سعر. تبقى اختياراتك داخل جلسة المتصفح."
+              : "This is a suggested service, not a quote. Your choices stay in this browser session."}
           </p>
         </div>
       </div>
@@ -365,12 +397,24 @@ export function Discovery() {
   );
 }
 
-export function ContactForm() {
+export function ContactForm({ localized = false }: { localized?: boolean } = {}) {
   const { brief } = useContext(BriefContext);
   const form = useRef<HTMLFormElement>(null);
+  const locale = useLocale();
+  const arabic = localized && locale === "ar";
 
   const makeBrief = () => {
     const fd = new FormData(form.current!);
+    if (arabic) {
+      return [
+        ["الاسم الكامل", "name"],
+        ["البريد الإلكتروني للعمل", "email"],
+        ["اسم الشركة", "company"],
+        ["الخدمة المطلوبة", "service"],
+        ["ميزانية المشروع", "budget"],
+        ["وصف المشروع", "description"],
+      ].map(([label, key]) => `${label}: ${String(fd.get(key) || "")}`).join("\n");
+    }
     return ["name", "email", "company", "service", "budget", "description"]
       .map(
         (k) => `${k[0].toUpperCase() + k.slice(1)}: ${String(fd.get(k) || "")}`,
@@ -381,7 +425,15 @@ export function ContactForm() {
   function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
-    const message = `Hello SOLVIXY,
+    const message = arabic
+      ? `مرحبًا SOLVIXY،
+
+أود مناقشة مشروع.
+
+${makeBrief()}
+
+يرجى إبلاغي بالخطوات التالية.`
+      : `Hello SOLVIXY,
 
 I'd like to discuss a project.
 
@@ -402,31 +454,34 @@ Please let me know the next steps.`;
       onSubmit={submit}
     >
       <div className="form-title">
-        <h3>Tell us about your project</h3>
-        <span className="mono">/ PROJECT BRIEF</span>
+        <h3>{arabic ? "أخبرنا عن مشروعك" : "Tell us about your project"}</h3>
+        <span className="mono">/ {arabic ? "ملخص المشروع" : "PROJECT BRIEF"}</span>
       </div>
 
       {brief && (
         <div className="prefill-notice">
-          Your project discovery choices have been added to the brief. You can
-          edit them before continuing.
+          {arabic
+            ? "تمت إضافة اختيارات استكشاف المشروع إلى الملخص. يمكنك تعديلها قبل المتابعة."
+            : "Your project discovery choices have been added to the brief. You can edit them before continuing."}
         </div>
       )}
 
       <div className="form-row">
         <label>
-          Full name *
+          {arabic ? "الاسم الكامل *" : "Full name *"}
           <input
             name="name"
             autoComplete="name"
             maxLength={100}
-            placeholder="Your name"
+            placeholder={arabic ? "اسمك" : "Your name"}
             required
+            onInvalid={arabic ? (event) => event.currentTarget.setCustomValidity("يرجى إدخال الاسم الكامل.") : undefined}
+            onChange={arabic ? (event) => event.currentTarget.setCustomValidity("") : undefined}
           />
         </label>
 
         <label>
-          Business email
+          {arabic ? "البريد الإلكتروني للعمل" : "Business email"}
           <input
             name="email"
             type="email"
@@ -439,71 +494,82 @@ Please let me know the next steps.`;
 
       <div className="form-row">
         <label>
-          Company name
+          {arabic ? "اسم الشركة" : "Company name"}
           <input
             name="company"
             autoComplete="organization"
             maxLength={150}
-            placeholder="Company or organization"
+            placeholder={arabic ? "الشركة أو المؤسسة" : "Company or organization"}
           />
         </label>
 
         <label>
-          Service required *
-          <select name="service" defaultValue={brief?.service || ""} required>
+          {arabic ? "الخدمة المطلوبة *" : "Service required *"}
+          <select
+            name="service"
+            defaultValue={brief?.service || ""}
+            required
+            onInvalid={arabic ? (event) => event.currentTarget.setCustomValidity("يرجى اختيار الخدمة المطلوبة.") : undefined}
+            onChange={arabic ? (event) => event.currentTarget.setCustomValidity("") : undefined}
+          >
             <option disabled value="">
-              Select a service
+              {arabic ? "اختر خدمة" : "Select a service"}
             </option>
-            {services.map((s) => (
-              <option key={s.slug}>{s.title}</option>
+            {(arabic ? arabicServices : services).map((s, index) => (
+              <option key={s.slug} value={s.title}>{s.title}</option>
             ))}
-            <option>Other / not sure yet</option>
+            <option>{arabic ? "خدمة أخرى / غير متأكد بعد" : "Other / not sure yet"}</option>
           </select>
         </label>
       </div>
 
       <label>
-        Project budget (optional)
+        {arabic ? "ميزانية المشروع (اختياري)" : "Project budget (optional)"}
         <input
           name="budget"
           maxLength={100}
-          placeholder="Range and currency, if known"
+          placeholder={arabic ? "النطاق والعملة إن كانت معروفة" : "Range and currency, if known"}
         />
       </label>
 
       <label>
-        Project description
+        {arabic ? "وصف المشروع" : "Project description"}
         <textarea
           name="description"
           defaultValue={brief?.description || ""}
           minLength={10}
           maxLength={5000}
-          placeholder="The problem, goals, and anything we should know…"
+          placeholder={arabic ? "المشكلة والأهداف وأي تفاصيل أخرى ينبغي معرفتها…" : "The problem, goals, and anything we should know…"}
           rows={4}
         />
       </label>
 
       <p className="form-note">
-        Your details will be prepared in a WhatsApp message. Nothing is sent
-        until you press Send in WhatsApp.{" "}
-        <Link to="/privacy">Privacy information.</Link>
+        {arabic
+          ? "سيتم إعداد بياناتك داخل رسالة WhatsApp. لن يتم إرسال أي شيء حتى تضغط على إرسال داخل WhatsApp. "
+          : "Your details will be prepared in a WhatsApp message. Nothing is sent until you press Send in WhatsApp. "}
+        <Link to="/privacy">
+          {arabic ? "معلومات الخصوصية." : "Privacy information."}
+        </Link>
       </p>
 
       <div className="brief-actions">
         <button type="submit" className="button primary">
-          Continue to WhatsApp <Arrow />
+          {arabic ? "متابعة إلى WhatsApp" : "Continue to WhatsApp"} <Arrow />
         </button>
       </div>
     </form>
   );
 }
 
-export function FAQ() {
+export function FAQ({ localized = false }: { localized?: boolean } = {}) {
+  const locale = useLocale();
+  const entries = localized && locale === "ar" ? arabicFaqs : faqs;
   const [open, setOpen] = useState<number | null>(null);
   const id = useId();
   return (
     <div className="faq-list">
-      {faqs.map(([q, a], i) => (
+      {entries.map(([q, a], i) => (
         <div className="faq-item" key={q}>
           <button
             className="faq-question"
@@ -538,7 +604,10 @@ export function FAQ() {
     </div>
   );
 }
-export function Process() {
+export function Process({ localized = false }: { localized?: boolean } = {}) {
+  const locale = useLocale();
+  const arabic = localized && locale === "ar";
+  const entries = arabic ? arabicStages : stages;
   const [active, setActive] = useState(0);
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -564,12 +633,13 @@ export function Process() {
           <div className="eyebrow">
             <span className="index">04</span>
             <span className="mini-line" />
-            HOW WE WORK
+            {arabic ? "كيف نعمل" : "HOW WE WORK"}
           </div>
-          <h2>From the first question to the final release.</h2>
+          <h2>{arabic ? "من السؤال الأول إلى الإصدار النهائي." : "From the first question to the final release."}</h2>
           <p>
-            A clear, collaborative six-stage process that keeps the business
-            outcome at the center of development.
+            {arabic
+              ? "عملية تعاون واضحة من ست مراحل تجعل النتيجة التجارية محور التطوير."
+              : "A clear, collaborative six-stage process that keeps the business outcome at the center of development."}
           </p>
         </div>
         <div className="progress-track">
@@ -579,11 +649,11 @@ export function Process() {
           />
         </div>
         <div className="mono progress-label">
-          0{active + 1} — {stages[active][0].toUpperCase()}
+          0{active + 1} — {entries[active][0].toUpperCase()}
         </div>
       </div>
       <div className="timeline" ref={ref}>
-        {stages.map(([title, desc], i) => (
+        {entries.map(([title, desc], i) => (
           <motion.article
             key={title}
             data-stage={i}

@@ -1541,6 +1541,189 @@ h3 {
   gap: 10px;
   align-items: center;
 }
+.language-switch {
+  min-width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+  border-radius: 6px;
+  padding: 0 9px;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.language-switch:hover,
+.language-switch:focus-visible {
+  border-color: #a3e635;
+  background: var(--chip);
+}
+html[dir="rtl"] .nav-inner {
+  direction: rtl;
+}
+html[dir="rtl"] .header nav a {
+  text-align: right;
+}
+html[dir="rtl"] .nav-tools {
+  margin-inline-start: 0;
+  margin-inline-end: auto;
+}
+html[dir="rtl"] .footer {
+  direction: rtl;
+  text-align: right;
+}
+html[dir="rtl"] .footer-grid,
+html[dir="rtl"] .footer-bottom,
+html[dir="rtl"] .footer-bottom > div,
+html[dir="rtl"] .v3-socials {
+  direction: rtl;
+}
+html[dir="rtl"] main[data-route="/"] .v5-copy,
+html[dir="rtl"] main[data-route="/"] .v5-studio,
+html[dir="rtl"] main[data-route="/"] #about,
+html[dir="rtl"] main[data-route="/"] #services,
+html[dir="rtl"] main[data-route="/"] #discovery,
+html[dir="rtl"] main[data-route="/"] #projects,
+html[dir="rtl"] main[data-route="/"] #process,
+html[dir="rtl"] main[data-route="/"] #faq,
+html[dir="rtl"] main[data-route="/"] #why,
+html[dir="rtl"] main[data-route="/"] #contact,
+html[dir="rtl"] main[data-route="/"] #testimonials {
+  text-align: right;
+}
+html[dir="rtl"] main[data-route="/"] .v5-actions,
+html[dir="rtl"] main[data-route="/"] .v5-demo-top,
+html[dir="rtl"] main[data-route="/"] .v5-studio-top,
+html[dir="rtl"] main[data-route="/"] .v5-studio-bottom,
+html[dir="rtl"] main[data-route="/"] .v5-hero-footer,
+html[dir="rtl"] main[data-route="/"] #projects .split-heading,
+html[dir="rtl"] main[data-route="/"] #projects .project-title,
+html[dir="rtl"] main[data-route="/"] #services .card-top,
+html[dir="rtl"] .footer-bottom,
+html[dir="rtl"] main[data-route="/"] #contact .contact-meta,
+html[dir="rtl"] main[data-route="/"] #faq .faq-question {
+  direction: rtl;
+}
+html[dir="rtl"] main[data-route="/"] .v5-studio-bottom a svg,
+html[dir="rtl"] main[data-route="/"] .discovery .button svg {
+  transform: scaleX(-1);
+}
+html[dir="rtl"] .back-top {
+  right: auto;
+  left: 20px;
+}
+html[dir="rtl"] main[data-route="/about"] .page-intro,
+html[dir="rtl"] main[data-route="/about"] .overview,
+html[dir="rtl"] main[data-route="/about"] #why,
+html[dir="rtl"] main[data-route="/about"] #process,
+html[dir="rtl"] main[data-route="/about"] #contact {
+  text-align: right;
+}
+html[dir="rtl"] main[data-route="/about"] .overview-grid,
+html[dir="rtl"] main[data-route="/about"] .why-grid,
+html[dir="rtl"] main[data-route="/about"] .process-layout,
+html[dir="rtl"] main[data-route="/about"] .contact-grid,
+html[dir="rtl"] main[data-route="/about"] .metric-grid {
+  direction: rtl;
+}
+html[dir="rtl"] main[data-route="/about"] .crumb,
+html[dir="rtl"] main[data-route="/about"] .eyebrow {
+  direction: rtl;
+  justify-content: flex-start;
+}
+html[dir="rtl"] main[data-route="/services"] .page-intro,
+html[dir="rtl"] main[data-route="/services"] #services,
+html[dir="rtl"] main[data-route="/services"] #process,
+html[dir="rtl"] main[data-route="/services"] #faq,
+html[dir="rtl"] main[data-route="/services"] #contact,
+html[dir="rtl"] main[data-route="/services"] .service-card {
+  text-align: right;
+}
+html[dir="rtl"] main[data-route="/services"] .service-grid,
+html[dir="rtl"] main[data-route="/services"] .process-layout,
+html[dir="rtl"] main[data-route="/services"] .faq-layout,
+html[dir="rtl"] main[data-route="/services"] .contact-grid,
+html[dir="rtl"] main[data-route="/services"] .card-top,
+html[dir="rtl"] main[data-route="/services"] .faq-question {
+  direction: rtl;
+}
+html[dir="rtl"] main[data-route="/services/web-development"] .page-intro,
+html[dir="rtl"] main[data-route="/services/web-development"] .section-heading,
+html[dir="rtl"] main[data-route="/services/web-development"] .v3-detail-grid,
+html[dir="rtl"] main[data-route="/services/web-development"] .process-layout,
+html[dir="rtl"] main[data-route="/services/web-development"] #contact {
+  text-align: right;
+}
+html[dir="rtl"] main[data-route="/services/web-development"] .page-intro .crumb,
+html[dir="rtl"] main[data-route="/services/web-development"] .page-intro .eyebrow,
+html[dir="rtl"] main[data-route="/services/web-development"] .v3-detail-grid article,
+html[dir="rtl"] main[data-route="/services/web-development"] .process-layout,
+html[dir="rtl"] main[data-route="/services/web-development"] #contact .contact-grid {
+  direction: rtl;
+}
+html[dir="rtl"] main[data-route="/services/data-analytics"] .page-intro,
+html[dir="rtl"] main[data-route="/services/data-analytics"] .section-heading,
+html[dir="rtl"] main[data-route="/services/data-analytics"] .v3-detail-grid,
+html[dir="rtl"] main[data-route="/services/data-analytics"] .process-layout,
+html[dir="rtl"] main[data-route="/services/data-analytics"] #contact {
+  text-align: right;
+}
+html[dir="rtl"] main[data-route="/services/data-analytics"] .page-intro .crumb,
+html[dir="rtl"] main[data-route="/services/data-analytics"] .page-intro .eyebrow,
+html[dir="rtl"] main[data-route="/services/data-analytics"] .v3-detail-grid article,
+html[dir="rtl"] main[data-route="/services/data-analytics"] .process-layout,
+html[dir="rtl"] main[data-route="/services/data-analytics"] #contact .contact-grid {
+  direction: rtl;
+}
+html[dir="rtl"] main[data-route="/services/ai-automation"] .page-intro,
+html[dir="rtl"] main[data-route="/services/ai-automation"] .section-heading,
+html[dir="rtl"] main[data-route="/services/ai-automation"] .v3-detail-grid,
+html[dir="rtl"] main[data-route="/services/ai-automation"] .process-layout,
+html[dir="rtl"] main[data-route="/services/ai-automation"] #contact {
+  text-align: right;
+}
+html[dir="rtl"] main[data-route="/services/ai-automation"] .page-intro .crumb,
+html[dir="rtl"] main[data-route="/services/ai-automation"] .page-intro .eyebrow,
+html[dir="rtl"] main[data-route="/services/ai-automation"] .v3-detail-grid article,
+html[dir="rtl"] main[data-route="/services/ai-automation"] .process-layout,
+html[dir="rtl"] main[data-route="/services/ai-automation"] #contact .contact-grid {
+  direction: rtl;
+}
+html[dir="rtl"] main[data-route="/projects"] .page-intro,
+html[dir="rtl"] main[data-route="/projects"] #projects,
+html[dir="rtl"] main[data-route="/projects"] .project-card,
+html[dir="rtl"] main[data-route="/contact"] .page-intro,
+html[dir="rtl"] main[data-route="/contact"] #contact,
+html[dir="rtl"] main[data-route="/contact"] #faq {
+  text-align: right;
+}
+html[dir="rtl"] main[data-route="/projects"] .split-heading,
+html[dir="rtl"] main[data-route="/projects"] .project-title,
+html[dir="rtl"] main[data-route="/contact"] .contact-grid,
+html[dir="rtl"] main[data-route="/contact"] .faq-layout,
+html[dir="rtl"] main[data-route="/contact"] .contact-form {
+  direction: rtl;
+}
+html[dir="rtl"] main[data-route="/projects"] .contact-grid,
+html[dir="rtl"] main[data-route="/projects"] .project-card,
+html[dir="rtl"] main[data-route="/contact"] .contact-form .form-row {
+  direction: rtl;
+}
+html[dir="rtl"] main[data-route="/projects"] .case-meta,
+html[dir="rtl"] main[data-route="/projects/fluenzy-academy"] .case-study,
+html[dir="rtl"] main[data-route="/projects/hallaniyat-island"] .case-study,
+html[dir="rtl"] main[data-route="/projects/wedding-invitation"] .case-study,
+html[dir="rtl"] main[data-route="/projects/employees-dashboard"] .case-study,
+html[dir="rtl"] main[data-route="/projects/financial-dashboard"] .case-study {
+  direction: rtl;
+  text-align: right;
+}
+html[dir="rtl"] main[data-route="/services"] .crumb,
+html[dir="rtl"] main[data-route="/services"] .eyebrow {
+  direction: rtl;
+  justify-content: flex-start;
+}
 .nav-cta {
   background: #181818;
   color: #fff;
@@ -2408,6 +2591,10 @@ h3 {
   }
   .nav-tools {
     margin-left: auto;
+  }
+  html[dir="rtl"] .nav-tools {
+    margin-left: 0;
+    margin-right: auto;
   }
   .hero {
     grid-template-columns: 1fr;

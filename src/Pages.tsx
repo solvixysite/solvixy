@@ -18,17 +18,20 @@ import {
 import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
+import { useLocale } from "./locale";
 
-export function Footer() {
+export function Footer({ locale = "en" }: { locale?: "en" | "ar" }) {
   const winter = useWinterTheme();
+  const arabic = locale === "ar";
+  const prefix = arabic ? "/ar" : "";
   return (
-    <footer className={"footer"}>
+    <footer className={"footer"} dir={arabic ? "rtl" : "ltr"} lang={arabic ? "ar-EG" : "en"}>
       {winter && <SnowDrift variant={2} className="winter-footer-drift" />}
       {winter && <WinterGarland className="winter-footer-garland" />}
       <div className={"wrap"}>
         <div className={"footer-grid"}>
           <div>
-            <Link to={"/"}>
+            <Link to={arabic ? "/ar/" : "/"}>
               <img
                 alt={"SOLVIXY"}
                 height={"46"}
@@ -37,37 +40,39 @@ export function Footer() {
               />
             </Link>
             <p>
-              {
-                "From complex challenges to intelligent digital solutions. That's Solvixy."
-              }
+              {arabic
+                ? "من التحديات المعقدة إلى الحلول الرقمية الذكية. هذا هو SOLVIXY."
+                : "From complex challenges to intelligent digital solutions. That's Solvixy."}
             </p>
           </div>
           <div>
-            <h3>{"Explore"}</h3>
-            <Link to={"/"}>{"Home"}</Link>
-            <Link to={"/services"}>{"Services"}</Link>
-            <Link to={"/projects"}>{"Projects"}</Link>
-            <Link to={"/about"}>{"About Us"}</Link>
-            <Link to={"/contact"}>{"Contact"}</Link>
+            <h3>{arabic ? "استكشف" : "Explore"}</h3>
+            <Link to={arabic ? "/ar/" : "/"}>{arabic ? "الرئيسية" : "Home"}</Link>
+            <Link to={`${prefix}/services`}>{arabic ? "الخدمات" : "Services"}</Link>
+            <Link to={`${prefix}/projects`}>{arabic ? "المشاريع" : "Projects"}</Link>
+            <Link to={`${prefix}/about`}>{arabic ? "من نحن" : "About Us"}</Link>
+            <Link to={`${prefix}/contact`}>{arabic ? "تواصل معنا" : "Contact"}</Link>
           </div>
           <div>
-            <h3>{"Capabilities"}</h3>
-            <Link to={"/services/web-development"}>{"Web Development"}</Link>
-            <Link to={"/services/data-analytics"}>
-              {"Data Analytics & Business Intelligence"}
+            <h3>{arabic ? "القدرات" : "Capabilities"}</h3>
+            <Link to={`${prefix}/services/web-development`}>
+              {arabic ? "تطوير الويب" : "Web Development"}
             </Link>
-            <Link to={"/services/ai-automation"}>
-              {"AI & Intelligent Automation"}
+            <Link to={`${prefix}/services/data-analytics`}>
+              {arabic ? "تحليلات البيانات وذكاء الأعمال" : "Data Analytics & Business Intelligence"}
+            </Link>
+            <Link to={`${prefix}/services/ai-automation`}>
+              {arabic ? "الذكاء الاصطناعي والأتمتة" : "AI & Intelligent Automation"}
             </Link>
           </div>
           <div>
-            <h3>{"Connect"}</h3>
-            <div className={"v3-socials"} aria-label={"SOLVIXY social media"}>
+            <h3>{arabic ? "تواصل" : "Connect"}</h3>
+            <div className={"v3-socials"} aria-label={arabic ? "وسائل التواصل الاجتماعي لسولفكسي" : "SOLVIXY social media"}>
               <a
                 href={"https://www.facebook.com/share/1F2hRYV6Mt/"}
                 target={"_blank"}
                 rel={"noopener noreferrer"}
-                aria-label={"SOLVIXY on Facebook"}
+                aria-label={arabic ? "SOLVIXY على فيسبوك" : "SOLVIXY on Facebook"}
               >
                 <svg aria-hidden={"true"} viewBox={"0 0 24 24"}>
                   <path
@@ -85,7 +90,7 @@ export function Footer() {
                 }
                 target={"_blank"}
                 rel={"noopener noreferrer"}
-                aria-label={"SOLVIXY on TikTok"}
+                aria-label={arabic ? "SOLVIXY على تيك توك" : "SOLVIXY on TikTok"}
               >
                 <svg aria-hidden={"true"} viewBox={"0 0 24 24"}>
                   <path
@@ -103,7 +108,7 @@ export function Footer() {
                 }
                 target={"_blank"}
                 rel={"noopener noreferrer"}
-                aria-label={"SOLVIXY on Instagram"}
+                aria-label={arabic ? "SOLVIXY على إنستغرام" : "SOLVIXY on Instagram"}
               >
                 <svg aria-hidden={"true"} viewBox={"0 0 24 24"}>
                   <rect
@@ -137,7 +142,7 @@ export function Footer() {
                 href={"https://www.linkedin.com/company/solvixy/"}
                 target={"_blank"}
                 rel={"noopener noreferrer"}
-                aria-label={"SOLVIXY on LinkedIn"}
+                aria-label={arabic ? "SOLVIXY على لينكدإن" : "SOLVIXY on LinkedIn"}
               >
                 <svg aria-hidden={"true"} viewBox={"0 0 24 24"}>
                   <path
@@ -150,8 +155,8 @@ export function Footer() {
                 <span>{"LinkedIn"}</span>
               </a>
             </div>
-            <Link to={"/contact"}>
-              {"Start a project "}
+            <Link to={`${prefix}/contact`}>
+              {arabic ? "ابدأ مشروعًا " : "Start a project "}
               <svg
                 aria-hidden={"true"}
                 fill={"none"}
@@ -179,14 +184,16 @@ export function Footer() {
                 <CandyCaneIcon />
                 <StockingIcon />
               </span>
-              {"Happy holidays from SOLVIXY. Wishing you a bright 2027."}
+              {arabic
+                ? "موسم سعيد من SOLVIXY، وعامًا مشرقًا 2027."
+                : "Happy holidays from SOLVIXY. Wishing you a bright 2027."}
             </span>
           )}
           <div>
-            <Link to={"/privacy"}>{"Privacy Policy"}</Link>
-            <Link to={"/terms"}>{"Terms of Service"}</Link>
+            <Link to="/privacy">{arabic ? "سياسة الخصوصية" : "Privacy Policy"}</Link>
+            <Link to="/terms">{arabic ? "شروط الخدمة" : "Terms of Service"}</Link>
           </div>
-          <a href={"#home"}>{"Back to top ↑"}</a>
+          <a href={"#home"}>{arabic ? "العودة إلى الأعلى ↑" : "Back to top ↑"}</a>
         </div>
       </div>
     </footer>
@@ -214,20 +221,23 @@ export function NotFoundPage() {
 }
 
 function Section2() {
+  const locale = useLocale();
+  const arabic = locale === "ar";
+  const prefix = arabic ? "/ar" : "";
   return (
     <div className={"capability-band"}>
       <div className={"wrap band-inner"}>
-        <Link className={"band-cell"} to={"/services/web-development"}>
+        <Link className={"band-cell"} to={`${prefix}/services/web-development`}>
           <i></i>
-          {"Web Development"}
+          {arabic ? "تطوير الويب" : "Web Development"}
         </Link>
-        <Link className={"band-cell"} to={"/services/data-analytics"}>
+        <Link className={"band-cell"} to={`${prefix}/services/data-analytics`}>
           <i></i>
-          {"Data Analytics & Business Intelligence"}
+          {arabic ? "تحليلات البيانات وذكاء الأعمال" : "Data Analytics & Business Intelligence"}
         </Link>
-        <Link className={"band-cell"} to={"/services/ai-automation"}>
+        <Link className={"band-cell"} to={`${prefix}/services/ai-automation`}>
           <i></i>
-          {"AI & Intelligent Automation"}
+          {arabic ? "الذكاء الاصطناعي والأتمتة" : "AI & Intelligent Automation"}
         </Link>
       </div>
     </div>
@@ -235,6 +245,8 @@ function Section2() {
 }
 
 function Section3() {
+  const locale = useLocale();
+  const arabic = locale === "ar";
   return (
     <section className={"section overview"} id={"about"}>
       <div className={"wrap overview-grid"}>
@@ -242,15 +254,17 @@ function Section3() {
           <div className={"eyebrow"}>
             <span className={"index"}>{"01"}</span>
             <span className={"mini-line"}></span>
-            {"WHO WE ARE"}
+            {arabic ? "من نحن" : "WHO WE ARE"}
           </div>
-          <h2>{"Engineering across disciplines."}</h2>
+          <h2>{arabic ? "هندسة عبر تخصصات متعددة." : "Engineering across disciplines."}</h2>
         </div>
         <div className={"overview-right"}>
-          <h3>{"Technology built around your business."}</h3>
+          <h3>{arabic ? "تقنية مبنية حول احتياجات عملك." : "Technology built around your business."}</h3>
           <p>
             {
-              "SOLVIXY brings together software engineering, digital product development and intelligent systems to turn business challenges into practical technology. We look at the whole problem — not just the code."
+              arabic
+                ? "تجمع SOLVIXY خبرات هندسة البرمجيات وتطوير المنتجات الرقمية والأنظمة الذكية لتحويل تحديات الأعمال إلى تقنيات عملية. ننظر إلى المشكلة كاملة، لا إلى الشفرة فقط."
+                : "SOLVIXY brings together software engineering, digital product development and intelligent systems to turn business challenges into practical technology. We look at the whole problem — not just the code."
             }
           </p>
         </div>
@@ -259,28 +273,33 @@ function Section3() {
   );
 }
 
-function Section4() {
+function Section4({ localized = false }: { localized?: boolean } = {}) {
+  const locale = useLocale();
+  const arabic = localized && locale === "ar";
   return (
     <section className={"section wrap"} id={"services"}>
       <div className={"section-heading"}>
         <div className={"eyebrow"}>
           <span className={"index"}>{"02"}</span>
           <span className={"mini-line"}></span>
-          {"WHAT WE DO"}
+          {arabic ? "ما نقوم به" : "WHAT WE DO"}
         </div>
-        <h2>{"Engineering across the digital spectrum."}</h2>
+        <h2>{arabic ? "هندسة عبر المجال الرقمي." : "Engineering across the digital spectrum."}</h2>
         <p>
           {
-            "Three focused disciplines. Practical solutions for real business needs."
+            arabic
+              ? "ثلاثة تخصصات تركّز على حلول عملية للاحتياجات التجارية."
+              : "Three focused disciplines. Practical solutions for real business needs."
           }
         </p>
       </div>
-      <ServiceGrid />
+      <ServiceGrid localized={localized} />
     </section>
   );
 }
 
 function Section5() {
+  const arabic = useLocale() === "ar";
   return (
     <section className={"section discovery"} id={"discovery"}>
       <div className={"wrap discovery-layout"}>
@@ -288,23 +307,25 @@ function Section5() {
           <div className={"eyebrow"}>
             <span className={"index"}>{"03"}</span>
             <span className={"mini-line"}></span>
-            {"PROJECT DISCOVERY"}
+            {arabic ? "استكشاف المشروع" : "PROJECT DISCOVERY"}
           </div>
           <h2>
-            {"Start with your business challenge"}
+            {arabic ? "ابدأ بتحدي عملك" : "Start with your business challenge"}
             <span className={"lime-dot"}>{"."}</span>
           </h2>
           <p>
             {
-              "Not sure which service fits? Tell us what you want to achieve and where you are today. Explore a practical starting point for your project."
+              arabic
+                ? "لست متأكدًا من الخدمة المناسبة؟ أخبرنا بما تريد تحقيقه وأين أنت الآن، واستكشف نقطة بداية عملية لمشروعك."
+                : "Not sure which service fits? Tell us what you want to achieve and where you are today. Explore a practical starting point for your project."
             }
           </p>
           <div className={"brand-stripe"}>
             <b></b>
-            {" BUILT AROUND YOUR GOALS"}
+            {arabic ? " مبنية حول أهدافك" : " BUILT AROUND YOUR GOALS"}
           </div>
         </div>
-        <Discovery />
+        <Discovery localized />
       </div>
     </section>
   );
@@ -315,90 +336,118 @@ function ConceptDashboardCard({
   title,
   image,
   imageAlt,
+  arabicImageAlt,
   description,
+  localized = false,
 }: {
   path: string;
   title: string;
   image: string;
   imageAlt: string;
+  arabicImageAlt: string;
   description: string;
+  localized?: boolean;
 }) {
+  const locale = useLocale();
+  const arabic = localized && locale === "ar";
+  const prefix = arabic ? "/ar" : "";
   return (
-    <Link className={"project-card"} to={path} aria-label={"View " + title + " case study"}>
+    <Link className={"project-card"} to={`${prefix}${path}`} aria-label={(arabic ? "عرض دراسة حالة " : "View ") + title + (arabic ? "" : " case study")}>
       <div className={"project-cover"}>
-        <img src={image} alt={imageAlt} loading={"lazy"} />
+        <img
+          src={image}
+          alt={arabic ? arabicImageAlt : imageAlt}
+          loading={"lazy"}
+        />
       </div>
       <div className={"project-copy"}>
         <div className={"project-title"}>
           <h3>{title}</h3>
-          <span className={"project-badge"}>{"CONCEPT PROJECT"}</span>
+          <span className={"project-badge"}>{arabic ? "مشروع مفاهيمي" : "CONCEPT PROJECT"}</span>
         </div>
-        <span className={"mono muted"}>{"DATA ANALYTICS & BI"}</span>
+        <span className={"mono muted"}>{arabic ? "تحليلات البيانات وذكاء الأعمال" : "DATA ANALYTICS & BI"}</span>
         <p>{description}</p>
-        <span className={"text-link"}>{"View case study ↗"}</span>
+        <span className={"text-link"}>{arabic ? "عرض المشروع ↗" : "View case study ↗"}</span>
       </div>
     </Link>
   );
 }
 
-function ProjectCards({ showConceptIntro = false }: { showConceptIntro?: boolean }) {
+function ProjectCards({
+  showConceptIntro = false,
+  localized = false,
+}: {
+  showConceptIntro?: boolean;
+  localized?: boolean;
+}) {
+  const locale = useLocale();
+  const arabic = localized && locale === "ar";
+  const prefix = arabic ? "/ar" : "";
   return (
     <div className={"project-grid"}>
       <Link
         className={"project-card"}
-        to={"/projects/fluenzy-academy"}
-        aria-label={"View Fluenzy Academy case study"}
+        to={`${prefix}/projects/fluenzy-academy`}
+        aria-label={arabic ? "عرض دراسة حالة أكاديمية فلونزي" : "View Fluenzy Academy case study"}
       >
         <div className={"project-cover"}>
           <img
             src={"/projects/fluenzy-academy/hero-laptop.jpeg"}
-            alt={"Fluenzy Academy website preview"}
+            alt={arabic
+              ? "معاينة موقع أكاديمية Fluenzy Academy الإلكتروني"
+              : "Fluenzy Academy website preview"}
             loading={"lazy"}
           />
         </div>
         <div className={"project-copy"}>
           <div className={"project-title"}>
-            <h3>{"Fluenzy Academy"}</h3>
-            <span className={"project-badge"}>{"CLIENT PROJECT"}</span>
+            <h3>{arabic ? "أكاديمية فلونزي" : "Fluenzy Academy"}</h3>
+            <span className={"project-badge"}>{arabic ? "مشروع عميل" : "CLIENT PROJECT"}</span>
           </div>
           <span className={"mono muted"}>
-            {"WEB DEVELOPMENT / LANDING PAGE"}
+            {arabic ? "تطوير الويب / صفحة تعريفية" : "WEB DEVELOPMENT / LANDING PAGE"}
           </span>
           <p>
             {
-              "A professional digital presence for an English language academy in Alexandria, showcasing courses, student offers and enquiry options."
+              arabic
+                ? "حضور رقمي احترافي لأكاديمية تعليم اللغة الإنجليزية في الإسكندرية، يعرض الدورات وعروض الطلاب وخيارات الاستفسار."
+                : "A professional digital presence for an English language academy in Alexandria, showcasing courses, student offers and enquiry options."
             }
           </p>
-          <span className={"text-link"}>{"View case study ↗"}</span>
+          <span className={"text-link"}>{arabic ? "عرض دراسة الحالة ↗" : "View case study ↗"}</span>
         </div>
       </Link>
 
       <Link
         className={"project-card"}
-        to={"/projects/hallaniyat-island"}
-        aria-label={"View Hallaniyat Island case study"}
+        to={`${prefix}/projects/hallaniyat-island`}
+        aria-label={arabic ? "عرض دراسة حالة جزيرة الحلانيات" : "View Hallaniyat Island case study"}
       >
         <div className={"project-cover"}>
           <img
             src={"/projects/hallaniyat-island/Hero.jpg"}
-            alt={"Hallaniyat Island website preview"}
+            alt={arabic
+              ? "معاينة موقع جزيرة Hallaniyat Island الإلكتروني"
+              : "Hallaniyat Island website preview"}
             loading={"lazy"}
           />
         </div>
         <div className={"project-copy"}>
           <div className={"project-title"}>
-            <h3>{"Hallaniyat Island"}</h3>
-            <span className={"project-badge"}>{"CLIENT PROJECT"}</span>
+            <h3>{arabic ? "جزيرة الحلانيات" : "Hallaniyat Island"}</h3>
+            <span className={"project-badge"}>{arabic ? "مشروع عميل" : "CLIENT PROJECT"}</span>
           </div>
           <span className={"mono muted"}>
-            {"WEB APPLICATION / ADMIN DASHBOARD"}
+            {arabic ? "تطبيق ويب / لوحة إدارة" : "WEB APPLICATION / ADMIN DASHBOARD"}
           </span>
           <p>
             {
-              "A website and registration management platform for a diving company in Oman, combining activity discovery with operational workflows."
+              arabic
+                ? "موقع ومنصة لإدارة التسجيلات لشركة غوص في عُمان، يجمعان استكشاف الأنشطة وسير العمل التشغيلي."
+                : "A website and registration management platform for a diving company in Oman, combining activity discovery with operational workflows."
             }
           </p>
-          <span className={"text-link"}>{"View case study ↗"}</span>
+          <span className={"text-link"}>{arabic ? "عرض دراسة الحالة ↗" : "View case study ↗"}</span>
         </div>
       </Link>
 
@@ -408,66 +457,80 @@ function ProjectCards({ showConceptIntro = false }: { showConceptIntro?: boolean
             <div className={"eyebrow"}>
               <span className={"index"}>{"04"}</span>
               <span className={"mini-line"}></span>
-              {"02 / CONCEPT PROJECTS"}
+              {arabic ? "02 / مشاريع مفاهيمية" : "02 / CONCEPT PROJECTS"}
             </div>
             <h2 className={"project-group-title"}>
-              {"Concept projects. Creative possibilities."}
+              {arabic ? "مشاريع مفاهيمية. إمكانيات إبداعية." : "Concept projects. Creative possibilities."}
             </h2>
             <p>
               {
-                "Explore self-initiated projects crafted by the Solvixy team to showcase our capabilities, explore ideas, and demonstrate what's possible through thoughtful digital solutions."
+                arabic
+                  ? "استكشف مشروعات طورتها SOLVIXY لعرض قدراتها وتجربة الأفكار وإبراز ما يمكن تحقيقه عبر حلول رقمية مدروسة."
+                  : "Explore self-initiated projects crafted by the Solvixy team to showcase our capabilities, explore ideas, and demonstrate what's possible through thoughtful digital solutions."
               }
             </p>
           </div>
-          <span className={"mono dark-muted"}>{"SOLVIXY CONCEPT WORK"}</span>
+          <span className={"mono dark-muted"}>{arabic ? "أعمال مفاهيمية من SOLVIXY" : "SOLVIXY CONCEPT WORK"}</span>
         </div>
       )}
 
       <Link
         className={"project-card"}
-        to={"/projects/wedding-invitation"}
-        aria-label={"View Wedding Invitation concept project"}
+        to={`${prefix}/projects/wedding-invitation`}
+        aria-label={arabic ? "عرض مشروع دعوة الزفاف المفاهيمي" : "View Wedding Invitation concept project"}
       >
         <div className={"project-cover"}>
           <img
             src={"/projects/Wedding-Invitation/home_lap.jpeg"}
-            alt={"Sarah and James wedding invitation website home page"}
+            alt={arabic
+              ? "الصفحة الرئيسية لموقع دعوة الزفاف لسارة وجيمس"
+              : "Sarah and James wedding invitation website home page"}
             loading={"lazy"}
           />
         </div>
         <div className={"project-copy"}>
           <div className={"project-title"}>
-            <h3>{"Wedding Invitation Website"}</h3>
-            <span className={"project-badge"}>{"CONCEPT PROJECT"}</span>
+            <h3>{arabic ? "موقع دعوة زفاف" : "Wedding Invitation Website"}</h3>
+            <span className={"project-badge"}>{arabic ? "مشروع مفاهيمي" : "CONCEPT PROJECT"}</span>
           </div>
           <span className={"mono muted"}>
-            {"WEDDING WEBSITE / DIGITAL INVITATION"}
+            {arabic ? "موقع زفاف / دعوة رقمية" : "WEDDING WEBSITE / DIGITAL INVITATION"}
           </span>
           <p>
             {
-              "A single-page invitation concept bringing the couple’s story, event details, schedule, gallery and RSVP prompt together."
+              arabic
+                ? "مفهوم دعوة في صفحة واحدة يجمع قصة الزوجين وتفاصيل المناسبة والبرنامج والمعرض وخيار تأكيد الحضور."
+                : "A single-page invitation concept bringing the couple’s story, event details, schedule, gallery and RSVP prompt together."
             }
           </p>
-          <span className={"text-link"}>{"View case study ↗"}</span>
+          <span className={"text-link"}>{arabic ? "عرض المشروع ↗" : "View case study ↗"}</span>
         </div>
       </Link>
 
       <ConceptDashboardCard
         path={"/projects/employees-dashboard"}
-        title={"Employees Dashboard"}
+        title={arabic ? "لوحة بيانات الموظفين" : "Employees Dashboard"}
         image={"/projects/Employees-dashboard/dashboard.png"}
         imageAlt={"Employees Report workforce analytics dashboard"}
+        arabicImageAlt={"لوحة بيانات الموظفين وتحليلات القوى العاملة في Employees Report"}
+        localized={localized}
         description={
-          "A workforce analytics concept presenting employee, department, center and hiring-trend views."
+          arabic
+            ? "مفهوم تحليلي للقوى العاملة يعرض مؤشرات الموظفين والإدارات والمراكز واتجاهات التوظيف."
+            : "A workforce analytics concept presenting employee, department, center and hiring-trend views."
         }
       />
       <ConceptDashboardCard
         path={"/projects/financial-dashboard"}
-        title={"Financial Dashboard"}
+        title={arabic ? "لوحة البيانات المالية" : "Financial Dashboard"}
         image={"/projects/Fainancial-dashboard/finance_dashboard.png"}
         imageAlt={"Financials Dashboard executive financial analytics dashboard"}
+        arabicImageAlt={"لوحة Financials Dashboard لتحليلات الإيرادات والربحية التنفيذية"}
+        localized={localized}
         description={
-          "An executive financial analytics concept for comparing sales, profit, discounts, products and customer segments."
+          arabic
+            ? "مفهوم تحليلي مالي تنفيذي لمقارنة المبيعات والأرباح والخصومات والمنتجات وشرائح العملاء."
+            : "An executive financial analytics concept for comparing sales, profit, discounts, products and customer segments."
         }
       />
     </div>
@@ -475,6 +538,7 @@ function ProjectCards({ showConceptIntro = false }: { showConceptIntro?: boolean
 }
 
 function Section6() {
+  const arabic = useLocale() === "ar";
   return (
     <section className={"section dark"} id={"projects"}>
       <div className={"wrap"}>
@@ -483,29 +547,31 @@ function Section6() {
             <div className={"eyebrow"}>
               <span className={"index"}>{"04"}</span>
               <span className={"mini-line"}></span>
-              {"SELECTED WORK"}
+              {arabic ? "أعمال مختارة" : "SELECTED WORK"}
             </div>
-            <h2>{"Built to solve real problems."}</h2>
+            <h2>{arabic ? "مصممة لحل مشكلات حقيقية." : "Built to solve real problems."}</h2>
             <p>
               {
-                "A closer look at how business challenges become engineered solutions."
+                arabic
+                  ? "نظرة أقرب إلى كيفية تحويل تحديات الأعمال إلى حلول هندسية."
+                  : "A closer look at how business challenges become engineered solutions."
               }
             </p>
           </div>
           <span className={"mono dark-muted"}>
-            {"PROBLEM → SOLUTION → IMPACT"}
+            {arabic ? "المشكلة ← الحل ← الأثر" : "PROBLEM → SOLUTION → IMPACT"}
           </span>
         </div>
-        <ProjectCards />
+        <ProjectCards localized />
       </div>
     </section>
   );
 }
 
-function Section7() {
+function Section7({ localized = false }: { localized?: boolean } = {}) {
   return (
     <section className={"section wrap"} id={"process"}>
-      <Process />
+      <Process localized={localized} />
     </section>
   );
 }
@@ -573,6 +639,7 @@ function Section8() {
 }
 
 function Section9() {
+  const arabic = useLocale() === "ar";
   return (
     <section className={"section dark"} id={"why"}>
       <div className={"wrap why-grid brand-callout"}>
@@ -580,18 +647,20 @@ function Section9() {
           <div className={"eyebrow"}>
             <span className={"index"}>{"08"}</span>
             <span className={"mini-line"}></span>
-            {"THE SOLVIXY APPROACH"}
+            {arabic ? "نهج SOLVIXY" : "THE SOLVIXY APPROACH"}
           </div>
-          <h2>{"Technology is the means. Your business is the point."}</h2>
+          <h2>{arabic ? "التقنية وسيلة، وعملك هو الهدف." : "Technology is the means. Your business is the point."}</h2>
         </div>
         <div className={"why-items"}>
           <article>
             <span className={"mono"}>{"01"}</span>
             <div>
-              <h3>{"Multidisciplinary expertise"}</h3>
+              <h3>{arabic ? "خبرة متعددة التخصصات" : "Multidisciplinary expertise"}</h3>
               <p>
                 {
-                  "Bring complementary technical perspectives to a single business challenge."
+                  arabic
+                    ? "نوفر منظورات تقنية متكاملة لتحدٍ تجاري واحد."
+                    : "Bring complementary technical perspectives to a single business challenge."
                 }
               </p>
             </div>
@@ -599,10 +668,12 @@ function Section9() {
           <article>
             <span className={"mono"}>{"02"}</span>
             <div>
-              <h3>{"Business-driven development"}</h3>
+              <h3>{arabic ? "تطوير قائم على احتياجات الأعمال" : "Business-driven development"}</h3>
               <p>
                 {
-                  "Start with what the solution needs to achieve, not a predetermined technology."
+                  arabic
+                    ? "نبدأ بالنتيجة التي يحتاج الحل إلى تحقيقها، لا بتقنية محددة مسبقًا."
+                    : "Start with what the solution needs to achieve, not a predetermined technology."
                 }
               </p>
             </div>
@@ -610,10 +681,12 @@ function Section9() {
           <article>
             <span className={"mono"}>{"03"}</span>
             <div>
-              <h3>{"Scalable engineering"}</h3>
+              <h3>{arabic ? "هندسة قابلة للنمو" : "Scalable engineering"}</h3>
               <p>
                 {
-                  "Consider maintainability and future needs as part of the architecture."
+                  arabic
+                    ? "نراعي سهولة الصيانة واحتياجات المستقبل ضمن المعمارية."
+                    : "Consider maintainability and future needs as part of the architecture."
                 }
               </p>
             </div>
@@ -621,10 +694,12 @@ function Section9() {
           <article>
             <span className={"mono"}>{"04"}</span>
             <div>
-              <h3>{"End-to-end collaboration"}</h3>
+              <h3>{arabic ? "تعاون شامل من البداية للنهاية" : "End-to-end collaboration"}</h3>
               <p>
                 {
-                  "Keep requirements, design, development and delivery connected."
+                  arabic
+                    ? "نبقي المتطلبات والتصميم والتطوير والتسليم مترابطة."
+                    : "Keep requirements, design, development and delivery connected."
                 }
               </p>
             </div>
@@ -636,31 +711,36 @@ function Section9() {
 }
 
 function Section10() {
+  const arabic = useLocale() === "ar";
   return (
     <section className={"section wrap"} id={"testimonials"}>
       <div className={"section-heading"}>
         <div className={"eyebrow"}>
           <span className={"index"}>{"09"}</span>
           <span className={"mini-line"}></span>
-          {"CLIENT PERSPECTIVES"}
+          {arabic ? "آراء العملاء" : "CLIENT PERSPECTIVES"}
         </div>
-        <h2>{"The experience behind the outcome."}</h2>
+        <h2>{arabic ? "التجربة التي تقف خلف النتيجة." : "The experience behind the outcome."}</h2>
       </div>
       <div className={"testimonial-empty"}>
         <span className={"quote-mark"}>{"“"}</span>
         <div>
-          <h3>{"Client feedback pending publication."}</h3>
+          <h3>{arabic ? "آراء العملاء بانتظار النشر." : "Client feedback pending publication."}</h3>
           <p>
-            {"Only genuine, approved customer testimonials will appear here."}
+            {arabic
+              ? "لن يظهر هنا إلا آراء عملاء حقيقية ومصرح بنشرها."
+              : "Only genuine, approved customer testimonials will appear here."}
           </p>
         </div>
-        <span className={"mono muted"}>{"AWAITING CONTENT"}</span>
+        <span className={"mono muted"}>{arabic ? "بانتظار المحتوى" : "AWAITING CONTENT"}</span>
       </div>
     </section>
   );
 }
 
-function Section11() {
+function Section11({ localized = false }: { localized?: boolean } = {}) {
+  const locale = useLocale();
+  const arabic = localized && locale === "ar";
   return (
     <section className={"section neutral"} id={"faq"}>
       <div className={"wrap faq-layout"}>
@@ -668,18 +748,19 @@ function Section11() {
           <div className={"eyebrow"}>
             <span className={"index"}>{"10"}</span>
             <span className={"mini-line"}></span>
-            {"GOOD TO KNOW"}
+            {arabic ? "معلومات مفيدة" : "GOOD TO KNOW"}
           </div>
-          <h2>{"Questions before we begin."}</h2>
-          <p>{"A few things worth discussing before starting a project."}</p>
+          <h2>{arabic ? "أسئلة قبل البدء." : "Questions before we begin."}</h2>
+          <p>{arabic ? "بعض النقاط التي يستحق مناقشتها قبل بدء المشروع." : "A few things worth discussing before starting a project."}</p>
         </div>
-        <FAQ />
+        <FAQ localized={localized} />
       </div>
     </section>
   );
 }
 
 function Section12() {
+  const arabic = useLocale() === "ar";
   return (
     <section className={"section contact brand-callout"} id={"contact"}>
       <div className={"wrap contact-grid"}>
@@ -687,29 +768,31 @@ function Section12() {
           <div className={"eyebrow"}>
             <span className={"index"}>{"11"}</span>
             <span className={"mini-line"}></span>
-            {"START A CONVERSATION"}
+            {arabic ? "ابدأ محادثة" : "START A CONVERSATION"}
           </div>
           <h2>
-            {"Have a challenge?"}
+            {arabic ? "لديك تحدٍ؟" : "Have a challenge?"}
             <br />
-            {"Let's engineer"}
+            {arabic ? "لنصمّم الحل" : "Let's engineer"}
             <br />
-            {"the solution"}
+            {arabic ? "معًا" : "the solution"}
             <span className={"lime-dot"}>{"."}</span>
           </h2>
           <p>
             {
-              "Tell us what you're working on and what you want to achieve. The right solution begins with the right conversation."
+              arabic
+                ? "أخبرنا بما تعمل عليه وما تريد تحقيقه. يبدأ الحل المناسب بمحادثة واضحة."
+                : "Tell us what you're working on and what you want to achieve. The right solution begins with the right conversation."
             }
           </p>
           <div className={"contact-meta"}>
-            <span className={"mono"}>{"DIRECT CONTACT"}</span>
-            <div className={"v3-socials"} aria-label={"SOLVIXY social media"}>
+            <span className={"mono"}>{arabic ? "تواصل مباشر" : "DIRECT CONTACT"}</span>
+            <div className={"v3-socials"} aria-label={arabic ? "وسائل التواصل الاجتماعي لسولفكسي" : "SOLVIXY social media"}>
               <a
                 href={"https://www.facebook.com/share/1F2hRYV6Mt/"}
                 target={"_blank"}
                 rel={"noopener noreferrer"}
-                aria-label={"SOLVIXY on Facebook"}
+                aria-label={arabic ? "SOLVIXY على فيسبوك" : "SOLVIXY on Facebook"}
               >
                 <svg aria-hidden={"true"} viewBox={"0 0 24 24"}>
                   <path
@@ -727,7 +810,7 @@ function Section12() {
                 }
                 target={"_blank"}
                 rel={"noopener noreferrer"}
-                aria-label={"SOLVIXY on TikTok"}
+                aria-label={arabic ? "SOLVIXY على تيك توك" : "SOLVIXY on TikTok"}
               >
                 <svg aria-hidden={"true"} viewBox={"0 0 24 24"}>
                   <path
@@ -745,7 +828,7 @@ function Section12() {
                 }
                 target={"_blank"}
                 rel={"noopener noreferrer"}
-                aria-label={"SOLVIXY on Instagram"}
+                aria-label={arabic ? "SOLVIXY على إنستغرام" : "SOLVIXY on Instagram"}
               >
                 <svg aria-hidden={"true"} viewBox={"0 0 24 24"}>
                   <rect
@@ -779,7 +862,7 @@ function Section12() {
                 href={"https://www.linkedin.com/company/solvixy/"}
                 target={"_blank"}
                 rel={"noopener noreferrer"}
-                aria-label={"SOLVIXY on LinkedIn"}
+                aria-label={arabic ? "SOLVIXY على لينكدإن" : "SOLVIXY on LinkedIn"}
               >
                 <svg aria-hidden={"true"} viewBox={"0 0 24 24"}>
                   <path
@@ -801,6 +884,9 @@ function Section12() {
 }
 
 function Section13() {
+  const locale = useLocale();
+  const arabic = locale === "ar";
+  const prefix = arabic ? "/ar" : "";
   return (
     <motion.section
       className={"wrap page-intro"}
@@ -809,20 +895,22 @@ function Section13() {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.55, ease: "easeOut" }}
     >
-      <Link className={"crumb"} to={"/"}>
-        {"Home / About Us"}
+      <Link className={"crumb"} to={prefix + "/"}>
+        {arabic ? "الرئيسية / من نحن" : "Home / About Us"}
       </Link>
       <div className={"eyebrow"}>
         <span className={"mini-line"}></span>
-        {"About Us"}
+        {arabic ? "من نحن" : "About Us"}
       </div>
       <h1>
-        {"Engineering with purpose"}
+        {arabic ? "هندسة هدفها واضح" : "Engineering with purpose"}
         <span className={"lime-dot"}>{"."}</span>
       </h1>
       <p>
         {
-          "Multidisciplinary engineering, built around the needs of your business."
+          arabic
+            ? "هندسة متعددة التخصصات، مبنية حول احتياجات عملك."
+            : "Multidisciplinary engineering, built around the needs of your business."
         }
       </p>
     </motion.section>
@@ -830,6 +918,7 @@ function Section13() {
 }
 
 function Section14() {
+  const arabic = useLocale() === "ar";
   return (
     <section className={"section overview"} id={"about"}>
       <div className={"wrap overview-grid"}>
@@ -837,31 +926,33 @@ function Section14() {
           <div className={"eyebrow"}>
             <span className={"index"}>{"01"}</span>
             <span className={"mini-line"}></span>
-            {"WHO WE ARE"}
+            {arabic ? "من نحن" : "WHO WE ARE"}
           </div>
-          <h2>{"Engineering across disciplines."}</h2>
+          <h2>{arabic ? "هندسة عبر تخصصات متعددة." : "Engineering across disciplines."}</h2>
         </div>
         <div className={"overview-right"}>
-          <h3>{"Technology built around your business."}</h3>
+          <h3>{arabic ? "تقنية مبنية حول احتياجات عملك." : "Technology built around your business."}</h3>
           <p>
             {
-              "SOLVIXY brings together software engineering, digital product development and intelligent systems to turn business challenges into practical technology. We look at the whole problem — not just the code."
+              arabic
+                ? "تجمع SOLVIXY خبرات هندسة البرمجيات وتطوير المنتجات الرقمية والأنظمة الذكية لتحويل تحديات الأعمال إلى تقنيات عملية. ننظر إلى المشكلة كاملة، لا إلى الشفرة فقط."
+                : "SOLVIXY brings together software engineering, digital product development and intelligent systems to turn business challenges into practical technology. We look at the whole problem — not just the code."
             }
           </p>
           <div className={"metric-grid"}>
             <div className={"metric"}>
               <strong>{"5+"}</strong>
-              <span>{"Completed projects"}</span>
+              <span>{arabic ? "مشاريع مكتملة" : "Completed projects"}</span>
             </div>
 
             <div className={"metric"}>
               <strong>{"2"}</strong>
-              <span>{"Client projects"}</span>
+              <span>{arabic ? "مشاريع عملاء" : "Client projects"}</span>
             </div>
 
             <div className={"metric"}>
               <strong>{"3"}</strong>
-              <span>{"Technical disciplines"}</span>
+              <span>{arabic ? "تخصصات تقنية" : "Technical disciplines"}</span>
             </div>
           </div>
         </div>
@@ -871,6 +962,7 @@ function Section14() {
 }
 
 function Section15() {
+  const arabic = useLocale() === "ar";
   return (
     <section className={"section dark"} id={"why"}>
       <div className={"wrap why-grid brand-callout"}>
@@ -878,18 +970,20 @@ function Section15() {
           <div className={"eyebrow"}>
             <span className={"index"}>{"07"}</span>
             <span className={"mini-line"}></span>
-            {"THE SOLVIXY APPROACH"}
+            {arabic ? "نهج SOLVIXY" : "THE SOLVIXY APPROACH"}
           </div>
-          <h2>{"Technology is the means. Your business is the point."}</h2>
+          <h2>{arabic ? "التقنية وسيلة، وعملك هو الهدف." : "Technology is the means. Your business is the point."}</h2>
         </div>
         <div className={"why-items"}>
           <article>
             <span className={"mono"}>{"01"}</span>
             <div>
-              <h3>{"Multidisciplinary expertise"}</h3>
+              <h3>{arabic ? "خبرة متعددة التخصصات" : "Multidisciplinary expertise"}</h3>
               <p>
                 {
-                  "Bring complementary technical perspectives to a single business challenge."
+                  arabic
+                    ? "نوفر منظورات تقنية متكاملة لتحدٍ تجاري واحد."
+                    : "Bring complementary technical perspectives to a single business challenge."
                 }
               </p>
             </div>
@@ -897,10 +991,12 @@ function Section15() {
           <article>
             <span className={"mono"}>{"02"}</span>
             <div>
-              <h3>{"Business-driven development"}</h3>
+              <h3>{arabic ? "تطوير قائم على احتياجات الأعمال" : "Business-driven development"}</h3>
               <p>
                 {
-                  "Start with what the solution needs to achieve, not a predetermined technology."
+                  arabic
+                    ? "نبدأ بالنتيجة التي يحتاج الحل إلى تحقيقها، لا بتقنية محددة مسبقًا."
+                    : "Start with what the solution needs to achieve, not a predetermined technology."
                 }
               </p>
             </div>
@@ -908,10 +1004,12 @@ function Section15() {
           <article>
             <span className={"mono"}>{"03"}</span>
             <div>
-              <h3>{"Scalable engineering"}</h3>
+              <h3>{arabic ? "هندسة قابلة للنمو" : "Scalable engineering"}</h3>
               <p>
                 {
-                  "Consider maintainability and future needs as part of the architecture."
+                  arabic
+                    ? "نراعي سهولة الصيانة واحتياجات المستقبل ضمن المعمارية."
+                    : "Consider maintainability and future needs as part of the architecture."
                 }
               </p>
             </div>
@@ -919,10 +1017,12 @@ function Section15() {
           <article>
             <span className={"mono"}>{"04"}</span>
             <div>
-              <h3>{"End-to-end collaboration"}</h3>
+              <h3>{arabic ? "تعاون شامل من البداية للنهاية" : "End-to-end collaboration"}</h3>
               <p>
                 {
-                  "Keep requirements, design, development and delivery connected."
+                  arabic
+                    ? "نبقي المتطلبات والتصميم والتطوير والتسليم مترابطة."
+                    : "Keep requirements, design, development and delivery connected."
                 }
               </p>
             </div>
@@ -995,7 +1095,9 @@ function Section16() {
   );
 }
 
-function Section17() {
+function Section17({ localized = false }: { localized?: boolean } = {}) {
+  const locale = useLocale();
+  const arabic = localized && locale === "ar";
   return (
     <section className={"section contact brand-callout"} id={"contact"}>
       <div className={"wrap contact-grid"}>
@@ -1003,29 +1105,31 @@ function Section17() {
           <div className={"eyebrow"}>
             <span className={"index"}>{"10"}</span>
             <span className={"mini-line"}></span>
-            {"START A CONVERSATION"}
+            {arabic ? "ابدأ محادثة" : "START A CONVERSATION"}
           </div>
           <h2>
-            {"Have a challenge?"}
+            {arabic ? "لديك تحدٍ؟" : "Have a challenge?"}
             <br />
-            {"Let's engineer"}
+            {arabic ? "لنصمّم الحل" : "Let's engineer"}
             <br />
-            {"the solution"}
+            {arabic ? "معًا" : "the solution"}
             <span className={"lime-dot"}>{"."}</span>
           </h2>
           <p>
             {
-              "Tell us what you're working on and what you want to achieve. The right solution begins with the right conversation."
+              arabic
+                ? "أخبرنا بما تعمل عليه وما تريد تحقيقه. يبدأ الحل المناسب بمحادثة واضحة."
+                : "Tell us what you're working on and what you want to achieve. The right solution begins with the right conversation."
             }
           </p>
           <div className={"contact-meta"}>
-            <span className={"mono"}>{"DIRECT CONTACT"}</span>
-            <div className={"v3-socials"} aria-label={"SOLVIXY social media"}>
+            <span className={"mono"}>{arabic ? "تواصل مباشر" : "DIRECT CONTACT"}</span>
+            <div className={"v3-socials"} aria-label={arabic ? "وسائل التواصل الاجتماعي لسولفكسي" : "SOLVIXY social media"}>
               <a
                 href={"https://www.facebook.com/share/1F2hRYV6Mt/"}
                 target={"_blank"}
                 rel={"noopener noreferrer"}
-                aria-label={"SOLVIXY on Facebook"}
+                aria-label={arabic ? "SOLVIXY على فيسبوك" : "SOLVIXY on Facebook"}
               >
                 <svg aria-hidden={"true"} viewBox={"0 0 24 24"}>
                   <path
@@ -1043,7 +1147,7 @@ function Section17() {
                 }
                 target={"_blank"}
                 rel={"noopener noreferrer"}
-                aria-label={"SOLVIXY on TikTok"}
+                aria-label={arabic ? "SOLVIXY على تيك توك" : "SOLVIXY on TikTok"}
               >
                 <svg aria-hidden={"true"} viewBox={"0 0 24 24"}>
                   <path
@@ -1061,7 +1165,7 @@ function Section17() {
                 }
                 target={"_blank"}
                 rel={"noopener noreferrer"}
-                aria-label={"SOLVIXY on Instagram"}
+                aria-label={arabic ? "SOLVIXY على إنستغرام" : "SOLVIXY on Instagram"}
               >
                 <svg aria-hidden={"true"} viewBox={"0 0 24 24"}>
                   <rect
@@ -1095,7 +1199,7 @@ function Section17() {
                 href={"https://www.linkedin.com/company/solvixy/"}
                 target={"_blank"}
                 rel={"noopener noreferrer"}
-                aria-label={"SOLVIXY on LinkedIn"}
+                aria-label={arabic ? "SOLVIXY على لينكدإن" : "SOLVIXY on LinkedIn"}
               >
                 <svg aria-hidden={"true"} viewBox={"0 0 24 24"}>
                   <path
@@ -1110,13 +1214,15 @@ function Section17() {
             </div>
           </div>
         </div>
-        <ContactForm />
+        <ContactForm localized={localized} />
       </div>
     </section>
   );
 }
 
 function Section18() {
+  const arabic = useLocale() === "ar";
+  const prefix = arabic ? "/ar" : "";
   return (
     <motion.section
       className={"wrap page-intro"}
@@ -1125,27 +1231,31 @@ function Section18() {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.55, ease: "easeOut" }}
     >
-      <Link className={"crumb"} to={"/"}>
-        {"Home / SERVICES"}
+      <Link className={"crumb"} to={prefix + "/"}>
+        {arabic ? "الرئيسية / الخدمات" : "Home / SERVICES"}
       </Link>
       <div className={"eyebrow"}>
                 <span className={"mini-line"}></span>
-        {"SERVICES"}
+        {arabic ? "الخدمات" : "SERVICES"}
       </div>
       <h1>
-        {"Build the right solution"}
+        {arabic ? "ابنِ الحل المناسب" : "Build the right solution"}
         <span className={"lime-dot"}>{"."}</span>
       </h1>
       <p>
         {
-          "Explore the capabilities that bring digital products and connected systems to life."
+          arabic
+            ? "استكشف القدرات التي تحوّل المنتجات الرقمية والأنظمة المتصلة إلى حلول عملية."
+            : "Explore the capabilities that bring digital products and connected systems to life."
         }
       </p>
     </motion.section>
   );
 }
 
-function Section19() {
+function Section19({ localized = false }: { localized?: boolean } = {}) {
+  const locale = useLocale();
+  const arabic = localized && locale === "ar";
   return (
     <section className={"section neutral"} id={"faq"}>
       <div className={"wrap faq-layout"}>
@@ -1153,18 +1263,20 @@ function Section19() {
           <div className={"eyebrow"}>
             <span className={"index"}>{"09"}</span>
             <span className={"mini-line"}></span>
-            {"GOOD TO KNOW"}
+            {arabic ? "معلومات مفيدة" : "GOOD TO KNOW"}
           </div>
-          <h2>{"Questions before we begin."}</h2>
-          <p>{"A few things worth discussing before starting a project."}</p>
+          <h2>{arabic ? "أسئلة قبل البدء." : "Questions before we begin."}</h2>
+          <p>{arabic ? "بعض النقاط التي يستحق مناقشتها قبل بدء المشروع." : "A few things worth discussing before starting a project."}</p>
         </div>
-        <FAQ />
+        <FAQ localized={localized} />
       </div>
     </section>
   );
 }
 
-function Section20() {
+function Section20({ localized = false }: { localized?: boolean } = {}) {
+  const locale = useLocale();
+  const arabic = localized && locale === "ar";
   return (
     <motion.section
       className={"wrap page-intro"}
@@ -1173,27 +1285,31 @@ function Section20() {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.55, ease: "easeOut" }}
     >
-      <Link className={"crumb"} to={"/"}>
-        {"Home / PORTFOLIO"}
+      <Link className={"crumb"} to={arabic ? "/ar/" : "/"}>
+        {arabic ? "الرئيسية / معرض الأعمال" : "Home / PORTFOLIO"}
       </Link>
       <div className={"eyebrow"}>
         {/*         <span className={"mini-line"}></span> */}
-        {"PORTFOLIO"}
+        {arabic ? "معرض الأعمال" : "PORTFOLIO"}
       </div>
       <h1>
-        {"Our work, in practice"}
+        {arabic ? "أعمالنا على أرض الواقع" : "Our work, in practice"}
         <span className={"lime-dot"}>{"."}</span>
       </h1>
       <p>
         {
-          "Explore real client projects and independently developed concepts that demonstrate our approach to design, engineering and digital problem-solving."
+          arabic
+            ? "استكشف مشاريع عملاء حقيقية ومفاهيم طورتها Solvixy لتوضيح نهجها في التصميم والهندسة وحل المشكلات الرقمية."
+            : "Explore real client projects and independently developed concepts that demonstrate our approach to design, engineering and digital problem-solving."
         }
       </p>
     </motion.section>
   );
 }
 
-function Section21() {
+function Section21({ localized = false }: { localized?: boolean } = {}) {
+  const locale = useLocale();
+  const arabic = localized && locale === "ar";
   return (
     <section className={"section dark"} id={"projects"}>
       <div className={"wrap"}>
@@ -1202,26 +1318,31 @@ function Section21() {
             <div className={"eyebrow"}>
               <span className={"index"}>{"04"}</span>
               <span className={"mini-line"}></span>
-              {"01 / CLIENT PROJECTS"}
+              {arabic ? "01 / مشاريع عملاء" : "01 / CLIENT PROJECTS"}
             </div>
             <h2 className={"project-group-title"}>
-              {"Real projects. Real business needs."}
+              {arabic ? "مشاريع حقيقية. احتياجات أعمال حقيقية." : "Real projects. Real business needs."}
             </h2>
             <p>
               {
-                "Explore digital solutions developed for real businesses, from initial requirements to implemented products."
+                arabic
+                  ? "استكشف حلولًا رقمية طورتها Solvixy لعملاء حقيقيين، من المتطلبات الأولية إلى المنتجات المنفذة."
+                  : "Explore digital solutions developed for real businesses, from initial requirements to implemented products."
               }
             </p>
           </div>
-          <span className={"mono dark-muted"}>{"REAL CLIENT WORK"}</span>
+          <span className={"mono dark-muted"}>{arabic ? "أعمال عملاء حقيقية" : "REAL CLIENT WORK"}</span>
         </div>
-        <ProjectCards showConceptIntro={true} />
+        <ProjectCards showConceptIntro={true} localized={localized} />
       </div>
     </section>
   );
 }
 
-function Section22() {
+function Section22({ localized = false }: { localized?: boolean } = {}) {
+  const locale = useLocale();
+  const arabic = localized && locale === "ar";
+  const prefix = arabic ? "/ar" : "";
   return (
     <motion.section
       className={"wrap page-intro"}
@@ -1230,20 +1351,22 @@ function Section22() {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.55, ease: "easeOut" }}
     >
-      <Link className={"crumb"} to={"/"}>
-        {"Home / CONTACT"}
+      <Link className={"crumb"} to={prefix + "/"}>
+        {arabic ? "الرئيسية / التواصل" : "Home / CONTACT"}
       </Link>
       <div className={"eyebrow"}>
                 <span className={"mini-line"}></span>
-        {"CONTACT"}
+        {arabic ? "التواصل" : "CONTACT"}
       </div>
       <h1>
-        {"Make your next move"}
+        {arabic ? "خطوتك القادمة" : "Make your next move"}
         <span className={"lime-dot"}>{"."}</span>
       </h1>
       <p>
         {
-          "Let's discuss the challenge, scope and technology behind your next project."
+          arabic
+            ? "لنناقش التحدي والنطاق والتقنيات اللازمة لمشروعك القادم."
+            : "Let's discuss the challenge, scope and technology behind your next project."
         }
       </p>
     </motion.section>
@@ -1253,6 +1376,8 @@ function Section22() {
 function Section23() {
   const [language, setLanguage] = useState<"en" | "ar">("en");
 
+  // Stage 1 preserves this existing preference. URL locale will become the
+  // source of truth when the dedicated Privacy/Terms Arabic localization is implemented.
   useEffect(() => {
     try {
       setLanguage(
@@ -1790,6 +1915,8 @@ function Section24() {
 function Section25() {
   const [language, setLanguage] = useState<"en" | "ar">("en");
 
+  // Stage 1 preserves this existing preference. URL locale will become the
+  // source of truth when the dedicated Privacy/Terms Arabic localization is implemented.
   useEffect(() => {
     try {
       setLanguage(
@@ -2520,6 +2647,9 @@ function Section26() {
 }
 
 function Section29() {
+  const locale = useLocale();
+  const arabic = locale === "ar";
+  const prefix = arabic ? "/ar" : "";
   return (
     <motion.section
       className={"wrap page-intro"}
@@ -2528,21 +2658,23 @@ function Section29() {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.55, ease: "easeOut" }}
     >
-      <Link className={"crumb"} to={"/services"}>
-        {"Home / Services"}
+      <Link className={"crumb"} to={`${prefix}/services`}>
+        {arabic ? "الرئيسية / الخدمات" : "Home / Services"}
       </Link>
       <div className={"eyebrow"}>
         <span className={"index"}>{"01"}</span>
         <span className={"mini-line"}></span>
-        {"WEB"}
+        {arabic ? "الويب" : "WEB"}
       </div>
       <h1>
-        {"Web Development"}
+        {arabic ? "تطوير الويب" : "Web Development"}
         <span className={"lime-dot"}>{"."}</span>
       </h1>
       <p>
         {
-          "From corporate websites to complete business platforms, we build responsive experiences around your users and objectives."
+          arabic
+            ? "من المواقع المؤسسية إلى المنصات الرقمية المتكاملة، نبني تجارب متجاوبة حول احتياجات المستخدمين وأهداف أعمالك."
+            : "From corporate websites to complete business platforms, we build responsive experiences around your users and objectives."
         }
       </p>
     </motion.section>
@@ -2550,102 +2682,59 @@ function Section29() {
 }
 
 function Section30() {
+  const locale = useLocale();
+  const arabic = locale === "ar";
+  const webDevelopmentExamples = arabic
+    ? [
+        ["تطبيقات الويب", "بوابات للعملاء ومنصات الحجز وأنظمة إدارة الأعمال."],
+        ["تطوير واجهات الويب", "واجهات متجاوبة وسهلة الاستخدام وتجارب منتجات تفاعلية."],
+        ["دعوات الزفاف", "دعوات رقمية مخصصة تتضمن تفاصيل المناسبة والعدّاد وخيارات تأكيد الحضور."],
+        ["التجارة الإلكترونية", "فهارس المنتجات ومتاجر رقمية وتجارب تسوّق مبسطة."],
+        ["المواقع المؤسسية", "صفحات تعرّف احترافية وحافظات أعمال للشركات."],
+        ["الخدمات الخلفية والتكاملات", "واجهات برمجية ومصادقة وتكاملات سير العمل عند الحاجة."],
+      ]
+    : [
+        ["Web applications", "Customer portals, booking platforms and business management systems."],
+        ["Frontend development", "Responsive, accessible interfaces and interactive product experiences."],
+        ["Wedding invitations", "Personalized digital invitations, event details, countdowns and RSVP experiences."],
+        ["E-commerce", "Product catalogs, storefronts and streamlined shopping experiences."],
+        ["Corporate websites", "Professional landing pages and company portfolios."],
+        ["Backend & integrations", "APIs, authentication and business workflow integrations where required."],
+      ];
   return (
     <section className={"section wrap"}>
       <div className={"section-heading"}>
-        <div className={"eyebrow"}>{"PRACTICAL USE CASES"}</div>
-        <h2>{"What we can build together."}</h2>
+        <div className={"eyebrow"}>{arabic ? "حالات استخدام عملية" : "PRACTICAL USE CASES"}</div>
+        <h2>{arabic ? "ما يمكننا بناءه معًا." : "What we can build together."}</h2>
         <p>
-          {"Illustrative examples, not claims of completed client projects."}
+          {arabic
+            ? "أمثلة توضيحية وليست ادعاءات بمشاريع عملاء مكتملة."
+            : "Illustrative examples, not claims of completed client projects."}
         </p>
       </div>
       <motion.div className={"v3-detail-grid"} layout>
-        <motion.article
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.4 }}
-        >
-          <span className={"mono"}>{"01"}</span>
-          <h3>{"Web applications"}</h3>
-          <p>
-            {
-              "Customer portals, booking platforms and business management systems."
-            }
-          </p>
-        </motion.article>
-        <motion.article
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.4 }}
-        >
-          <span className={"mono"}>{"02"}</span>
-          <h3>{"Frontend development"}</h3>
-          <p>
-            {
-              "Responsive, accessible interfaces and interactive product experiences."
-            }
-          </p>
-        </motion.article>
-        <motion.article
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.4 }}
-        >
-          <span className={"mono"}>{"03"}</span>
-          <h3>{"Wedding invitations"}</h3>
-          <p>
-            {
-              "Personalized digital invitations, event details, countdowns and RSVP experiences."
-            }
-          </p>
-        </motion.article>
-        <motion.article
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.4 }}
-        >
-          <span className={"mono"}>{"04"}</span>
-          <h3>{"E-commerce"}</h3>
-          <p>
-            {
-              "Product catalogs, storefronts and streamlined shopping experiences."
-            }
-          </p>
-        </motion.article>
-        <motion.article
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.4 }}
-        >
-          <span className={"mono"}>{"05"}</span>
-          <h3>{"Corporate websites"}</h3>
-          <p>{"Professional landing pages and company portfolios."}</p>
-        </motion.article>
-        <motion.article
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.4 }}
-        >
-          <span className={"mono"}>{"06"}</span>
-          <h3>{"Backend & integrations"}</h3>
-          <p>
-            {
-              "APIs, authentication and business workflow integrations where required."
-            }
-          </p>
-        </motion.article>
+        {webDevelopmentExamples.map(([title, description], index) => (
+          <motion.article
+            key={title}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.4 }}
+          >
+            <span className={"mono"}>{`0${index + 1}`}</span>
+            <h3>{title}</h3>
+            <p>{description}</p>
+          </motion.article>
+        ))}
       </motion.div>
     </section>
   );
 }
 
 function Section31() {
+  const locale = useLocale();
+  const arabic = locale === "ar";
+  const prefix = arabic ? "/ar" : "";
   return (
     <motion.section
       className={"wrap page-intro"}
@@ -2654,21 +2743,23 @@ function Section31() {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.55, ease: "easeOut" }}
     >
-      <Link className={"crumb"} to={"/services"}>
-        {"Home / Services"}
+      <Link className={"crumb"} to={`${prefix}/services`}>
+        {arabic ? "الرئيسية / الخدمات" : "Home / Services"}
       </Link>
       <div className={"eyebrow"}>
         <span className={"index"}>{"03"}</span>
         <span className={"mini-line"}></span>
-        {"AI"}
+        {arabic ? "الذكاء والذكاء الاصطناعي" : "AI"}
       </div>
       <h1>
-        {"AI & Intelligent Automation"}
+        {arabic ? "الذكاء الاصطناعي والأتمتة" : "AI & Intelligent Automation"}
         <span className={"lime-dot"}>{"."}</span>
       </h1>
       <p>
         {
-          "Build purposeful AI features and automations that save time and support everyday operations."
+          arabic
+            ? "نبني ميزات ذكية وأتمتة هادفة لتوفير الوقت ودعم العمليات اليومية."
+            : "Build purposeful AI features and automations that save time and support everyday operations."
         }
       </p>
     </motion.section>
@@ -2676,90 +2767,59 @@ function Section31() {
 }
 
 function Section32() {
+  const locale = useLocale();
+  const arabic = locale === "ar";
+  const examples = arabic
+    ? [
+        ["المساعدات الذكية", "مساعدات مبنية على المعرفة للدعم والمعلومات الداخلية."],
+        ["معالجة المستندات", "استخراج وتنظيم المعلومات من الفواتير والنماذج."],
+        ["أتمتة سير العمل", "ربط الموافقات والإشعارات والمهام التجارية الروتينية."],
+        ["المحادثات الذكية", "الإجابة عن الأسئلة الشائعة وتحويل الطلبات المعقدة إلى أفراد."],
+        ["البحث المدعوم بالذكاء الاصطناعي", "العثور على المعلومات ذات الصلة عبر مستندات الأعمال."],
+        ["تكامل الذكاء الاصطناعي", "إضافة قدرات نماذج مناسبة إلى التطبيقات القائمة."],
+      ]
+    : [
+        ["AI assistants", "Knowledge-grounded assistants for support and internal information."],
+        ["Document processing", "Extract and organize information from invoices and forms."],
+        ["Workflow automation", "Connect routine approvals, notifications and business tasks."],
+        ["Intelligent chatbots", "Answer common questions and route complex requests to people."],
+        ["AI-powered search", "Find relevant information across business documents."],
+        ["AI integration", "Add suitable model capabilities to existing applications."],
+      ];
   return (
     <section className={"section wrap"}>
       <div className={"section-heading"}>
-        <div className={"eyebrow"}>{"PRACTICAL USE CASES"}</div>
-        <h2>{"What we can build together."}</h2>
+        <div className={"eyebrow"}>{arabic ? "حالات استخدام عملية" : "PRACTICAL USE CASES"}</div>
+        <h2>{arabic ? "ما يمكننا بناءه معًا." : "What we can build together."}</h2>
         <p>
-          {"Illustrative examples, not claims of completed client projects."}
+          {arabic
+            ? "أمثلة توضيحية وليست ادعاءات بمشاريع عملاء مكتملة."
+            : "Illustrative examples, not claims of completed client projects."}
         </p>
       </div>
       <motion.div className={"v3-detail-grid"} layout>
-        <motion.article
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.4 }}
-        >
-          <span className={"mono"}>{"01"}</span>
-          <h3>{"AI assistants"}</h3>
-          <p>
-            {
-              "Knowledge-grounded assistants for support and internal information."
-            }
-          </p>
-        </motion.article>
-        <motion.article
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.4 }}
-        >
-          <span className={"mono"}>{"02"}</span>
-          <h3>{"Document processing"}</h3>
-          <p>{"Extract and organize information from invoices and forms."}</p>
-        </motion.article>
-        <motion.article
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.4 }}
-        >
-          <span className={"mono"}>{"03"}</span>
-          <h3>{"Workflow automation"}</h3>
-          <p>
-            {"Connect routine approvals, notifications and business tasks."}
-          </p>
-        </motion.article>
-        <motion.article
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.4 }}
-        >
-          <span className={"mono"}>{"04"}</span>
-          <h3>{"Intelligent chatbots"}</h3>
-          <p>
-            {"Answer common questions and route complex requests to people."}
-          </p>
-        </motion.article>
-        <motion.article
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.4 }}
-        >
-          <span className={"mono"}>{"05"}</span>
-          <h3>{"AI-powered search"}</h3>
-          <p>{"Find relevant information across business documents."}</p>
-        </motion.article>
-        <motion.article
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.4 }}
-        >
-          <span className={"mono"}>{"06"}</span>
-          <h3>{"AI integration"}</h3>
-          <p>{"Add suitable model capabilities to existing applications."}</p>
-        </motion.article>
+        {examples.map(([title, description], index) => (
+          <motion.article
+            key={title}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.4 }}
+          >
+            <span className={"mono"}>{`0${index + 1}`}</span>
+            <h3>{title}</h3>
+            <p>{description}</p>
+          </motion.article>
+        ))}
       </motion.div>
     </section>
   );
 }
 
 function Section33() {
+  const locale = useLocale();
+  const arabic = locale === "ar";
+  const prefix = arabic ? "/ar" : "";
   return (
     <motion.section
       className={"wrap page-intro"}
@@ -2768,21 +2828,23 @@ function Section33() {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.55, ease: "easeOut" }}
     >
-      <Link className={"crumb"} to={"/services"}>
-        {"Home / Services"}
+      <Link className={"crumb"} to={`${prefix}/services`}>
+        {arabic ? "الرئيسية / الخدمات" : "Home / Services"}
       </Link>
       <div className={"eyebrow"}>
         <span className={"index"}>{"02"}</span>
         <span className={"mini-line"}></span>
-        {"DATA"}
+        {arabic ? "البيانات" : "DATA"}
       </div>
       <h1>
-        {"Data Analytics & Business Intelligence"}
+        {arabic ? "تحليلات البيانات وذكاء الأعمال" : "Data Analytics & Business Intelligence"}
         <span className={"lime-dot"}>{"."}</span>
       </h1>
       <p>
         {
-          "Understand what is happening in your business with clear, reliable reporting and actionable analysis."
+          arabic
+            ? "افهم ما يحدث داخل أعمالك من خلال تقارير واضحة موثوقة وتحليلات قابلة للتنفيذ."
+            : "Understand what is happening in your business with clear, reliable reporting and actionable analysis."
         }
       </p>
     </motion.section>
@@ -2790,82 +2852,50 @@ function Section33() {
 }
 
 function Section34() {
+  const locale = useLocale();
+  const arabic = locale === "ar";
+  const examples = arabic
+    ? [
+        ["لوحات تفاعلية", "تابع المبيعات والإيرادات ومؤشرات الأداء من مكان واحد."],
+        ["ذكاء الأعمال", "تقارير تنفيذية ورؤى تشغيلية تدعم اتخاذ القرار."],
+        ["تحليلات العملاء", "افهم معدلات الاحتفاظ والسلوك وأنماط الشراء."],
+        ["إعداد البيانات", "تنظيف ودمج وتحويل البيانات من مصادر متعددة."],
+        ["توقع المبيعات", "استكشف اتجاهات الطلب والسيناريوهات المستقبلية المحتملة."],
+        ["التقارير الآلية", "تقارير قابلة للتكرار تقلل العمل اليدوي في جداول البيانات."],
+      ]
+    : [
+        ["Interactive dashboards", "Track sales, revenue and performance indicators in one place."],
+        ["Business intelligence", "Executive reports and operational insights for informed decisions."],
+        ["Customer analytics", "Understand retention, behavior and purchasing patterns."],
+        ["Data preparation", "Clean, combine and transform data from multiple sources."],
+        ["Sales forecasting", "Explore demand trends and potential future scenarios."],
+        ["Automated reporting", "Repeatable reports that reduce manual spreadsheet work."],
+      ];
   return (
     <section className={"section wrap"}>
       <div className={"section-heading"}>
-        <div className={"eyebrow"}>{"PRACTICAL USE CASES"}</div>
-        <h2>{"What we can build together."}</h2>
+        <div className={"eyebrow"}>{arabic ? "حالات استخدام عملية" : "PRACTICAL USE CASES"}</div>
+        <h2>{arabic ? "ما يمكننا بناءه معًا." : "What we can build together."}</h2>
         <p>
-          {"Illustrative examples, not claims of completed client projects."}
+          {arabic
+            ? "أمثلة توضيحية وليست ادعاءات بمشاريع عملاء مكتملة."
+            : "Illustrative examples, not claims of completed client projects."}
         </p>
       </div>
       <motion.div className={"v3-detail-grid"} layout>
-        <motion.article
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.4 }}
-        >
-          <span className={"mono"}>{"01"}</span>
-          <h3>{"Interactive dashboards"}</h3>
-          <p>
-            {"Track sales, revenue and performance indicators in one place."}
-          </p>
-        </motion.article>
-        <motion.article
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.4 }}
-        >
-          <span className={"mono"}>{"02"}</span>
-          <h3>{"Business intelligence"}</h3>
-          <p>
-            {
-              "Executive reports and operational insights for informed decisions."
-            }
-          </p>
-        </motion.article>
-        <motion.article
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.4 }}
-        >
-          <span className={"mono"}>{"03"}</span>
-          <h3>{"Customer analytics"}</h3>
-          <p>{"Understand retention, behavior and purchasing patterns."}</p>
-        </motion.article>
-        <motion.article
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.4 }}
-        >
-          <span className={"mono"}>{"04"}</span>
-          <h3>{"Data preparation"}</h3>
-          <p>{"Clean, combine and transform data from multiple sources."}</p>
-        </motion.article>
-        <motion.article
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.4 }}
-        >
-          <span className={"mono"}>{"05"}</span>
-          <h3>{"Sales forecasting"}</h3>
-          <p>{"Explore demand trends and potential future scenarios."}</p>
-        </motion.article>
-        <motion.article
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.4 }}
-        >
-          <span className={"mono"}>{"06"}</span>
-          <h3>{"Automated reporting"}</h3>
-          <p>{"Repeatable reports that reduce manual spreadsheet work."}</p>
-        </motion.article>
+        {examples.map(([title, description], index) => (
+          <motion.article
+            key={title}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.4 }}
+          >
+            <span className={"mono"}>{`0${index + 1}`}</span>
+            <h3>{title}</h3>
+            <p>{description}</p>
+          </motion.article>
+        ))}
       </motion.div>
     </section>
   );
@@ -2879,10 +2909,13 @@ type CaseStudyGalleryImage = {
 function CaseStudyGallery({
   images,
   renderImages,
+  localized = false,
 }: {
   images: CaseStudyGalleryImage[];
   renderImages?: (openImage: (index: number) => void) => ReactNode;
+  localized?: boolean;
 }) {
+  const arabic = useLocale() === "ar" && localized;
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
   useEffect(() => {
@@ -2935,7 +2968,7 @@ function CaseStudyGallery({
             type={"button"}
             className={"gallery-item"}
             onClick={() => setActiveIndex(index)}
-            aria-label={`Open image ${index + 1}: ${image.alt}`}
+            aria-label={arabic ? `فتح الصورة رقم ${index + 1}` : `Open image ${index + 1}: ${image.alt}`}
           >
             <img src={image.src} alt={image.alt} loading={"lazy"} />
           </button>
@@ -2948,13 +2981,13 @@ function CaseStudyGallery({
           className={"lightbox-backdrop"}
           role={"dialog"}
           aria-modal={"true"}
-          aria-label={"Image gallery"}
+          aria-label={arabic ? "معرض الصور" : "Image gallery"}
           onClick={closeLightbox}
         >
           <button
             type={"button"}
             className={"lightbox-close"}
-            aria-label={"Close image"}
+            aria-label={arabic ? "إغلاق الصورة" : "Close image"}
             onClick={(event) => {
               event.stopPropagation();
               closeLightbox();
@@ -2966,7 +2999,7 @@ function CaseStudyGallery({
           <button
             type={"button"}
             className={"lightbox-nav lightbox-prev"}
-            aria-label={"Previous image"}
+            aria-label={arabic ? "الصورة السابقة" : "Previous image"}
             onClick={(event) => {
               event.stopPropagation();
               setActiveIndex((activeIndex - 1 + images.length) % images.length);
@@ -2985,7 +3018,7 @@ function CaseStudyGallery({
           <button
             type={"button"}
             className={"lightbox-nav lightbox-next"}
-            aria-label={"Next image"}
+            aria-label={arabic ? "الصورة التالية" : "Next image"}
             onClick={(event) => {
               event.stopPropagation();
               setActiveIndex((activeIndex + 1) % images.length);
@@ -3002,7 +3035,10 @@ function CaseStudyGallery({
     </>
   );
 }
-function FluenzyAcademyCaseStudy() {
+function FluenzyAcademyCaseStudy({ localized = false }: { localized?: boolean } = {}) {
+  const locale = useLocale();
+  const arabic = localized && locale === "ar";
+  const prefix = arabic ? "/ar" : "";
   return (
     <>
       <motion.section
@@ -3012,12 +3048,12 @@ function FluenzyAcademyCaseStudy() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.55, ease: "easeOut" }}
       >
-        <Link className={"crumb"} to={"/projects"}>
-          {"Home / Projects / Fluenzy Academy"}
+        <Link className={"crumb"} to={`${prefix}/projects`}>
+          {arabic ? "الرئيسية / المشاريع / أكاديمية فلونزي" : "Home / Projects / Fluenzy Academy"}
         </Link>
         <div className={"eyebrow"}>
                     <span className={"mini-line"}></span>
-          {"WEB DEVELOPMENT / CLIENT PROJECT"}
+          {arabic ? "تطوير الويب / مشروع عميل" : "WEB DEVELOPMENT / CLIENT PROJECT"}
         </div>
         <h1>
           {"Fluenzy Academy"}
@@ -3025,22 +3061,24 @@ function FluenzyAcademyCaseStudy() {
         </h1>
         <p>
           {
-            "A digital home for a growing English language academy in Alexandria, designed to present its courses, offers and learning experience."
+            arabic
+              ? "حضور رقمي لأكاديمية تعليم اللغة الإنجليزية في الإسكندرية، صمم لعرض الدورات والعروض وتجربة التعلم."
+              : "A digital home for a growing English language academy in Alexandria, designed to present its courses, offers and learning experience."
           }
         </p>
       </motion.section>
 
       <section className={"section wrap case-study"}>
         <div className={"case-meta"}>
-          <span>{"Client: Fluenzy Academy"}</span>
-          <span>{"Category: Landing Page"}</span>
-          <span>{"Location: Alexandria, Egypt"}</span>
+          <span>{arabic ? "العميل: أكاديمية فلونزي" : "Client: Fluenzy Academy"}</span>
+          <span>{arabic ? "الفئة: صفحة تعريفية" : "Category: Landing Page"}</span>
+          <span>{arabic ? "الموقع: الإسكندرية، مصر" : "Location: Alexandria, Egypt"}</span>
         </div>
 
         <figure style={{ margin: 0, width: "100%" }}>
           <img
             src={"/projects/fluenzy-academy/hero-laptop.jpeg"}
-            alt={"Fluenzy Academy website homepage"}
+            alt={arabic ? "الصفحة الرئيسية لموقع أكاديمية فلونزي" : "Fluenzy Academy website homepage"}
             style={{
               display: "block",
               width: "100%",
@@ -3053,10 +3091,12 @@ function FluenzyAcademyCaseStudy() {
         <article>
           <span className={"mono"}>{"01"}</span>
           <div>
-            <h2>{"Project overview"}</h2>
+            <h2>{arabic ? "نظرة عامة على المشروع" : "Project overview"}</h2>
             <p>
               {
-                "Fluenzy Academy is a newly established English language academy in Alexandria. The academy needed a dedicated online presence where prospective students could discover its courses, explore available offers and get in touch with the team."
+                arabic
+                  ? "أكاديمية فلونزي أكاديمية جديدة لتعليم اللغة الإنجليزية في الإسكندرية. احتاجت إلى حضور رقمي مخصص يتيح للطلاب المحتملين اكتشاف الدورات واستعراض العروض والتواصل مع الفريق."
+                  : "Fluenzy Academy is a newly established English language academy in Alexandria. The academy needed a dedicated online presence where prospective students could discover its courses, explore available offers and get in touch with the team."
               }
             </p>
           </div>
@@ -3064,10 +3104,12 @@ function FluenzyAcademyCaseStudy() {
         <article>
           <span className={"mono"}>{"02"}</span>
           <div>
-            <h2>{"The challenge"}</h2>
+            <h2>{arabic ? "التحدي" : "The challenge"}</h2>
             <p>
               {
-                "The goal was to create a clear and professional digital experience that communicates the academy's offering, makes course information easy to explore and gives interested students a direct way to enquire."
+                arabic
+                  ? "كان الهدف إنشاء تجربة رقمية واضحة واحترافية توضح ما تقدمه الأكاديمية وتسهّل استعراض معلومات الدورات وتتيح للطلاب المهتمين التواصل مباشرة."
+                  : "The goal was to create a clear and professional digital experience that communicates the academy's offering, makes course information easy to explore and gives interested students a direct way to enquire."
               }
             </p>
           </div>
@@ -3075,10 +3117,12 @@ function FluenzyAcademyCaseStudy() {
         <article>
           <span className={"mono"}>{"03"}</span>
           <div>
-            <h2>{"The solution"}</h2>
+            <h2>{arabic ? "الحل" : "The solution"}</h2>
             <p>
               {
-                "We developed a dedicated landing page that brings the academy's key information together in one place, with focused sections for its value proposition, courses, student offers and contact options."
+                arabic
+                  ? "طورنا صفحة تعريفية مخصصة تجمع المعلومات الأساسية للأكاديمية في مكان واحد، وتتضمن أقسامًا للقيمة المقدمة والدورات وعروض الطلاب وخيارات التواصل."
+                  : "We developed a dedicated landing page that brings the academy's key information together in one place, with focused sections for its value proposition, courses, student offers and contact options."
               }
             </p>
           </div>
@@ -3086,26 +3130,30 @@ function FluenzyAcademyCaseStudy() {
         <article>
           <span className={"mono"}>{"04"}</span>
           <div>
-            <h2>{"Key features"}</h2>
+            <h2>{arabic ? "الميزات الأساسية" : "Key features"}</h2>
             <ul>
-              <li>{"Why Fluenzy: introducing the academy and its value."}</li>
-              <li>{"Courses: presenting available learning programs."}</li>
-              <li>{"Student Offers: highlighting promotional offers."}</li>
+              <li>{arabic ? "لماذا فلونزي: التعريف بالأكاديمية والقيمة التي تقدمها." : "Why Fluenzy: introducing the academy and its value."}</li>
+              <li>{arabic ? "الدورات: عرض البرامج التعليمية المتاحة." : "Courses: presenting available learning programs."}</li>
+              <li>{arabic ? "عروض الطلاب: إبراز العروض الترويجية." : "Student Offers: highlighting promotional offers."}</li>
               <li>
-                {"Summer Grant: a dedicated section for the seasonal offer."}
+                {arabic ? "Summer Grant: قسم مخصص للعرض الموسمي." : "Summer Grant: a dedicated section for the seasonal offer."}
               </li>
-              <li>{"Testimonials: a section for student feedback."}</li>
+              <li>{arabic ? "آراء الطلاب: قسم مخصص لملاحظات الطلاب." : "Testimonials: a section for student feedback."}</li>
               <li>
                 {
-                  "Contact Form: collecting enquiries from prospective students."
+                  arabic
+                    ? "نموذج التواصل: استقبال استفسارات الطلاب المحتملين."
+                    : "Contact Form: collecting enquiries from prospective students."
                 }
               </li>
               <li>
-                {"Google Sheets integration: saving submitted enquiry details."}
+                {arabic ? "تكامل Google Sheets: حفظ تفاصيل الاستفسارات المرسلة." : "Google Sheets integration: saving submitted enquiry details."}
               </li>
               <li>
                 {
-                  "Social links: connecting visitors with the academy's channels."
+                  arabic
+                    ? "روابط التواصل الاجتماعي: ربط الزوار بقنوات الأكاديمية."
+                    : "Social links: connecting visitors with the academy's channels."
                 }
               </li>
             </ul>
@@ -3114,10 +3162,12 @@ function FluenzyAcademyCaseStudy() {
         <article>
           <span className={"mono"}>{"05"}</span>
           <div>
-            <h2>{"Technology & implementation"}</h2>
+            <h2>{arabic ? "التقنية والتنفيذ" : "Technology & implementation"}</h2>
             <p>
               {
-                "The landing page was built using HTML, CSS and JavaScript. The contact form connects with Google Sheets to organize incoming enquiries without requiring a dedicated backend."
+                arabic
+                  ? "بنيت الصفحة التعريفية باستخدام HTML وCSS وJavaScript. ويربط نموذج التواصل بين الاستفسارات الواردة وGoogle Sheets لتنظيمها دون الحاجة إلى خادم خلفي مخصص."
+                  : "The landing page was built using HTML, CSS and JavaScript. The contact form connects with Google Sheets to organize incoming enquiries without requiring a dedicated backend."
               }
             </p>
           </div>
@@ -3125,41 +3175,46 @@ function FluenzyAcademyCaseStudy() {
         <article>
           <span className={"mono"}>{"06"}</span>
           <div>
-            <h2>{"Visual showcase"}</h2>
+            <h2>{arabic ? "عرض بصري" : "Visual showcase"}</h2>
             <p>
               {
-                "A closer look at the main sections and the experience built for Fluenzy Academy."
+                arabic
+                  ? "نظرة أقرب إلى الأقسام الرئيسية والتجربة التي صممناها لأكاديمية فلونزي."
+                  : "A closer look at the main sections and the experience built for Fluenzy Academy."
               }
             </p>
           </div>
         </article>
         <CaseStudyGallery
+          localized={arabic}
           images={[
             {
               src: "/projects/fluenzy-academy/whyfluenzy-laptop.jpeg",
-              alt: "Why Fluenzy section",
+              alt: arabic ? "قسم لماذا فلونزي" : "Why Fluenzy section",
             },
             {
               src: "/projects/fluenzy-academy/courses-laptop.jpeg",
-              alt: "Fluenzy Academy courses section",
+              alt: arabic ? "قسم دورات أكاديمية فلونزي" : "Fluenzy Academy courses section",
             },
             {
               src: "/projects/fluenzy-academy/studentoffer-laptop.jpeg",
-              alt: "Fluenzy Academy student offers",
+              alt: arabic ? "عروض طلاب أكاديمية فلونزي" : "Fluenzy Academy student offers",
             },
             {
               src: "/projects/fluenzy-academy/contact-laptop.jpeg",
-              alt: "Fluenzy Academy contact section",
+              alt: arabic ? "قسم التواصل في أكاديمية فلونزي" : "Fluenzy Academy contact section",
             },
           ]}
         />
         <article>
           <span className={"mono"}>{"07"}</span>
           <div>
-            <h2>{"Project outcome"}</h2>
+            <h2>{arabic ? "نتيجة المشروع" : "Project outcome"}</h2>
             <p>
               {
-                "The academy now has a dedicated website to introduce its programs, communicate its offers and provide prospective students with a direct enquiry channel. Performance and conversion metrics have not been independently measured."
+                arabic
+                  ? "أصبحت للأكاديمية صفحة مخصصة لتعريف برامجها والتواصل بعروضها وتوفير قناة استفسار مباشرة للطلاب المحتملين. لم تُقاس مؤشرات الأداء والتحويل بشكل مستقل."
+                  : "The academy now has a dedicated website to introduce its programs, communicate its offers and provide prospective students with a direct enquiry channel. Performance and conversion metrics have not been independently measured."
               }
             </p>
           </div>
@@ -3177,16 +3232,19 @@ function FluenzyAcademyCaseStudy() {
             target={"_blank"}
             rel={"noopener noreferrer"}
           >
-            {"Visit live website ↗"}
+            {arabic ? "زيارة الموقع المباشر ↗" : "Visit live website ↗"}
           </a>
-          <Link to={"/projects"}>{"Back to projects"}</Link>
+          <Link to={prefix + "/projects"}>{arabic ? "العودة إلى المشاريع" : "Back to projects"}</Link>
         </div>
       </section>
     </>
   );
 }
 
-function HallaniyatIslandCaseStudy() {
+function HallaniyatIslandCaseStudy({ localized = false }: { localized?: boolean } = {}) {
+  const locale = useLocale();
+  const arabic = localized && locale === "ar";
+  const prefix = arabic ? "/ar" : "";
   return (
     <>
       <motion.section
@@ -3196,12 +3254,12 @@ function HallaniyatIslandCaseStudy() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.55, ease: "easeOut" }}
       >
-        <Link className={"crumb"} to={"/projects"}>
-          {"Home / Projects / Hallaniyat Island"}
+        <Link className={"crumb"} to={`${prefix}/projects`}>
+          {arabic ? "الرئيسية / المشاريع / جزيرة الحلانيات" : "Home / Projects / Hallaniyat Island"}
         </Link>
         <div className={"eyebrow"}>
                     <span className={"mini-line"}></span>
-          {"WEB APPLICATION / CLIENT PROJECT"}
+          {arabic ? "تطبيق ويب / مشروع عميل" : "WEB APPLICATION / CLIENT PROJECT"}
         </div>
         <h1>
           {"Hallaniyat Island"}
@@ -3209,22 +3267,24 @@ function HallaniyatIslandCaseStudy() {
         </h1>
         <p>
           {
-            "A digital experience and operational platform for a diving company in Oman, bringing activity discovery and registration workflows together."
+            arabic
+              ? "تجربة رقمية ومنصة تشغيلية لشركة غوص في عُمان، تجمع استكشاف الأنشطة وسير عمل التسجيل."
+              : "A digital experience and operational platform for a diving company in Oman, bringing activity discovery and registration workflows together."
           }
         </p>
       </motion.section>
 
       <section className={"section wrap case-study"}>
         <div className={"case-meta"}>
-          <span>{"Client: Hallaniyat Island"}</span>
-          <span>{"Category: Website & Admin Dashboard"}</span>
-          <span>{"Location: Oman"}</span>
+          <span>{arabic ? "العميل: جزيرة الحلانيات" : "Client: Hallaniyat Island"}</span>
+          <span>{arabic ? "الفئة: موقع ويب ولوحة إدارة" : "Category: Website & Admin Dashboard"}</span>
+          <span>{arabic ? "الموقع: عُمان" : "Location: Oman"}</span>
         </div>
 
         <figure style={{ margin: 0, width: "100%" }}>
           <img
             src={"/projects/hallaniyat-island/Hero.jpg"}
-            alt={"Hallaniyat Island website homepage"}
+            alt={arabic ? "الصفحة الرئيسية لموقع جزيرة الحلانيات" : "Hallaniyat Island website homepage"}
             style={{
               display: "block",
               width: "100%",
@@ -3237,10 +3297,12 @@ function HallaniyatIslandCaseStudy() {
         <article>
           <span className={"mono"}>{"01"}</span>
           <div>
-            <h2>{"Project overview"}</h2>
+            <h2>{arabic ? "نظرة عامة على المشروع" : "Project overview"}</h2>
             <p>
               {
-                "Hallaniyat Island is a diving company in Oman offering sea experiences including diving, snorkeling and yacht activities. The project combines a public-facing website with an administrative dashboard to support activity enquiries and registration management."
+                arabic
+                  ? "جزيرة الحلانيات شركة غوص في عُمان تقدم تجارب بحرية تشمل الغوص والغطس السطحي والأنشطة بالقوارب. يجمع المشروع موقعًا عامًا بلوحة إدارة لدعم استفسارات الأنشطة وإدارة التسجيلات."
+                  : "Hallaniyat Island is a diving company in Oman offering sea experiences including diving, snorkeling and yacht activities. The project combines a public-facing website with an administrative dashboard to support activity enquiries and registration management."
               }
             </p>
           </div>
@@ -3248,10 +3310,12 @@ function HallaniyatIslandCaseStudy() {
         <article>
           <span className={"mono"}>{"02"}</span>
           <div>
-            <h2>{"The challenge"}</h2>
+            <h2>{arabic ? "التحدي" : "The challenge"}</h2>
             <p>
               {
-                "The business needed a clear way to present its experiences online and a more organized workflow for reviewing registrations and managing activity requests."
+                arabic
+                  ? "احتاجت الشركة إلى طريقة واضحة لعرض أنشطتها عبر الإنترنت وسير عمل أكثر تنظيمًا لمراجعة التسجيلات وإدارة طلبات الأنشطة."
+                  : "The business needed a clear way to present its experiences online and a more organized workflow for reviewing registrations and managing activity requests."
               }
             </p>
           </div>
@@ -3259,10 +3323,12 @@ function HallaniyatIslandCaseStudy() {
         <article>
           <span className={"mono"}>{"03"}</span>
           <div>
-            <h2>{"The solution"}</h2>
+            <h2>{arabic ? "الحل" : "The solution"}</h2>
             <p>
               {
-                "We built a responsive website for visitors and an admin dashboard for the team. The platform connects registration forms and operational records with a database and Google Sheets."
+                arabic
+                  ? "أنشأنا موقعًا متجاوبًا للزوار ولوحة إدارة للفريق. ويربط المنصة نماذج التسجيل والسجلات التشغيلية بقاعدة بيانات وGoogle Sheets."
+                  : "We built a responsive website for visitors and an admin dashboard for the team. The platform connects registration forms and operational records with a database and Google Sheets."
               }
             </p>
           </div>
@@ -3270,34 +3336,26 @@ function HallaniyatIslandCaseStudy() {
         <article>
           <span className={"mono"}>{"04"}</span>
           <div>
-            <h2>{"Key features"}</h2>
+            <h2>{arabic ? "الميزات الأساسية" : "Key features"}</h2>
             <ul>
-              <li>
-                {
-                  "Activity presentation for diving, snorkeling and yacht experiences."
-                }
-              </li>
-              <li>{"Online registration forms for visitors."}</li>
-              <li>
-                {"Admin dashboard for reviewing submitted registrations."}
-              </li>
-              <li>{"Accept and reject actions for registration requests."}</li>
-              <li>{"Printable registration form for operational use."}</li>
-              <li>
-                {
-                  "Database and Google Sheets integration for record management."
-                }
-              </li>
+              <li>{arabic ? "عرض أنشطة الغوص والغطس السطحي واليخوت." : "Activity presentation for diving, snorkeling and yacht experiences."}</li>
+              <li>{arabic ? "نماذج تسجيل إلكترونية للزوار." : "Online registration forms for visitors."}</li>
+              <li>{arabic ? "لوحة إدارة لمراجعة التسجيلات المرسلة." : "Admin dashboard for reviewing submitted registrations."}</li>
+              <li>{arabic ? "إجراءات قبول ورفض طلبات التسجيل." : "Accept and reject actions for registration requests."}</li>
+              <li>{arabic ? "نموذج تسجيل قابل للطباعة للاستخدام التشغيلي." : "Printable registration form for operational use."}</li>
+              <li>{arabic ? "تكامل قاعدة البيانات وGoogle Sheets لإدارة السجلات." : "Database and Google Sheets integration for record management."}</li>
             </ul>
           </div>
         </article>
         <article>
           <span className={"mono"}>{"05"}</span>
           <div>
-            <h2>{"Technology & implementation"}</h2>
+            <h2>{arabic ? "التقنية والتنفيذ" : "Technology & implementation"}</h2>
             <p>
               {
-                "The application uses React on the frontend, Node.js on the backend and Supabase for database services. Google Sheets is also integrated into the registration workflow."
+                arabic
+                  ? "يعتمد التطبيق على React في واجهة المستخدم وNode.js في الخادم وSupabase لخدمات قاعدة البيانات. كما يدمج Google Sheets في سير عمل التسجيل."
+                  : "The application uses React on the frontend, Node.js on the backend and Supabase for database services. Google Sheets is also integrated into the registration workflow."
               }
             </p>
           </div>
@@ -3305,46 +3363,51 @@ function HallaniyatIslandCaseStudy() {
         <article>
           <span className={"mono"}>{"06"}</span>
           <div>
-            <h2>{"Visual showcase"}</h2>
+            <h2>{arabic ? "عرض بصري" : "Visual showcase"}</h2>
             <p>
               {
-                "Selected views from the public website, activity presentation, visitor registration workflow and administrative dashboard."
+                arabic
+                  ? "نماذج مختارة من الموقع العام وعرض الأنشطة وسير عمل تسجيل الزوار ولوحة الإدارة."
+                  : "Selected views from the public website, activity presentation, visitor registration workflow and administrative dashboard."
               }
             </p>
           </div>
         </article>
 
         <CaseStudyGallery
+          localized={arabic}
           images={[
             {
               src: "/projects/hallaniyat-island/Activities.jpg",
-              alt: "Hallaniyat Island activities section",
+              alt: arabic ? "قسم أنشطة جزيرة الحلانيات" : "Hallaniyat Island activities section",
             },
             {
               src: "/projects/hallaniyat-island/adminDashboard.jpg",
-              alt: "Hallaniyat Island admin dashboard with personal information redacted",
+              alt: arabic ? "لوحة إدارة جزيرة الحلانيات مع إخفاء المعلومات الشخصية" : "Hallaniyat Island admin dashboard with personal information redacted",
             },
             {
               src: "/projects/hallaniyat-island/snorkelingform.jpg",
-              alt: "Hallaniyat Island snorkeling registration form",
+              alt: arabic ? "نموذج تسجيل الغطس السطحي في جزيرة الحلانيات" : "Hallaniyat Island snorkeling registration form",
             },
             {
               src: "/projects/hallaniyat-island/snorkellingmedicalQ.jpg",
-              alt: "Hallaniyat Island snorkeling medical questionnaire with personal information redacted",
+              alt: arabic ? "استبيان صحي للغطس السطحي في جزيرة الحلانيات مع إخفاء المعلومات الشخصية" : "Hallaniyat Island snorkeling medical questionnaire with personal information redacted",
             },
             {
               src: "/projects/hallaniyat-island/footer.jpg",
-              alt: "Hallaniyat Island website footer",
+              alt: arabic ? "تذييل موقع جزيرة الحلانيات" : "Hallaniyat Island website footer",
             },
           ]}
         />
         <article>
           <span className={"mono"}>{"07"}</span>
           <div>
-            <h2>{"Project outcome"}</h2>
+            <h2>{arabic ? "نتيجة المشروع" : "Project outcome"}</h2>
             <p>
               {
-                "The delivered platform gives the company a public website for its activities and a centralized interface for handling registration requests. No performance or business-impact metrics have been provided."
+                arabic
+                  ? "توفّر المنصة للشركة موقعًا عامًا لعرض أنشطتها وواجهة مركزية لمعالجة طلبات التسجيل. ولم تُرفق أي مؤشرات أداء أو أثر تجاري."
+                  : "The delivered platform gives the company a public website for its activities and a centralized interface for handling registration requests. No performance or business-impact metrics have been provided."
               }
             </p>
           </div>
@@ -3362,9 +3425,9 @@ function HallaniyatIslandCaseStudy() {
             target={"_blank"}
             rel={"noopener noreferrer"}
           >
-            {"Visit live website ↗"}
+            {arabic ? "زيارة الموقع المباشر ↗" : "Visit live website ↗"}
           </a>
-          <Link to={"/projects"}>{"Back to projects"}</Link>
+          <Link to={prefix + "/projects"}>{arabic ? "العودة إلى المشاريع" : "Back to projects"}</Link>
         </div>
       </section>
     </>
@@ -3376,26 +3439,31 @@ const weddingDesktopScreens = [
     src: "/projects/Wedding-Invitation/countdaown_lap.jpeg",
     alt: "Desktop wedding invitation countdown section",
     label: "Countdown",
+    arabicLabel: "العدّاد",
   },
   {
     src: "/projects/Wedding-Invitation/location_lap.jpeg",
     alt: "Desktop wedding venue and map section",
     label: "Venue",
+    arabicLabel: "المكان",
   },
   {
     src: "/projects/Wedding-Invitation/theday_lap.jpeg",
     alt: "Desktop wedding day event schedule",
     label: "Order of events",
+    arabicLabel: "ترتيب الفعاليات",
   },
   {
     src: "/projects/Wedding-Invitation/gallery_lap.jpeg",
     alt: "Desktop wedding photo gallery section",
     label: "Photo gallery",
+    arabicLabel: "معرض الصور",
   },
   {
     src: "/projects/Wedding-Invitation/footer_lap.jpeg",
     alt: "Desktop RSVP prompt and wedding invitation footer",
     label: "RSVP and footer",
+    arabicLabel: "تأكيد الحضور والتذييل",
   },
 ];
 
@@ -3404,31 +3472,37 @@ const weddingMobileScreens = [
     src: "/projects/Wedding-Invitation/1.jpeg",
     alt: "Mobile wedding invitation opening screen",
     label: "Invitation",
+    arabicLabel: "الدعوة",
   },
   {
     src: "/projects/Wedding-Invitation/2.jpeg",
     alt: "Mobile wedding countdown screen",
     label: "Countdown",
+    arabicLabel: "العدّاد",
   },
   {
     src: "/projects/Wedding-Invitation/3.jpeg",
     alt: "Mobile wedding venue and location screen",
     label: "Venue",
+    arabicLabel: "المكان",
   },
   {
     src: "/projects/Wedding-Invitation/4.jpeg",
     alt: "Mobile wedding event schedule screen",
     label: "Order of events",
+    arabicLabel: "ترتيب الفعاليات",
   },
   {
     src: "/projects/Wedding-Invitation/5.jpeg",
     alt: "Mobile wedding photo gallery screen",
     label: "Photo gallery",
+    arabicLabel: "معرض الصور",
   },
   {
     src: "/projects/Wedding-Invitation/6.jpeg",
     alt: "Mobile wedding RSVP screen",
     label: "RSVP",
+    arabicLabel: "تأكيد الحضور",
   },
 ];
 
@@ -3438,6 +3512,7 @@ const weddingHeroImage = {
 };
 
 function WeddingInvitationShowcase() {
+  const arabic = useLocale() === "ar";
   const weddingDesktopGallery = [
     {
       src: "/projects/Wedding-Invitation/home_lap.jpeg",
@@ -3449,32 +3524,33 @@ function WeddingInvitationShowcase() {
   return (
     <div className={"wedding-showcase"}>
       <CaseStudyGallery
+        localized={arabic}
         images={weddingDesktopGallery}
         renderImages={(openImage) => (
           <>
             <figure className={"wedding-desktop-feature"}>
               <div className={"wedding-screen-frame"}>
-                <button type={"button"} className={"wedding-zoom-trigger"} onClick={() => openImage(0)} aria-label={"Open image 1: " + weddingDesktopGallery[0].alt}>
+                <button type={"button"} className={"wedding-zoom-trigger"} onClick={() => openImage(0)} aria-label={arabic ? "فتح صورة الدعوة الرئيسية" : "Open image 1: " + weddingDesktopGallery[0].alt}>
                   <img src={weddingDesktopGallery[0].src} alt={weddingDesktopGallery[0].alt} loading={"lazy"} />
                 </button>
               </div>
               <figcaption>
-                <span>{"01 / DESKTOP"}</span>
-                <span>{"Invitation landing view"}</span>
+                <span>{"01 / "}{arabic ? "سطح المكتب" : "DESKTOP"}</span>
+                <span>{arabic ? "واجهة الدعوة الرئيسية" : "Invitation landing view"}</span>
               </figcaption>
             </figure>
 
-            <div className={"wedding-desktop-grid"} aria-label={"More desktop screens"}>
+            <div className={"wedding-desktop-grid"} aria-label={arabic ? "المزيد من شاشات سطح المكتب" : "More desktop screens"}>
               {weddingDesktopScreens.map((screen, index) => (
                 <figure className={"wedding-desktop-card"} key={screen.src}>
                   <div className={"wedding-screen-frame"}>
-                    <button type={"button"} className={"wedding-zoom-trigger"} onClick={() => openImage(index + 1)} aria-label={"Open image " + (index + 2) + ": " + screen.alt}>
+                    <button type={"button"} className={"wedding-zoom-trigger"} onClick={() => openImage(index + 1)} aria-label={arabic ? `فتح الصورة رقم ${index + 2}: ${screen.arabicLabel}` : "Open image " + (index + 2) + ": " + screen.alt}>
                       <img src={screen.src} alt={screen.alt} loading={"lazy"} />
                     </button>
                   </div>
                   <figcaption>
                     <span>{String(index + 2).padStart(2, "0")} / DESKTOP</span>
-                    <span>{screen.label}</span>
+                    <span>{arabic ? screen.arabicLabel : screen.label}</span>
                   </figcaption>
                 </figure>
               ))}
@@ -3484,21 +3560,21 @@ function WeddingInvitationShowcase() {
       />
 
       <div className={"wedding-mobile-heading"}>
-        <span className={"mono"}>{"MOBILE VIEWS"}</span>
-        <p>{"The same invitation, arranged for a narrow screen."}</p>
+        <span className={"mono"}>{arabic ? "عرض الجوال" : "MOBILE VIEWS"}</span>
+        <p>{arabic ? "نفس الدعوة بتنسيق مناسب للشاشات الضيقة." : "The same invitation, arranged for a narrow screen."}</p>
       </div>
-      <CaseStudyGallery images={weddingMobileScreens} renderImages={(openImage) => (
-        <div className={"wedding-mobile-grid"} aria-label={"Mobile screen captures"}>
+      <CaseStudyGallery localized={arabic} images={weddingMobileScreens} renderImages={(openImage) => (
+        <div className={"wedding-mobile-grid"} aria-label={arabic ? "لقطات شاشة الجوال" : "Mobile screen captures"}>
           {weddingMobileScreens.map((screen, index) => (
             <figure className={"wedding-phone-card"} key={screen.src}>
               <div className={"wedding-phone-frame"}>
-                <button type={"button"} className={"wedding-zoom-trigger"} onClick={() => openImage(index)} aria-label={"Open image " + (index + 1) + ": " + screen.alt}>
+                <button type={"button"} className={"wedding-zoom-trigger"} onClick={() => openImage(index)} aria-label={arabic ? `فتح الصورة رقم ${index + 1}: ${screen.arabicLabel}` : "Open image " + (index + 1) + ": " + screen.alt}>
                   <img src={screen.src} alt={screen.alt} loading={"lazy"} />
                 </button>
               </div>
               <figcaption>
                 <span>{String(index + 1).padStart(2, "0")}</span>
-                <span>{screen.label}</span>
+                <span>{arabic ? screen.arabicLabel : screen.label}</span>
               </figcaption>
             </figure>
           ))}
@@ -3508,7 +3584,10 @@ function WeddingInvitationShowcase() {
   );
 }
 
-function WeddingInvitationCaseStudy() {
+function WeddingInvitationCaseStudy({ localized = false }: { localized?: boolean } = {}) {
+  const locale = useLocale();
+  const arabic = localized && locale === "ar";
+  const prefix = arabic ? "/ar" : "";
   return (
     <>
       <motion.section
@@ -3518,34 +3597,36 @@ function WeddingInvitationCaseStudy() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.55, ease: "easeOut" }}
       >
-        <Link className={"crumb"} to={"/projects"}>
-          {"Home / Projects / Wedding Invitation"}
+        <Link className={"crumb"} to={`${prefix}/projects`}>
+          {arabic ? "الرئيسية / المشاريع / دعوة زفاف" : "Home / Projects / Wedding Invitation"}
         </Link>
         <div className={"eyebrow"}>
           <span className={"mini-line"}></span>
-          {"WEDDING WEBSITE / CONCEPT PROJECT"}
+          {arabic ? "موقع زفاف / مشروع مفاهيمي" : "WEDDING WEBSITE / CONCEPT PROJECT"}
         </div>
         <h1>
-          {"Wedding Invitation Website"}
+          {arabic ? "موقع دعوة زفاف" : "Wedding Invitation Website"}
           <span className={"lime-dot"}>{"."}</span>
         </h1>
         <p>
           {
-            "A digital invitation concept for Sarah and James, bringing their wedding details into one editorial, scrollable experience."
+            arabic
+              ? "مفهوم دعوة رقمية لسارة وجيمس يجمع تفاصيل حفل الزفاف في تجربة تحريرية قابلة للتمرير."
+              : "A digital invitation concept for Sarah and James, bringing their wedding details into one editorial, scrollable experience."
           }
         </p>
       </motion.section>
 
       <section className={"section wrap case-study wedding-case-study"}>
         <div className={"case-meta"}>
-          <span>{"Project type: Concept project"}</span>
-          <span>{"Category: Wedding invitation website"}</span>
-          <span>{"Format: Responsive single-page site"}</span>
+          <span>{arabic ? "نوع المشروع: مشروع مفاهيمي" : "Project type: Concept project"}</span>
+          <span>{arabic ? "الفئة: موقع دعوة زفاف" : "Category: Wedding invitation website"}</span>
+          <span>{arabic ? "الصيغة: موقع متجاوب بصفحة واحدة" : "Format: Responsive single-page site"}</span>
         </div>
 
-        <CaseStudyGallery images={[weddingHeroImage]} renderImages={(openImage) => (
+        <CaseStudyGallery localized={arabic} images={[weddingHeroImage]} renderImages={(openImage) => (
           <figure className={"wedding-case-hero"}>
-            <button type={"button"} className={"wedding-zoom-trigger"} onClick={() => openImage(0)} aria-label={"Open image 1: " + weddingHeroImage.alt}>
+            <button type={"button"} className={"wedding-zoom-trigger"} onClick={() => openImage(0)} aria-label={arabic ? "فتح صورة دعوة الزفاف الرئيسية" : "Open image 1: " + weddingHeroImage.alt}>
               <img src={weddingHeroImage.src} alt={weddingHeroImage.alt} fetchPriority={"high"} />
             </button>
           </figure>
@@ -3554,10 +3635,12 @@ function WeddingInvitationCaseStudy() {
         <article>
           <span className={"mono"}>{"01"}</span>
           <div>
-            <h2>{"Project overview"}</h2>
+            <h2>{arabic ? "نظرة عامة على المشروع" : "Project overview"}</h2>
             <p>
               {
-                "The one-page concept introduces Sarah and James, then guides guests through the countdown, venue, event schedule, photo gallery and RSVP prompt."
+                arabic
+                  ? "يقدم هذا المفهوم السردي سارة وجيمس، ثم يرشد الضيوف عبر العدّاد والمكان وبرنامج الحفل والمعرض وخيار تأكيد الحضور."
+                  : "The one-page concept introduces Sarah and James, then guides guests through the countdown, venue, event schedule, photo gallery and RSVP prompt."
               }
             </p>
           </div>
@@ -3565,15 +3648,19 @@ function WeddingInvitationCaseStudy() {
         <article>
           <span className={"mono"}>{"02"}</span>
           <div>
-            <h2>{"Goals and design direction"}</h2>
+            <h2>{arabic ? "الأهداف واتجاه التصميم" : "Goals and design direction"}</h2>
             <p>
               {
-                "The page uses a warm ivory canvas, deep brown panels and muted gold details. Cormorant Garamond provides the expressive serif typography, balanced by Jost for supporting text and navigation."
+                arabic
+                  ? "تعتمد الصفحة لوحة عاجية دافئة ومناطق عميقة البني وتفاصيل ذهبية هادئة. ويمنح Cormorant Garamond النصوص الطابع التحريري، مع Jost للنصوص المساندة والتنقل."
+                  : "The page uses a warm ivory canvas, deep brown panels and muted gold details. Cormorant Garamond provides the expressive serif typography, balanced by Jost for supporting text and navigation."
               }
             </p>
             <p>
               {
-                "Its single-page structure keeps practical details close to the invitation while the anchor navigation offers direct access to the main sections."
+                arabic
+                  ? "يحافظ الهيكل أحادي الصفحة على التفاصيل العملية بالقرب من الدعوة، بينما يوفر التنقل الداخلي وصولًا مباشرًا إلى الأقسام الرئيسية."
+                  : "Its single-page structure keeps practical details close to the invitation while the anchor navigation offers direct access to the main sections."
               }
             </p>
           </div>
@@ -3581,16 +3668,18 @@ function WeddingInvitationCaseStudy() {
         <article>
           <span className={"mono"}>{"03"}</span>
           <div>
-            <h2>{"Features in the implementation"}</h2>
+            <h2>{arabic ? "الميزات في التنفيذ" : "Features in the implementation"}</h2>
             <ul>
-              <li>{"Section navigation for the date, venue, schedule, gallery and RSVP."}</li>
-              <li>{"A live countdown display for the wedding date."}</li>
-              <li>{"Venue details with an embedded Google Maps view."}</li>
-              <li>{"An event timeline and seven-image photo gallery."}</li>
-              <li>{"Scroll-reveal transitions and a background music control."}</li>
+              <li>{arabic ? "تنقل داخلي للتاريخ والمكان والبرنامج والمعرض وتأكيد الحضور." : "Section navigation for the date, venue, schedule, gallery and RSVP."}</li>
+              <li>{arabic ? "عدّاد مباشر لتاريخ الزفاف." : "A live countdown display for the wedding date."}</li>
+              <li>{arabic ? "تفاصيل المكان مع عرض مضمّن لـGoogle Maps." : "Venue details with an embedded Google Maps view."}</li>
+              <li>{arabic ? "جدول للحفل ومعرض يضم سبع صور." : "An event timeline and seven-image photo gallery."}</li>
+              <li>{arabic ? "انتقالات ظهور عند التمرير وتحكم بالموسيقى الخلفية." : "Scroll-reveal transitions and a background music control."}</li>
               <li>
                 {
-                  "An RSVP button configured to open WhatsApp; its current link contains a placeholder phone number."
+                  arabic
+                    ? "زر تأكيد حضور مهيأ لفتح WhatsApp؛ ورابطه الحالي يحتوي رقم هاتف مؤقتًا."
+                    : "An RSVP button configured to open WhatsApp; its current link contains a placeholder phone number."
                 }
               </li>
             </ul>
@@ -3599,10 +3688,12 @@ function WeddingInvitationCaseStudy() {
         <article>
           <span className={"mono"}>{"04"}</span>
           <div>
-            <h2>{"Technology and implementation"}</h2>
+            <h2>{arabic ? "التقنية والتنفيذ" : "Technology and implementation"}</h2>
             <p>
               {
-                "The public repository contains a standalone HTML page with embedded CSS and JavaScript, plus local image and audio assets. Cormorant Garamond and Jost are loaded from Google Fonts; the venue uses a Google Maps embed."
+                arabic
+                  ? "يتضمن المستودع العام صفحة HTML مستقلة مع CSS وJavaScript مضمنة وملفات صور وصوت محلية. وتُحمّل خطوط Cormorant Garamond وJost من Google Fonts، ويستخدم المكان تضمينًا من Google Maps."
+                  : "The public repository contains a standalone HTML page with embedded CSS and JavaScript, plus local image and audio assets. Cormorant Garamond and Jost are loaded from Google Fonts; the venue uses a Google Maps embed."
               }
             </p>
           </div>
@@ -3610,10 +3701,12 @@ function WeddingInvitationCaseStudy() {
         <article>
           <span className={"mono"}>{"05"}</span>
           <div>
-            <h2>{"Desktop and mobile showcase"}</h2>
+            <h2>{arabic ? "عرض سطح المكتب والجوال" : "Desktop and mobile showcase"}</h2>
             <p>
               {
-                "The desktop captures show the wide page composition. Portrait captures below follow the same sections in their mobile layout."
+                arabic
+                  ? "تظهر لقطات سطح المكتب تكوين الصفحة العريض، وتتابع اللقطات الرأسية أدناه الأقسام نفسها في تصميم الجوال."
+                  : "The desktop captures show the wide page composition. Portrait captures below follow the same sections in their mobile layout."
               }
             </p>
           </div>
@@ -3624,10 +3717,12 @@ function WeddingInvitationCaseStudy() {
         <article>
           <span className={"mono"}>{"06"}</span>
           <div>
-            <h2>{"Concept details"}</h2>
+            <h2>{arabic ? "تفاصيل المفهوم" : "Concept details"}</h2>
             <p>
               {
-                "The invitation content is illustrative. Its displayed wedding date is September 14, 2026, and the RSVP link currently uses an all-zero WhatsApp number, so the demo should not be used to submit a real RSVP."
+                arabic
+                  ? "محتوى الدعوة توضيحي. ويعرض تاريخ الزفاف 14 سبتمبر 2026، ويستخدم رابط تأكيد الحضور رقم WhatsApp مؤلفًا من أصفار، لذلك لا ينبغي استخدام النموذج لإرسال تأكيد حقيقي."
+                  : "The invitation content is illustrative. Its displayed wedding date is September 14, 2026, and the RSVP link currently uses an all-zero WhatsApp number, so the demo should not be used to submit a real RSVP."
               }
             </p>
           </div>
@@ -3639,12 +3734,12 @@ function WeddingInvitationCaseStudy() {
             target={"_blank"}
             rel={"noopener noreferrer"}
           >
-            {"View live demo ↗"}
+            {arabic ? "عرض النموذج المباشر ↗" : "View live demo ↗"}
           </a>
-          <Link to={"/projects"}>{"Back to projects"}</Link>
+          <Link to={prefix + "/projects"}>{arabic ? "العودة إلى المشاريع" : "Back to projects"}</Link>
         </div>
       </section>
-      <Section17 />
+      <Section17 localized={localized} />
     </>
   );
 }
@@ -3654,7 +3749,10 @@ const employeesDashboardImage = {
   alt: "Employees Report workforce and HR analytics dashboard",
 };
 
-function EmployeesDashboardCaseStudy() {
+function EmployeesDashboardCaseStudy({ localized = false }: { localized?: boolean } = {}) {
+  const locale = useLocale();
+  const arabic = localized && locale === "ar";
+  const prefix = arabic ? "/ar" : "";
   return (
     <>
       <motion.section
@@ -3664,32 +3762,35 @@ function EmployeesDashboardCaseStudy() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.55, ease: "easeOut" }}
       >
-        <Link className={"crumb"} to={"/projects"}>
-          {"Home / Projects / Employees Dashboard"}
+        <Link className={"crumb"} to={`${prefix}/projects`}>
+          {arabic ? "الرئيسية / المشاريع / لوحة بيانات الموظفين" : "Home / Projects / Employees Dashboard"}
         </Link>
         <div className={"eyebrow"}>
           <span className={"mini-line"}></span>
-          {"DATA ANALYTICS & BI / CONCEPT PROJECT"}
+          {arabic ? "تحليلات البيانات وذكاء الأعمال / مشروع مفاهيمي" : "DATA ANALYTICS & BI / CONCEPT PROJECT"}
         </div>
         <h1>
-          {"Employees Report — Workforce & HR Analytics Dashboard"}
+          {arabic ? "Employees Report — لوحة تحليلات القوى العاملة والموارد البشرية" : "Employees Report — Workforce & HR Analytics Dashboard"}
           <span className={"lime-dot"}>{"."}</span>
         </h1>
         <p>
           {
-            "A workforce analytics concept for exploring employee distribution, operational centers, departments and hiring trends."
+            arabic
+              ? "مفهوم تحليلي للقوى العاملة لاستعراض توزيع الموظفين والمراكز التشغيلية والإدارات واتجاهات التوظيف."
+              : "A workforce analytics concept for exploring employee distribution, operational centers, departments and hiring trends."
           }
         </p>
       </motion.section>
 
       <section className={"section wrap case-study dashboard-case-study"}>
         <div className={"case-meta"}>
-          <span>{"Project type: Concept project"}</span>
-          <span>{"Category: Data Analytics & BI"}</span>
-          <span>{"Coverage: Five centers and five territories"}</span>
+          <span>{arabic ? "نوع المشروع: مشروع مفاهيمي" : "Project type: Concept project"}</span>
+          <span>{arabic ? "الفئة: تحليلات البيانات وذكاء الأعمال" : "Category: Data Analytics & BI"}</span>
+          <span>{arabic ? "التغطية: خمسة مراكز وخمس مناطق" : "Coverage: Five centers and five territories"}</span>
         </div>
 
         <CaseStudyGallery
+          localized={arabic}
           images={[employeesDashboardImage]}
           renderImages={(openImage) => (
             <figure className={"dashboard-case-hero"}>
@@ -3697,11 +3798,11 @@ function EmployeesDashboardCaseStudy() {
                 type={"button"}
                 className={"dashboard-image-trigger"}
                 onClick={() => openImage(0)}
-                aria-label={"Open dashboard image: " + employeesDashboardImage.alt}
+                aria-label={arabic ? "فتح صورة لوحة معلومات الموظفين" : "Open dashboard image: " + employeesDashboardImage.alt}
               >
                 <img
                   src={employeesDashboardImage.src}
-                  alt={employeesDashboardImage.alt}
+                  alt={arabic ? "لوحة معلومات الموظفين وتحليلات القوى العاملة في Employees Report" : employeesDashboardImage.alt}
                   fetchPriority={"high"}
                 />
               </button>
@@ -3712,15 +3813,19 @@ function EmployeesDashboardCaseStudy() {
         <article>
           <span className={"mono"}>{"01"}</span>
           <div>
-            <h2>{"Project overview"}</h2>
+            <h2>{arabic ? "نظرة عامة على المشروع" : "Project overview"}</h2>
             <p>
               {
-                "The Employees Report brings workforce indicators into one dashboard view for HR teams, managers and decision-makers. The supplied concept displays 689 employees, $1.4M in monthly salary, 9,441 overtime hours, 523 unpaid leaves and an average job rating of 3.59 out of 5."
+                arabic
+                  ? "يجمع Employees Report مؤشرات القوى العاملة في عرض لوحة معلومات واحد لفرق الموارد البشرية والمديرين وصناع القرار. يعرض المفهوم المتاح 689 موظفًا، ورواتب شهرية بقيمة $1.4M، و9,441 ساعة إضافية، و523 إجازة غير مدفوعة، وتقييم وظيفة متوسط قدره 3.59 من 5."
+                  : "The Employees Report brings workforce indicators into one dashboard view for HR teams, managers and decision-makers. The supplied concept displays 689 employees, $1.4M in monthly salary, 9,441 overtime hours, 523 unpaid leaves and an average job rating of 3.59 out of 5."
               }
             </p>
             <p>
               {
-                "Its coverage includes the East, Main, North, South and West centers, alongside Egypt, Lebanon, Saudi Arabia, Syria and the United Arab Emirates."
+                arabic
+                  ? "تشمل التغطية مراكز East وMain وNorth وSouth وWest، إلى جانب مصر ولبنان والسعودية وسوريا والإمارات العربية المتحدة."
+                  : "Its coverage includes the East, Main, North, South and West centers, alongside Egypt, Lebanon, Saudi Arabia, Syria and the United Arab Emirates."
               }
             </p>
           </div>
@@ -3728,10 +3833,12 @@ function EmployeesDashboardCaseStudy() {
         <article>
           <span className={"mono"}>{"02"}</span>
           <div>
-            <h2>{"The challenge"}</h2>
+            <h2>{arabic ? "التحدي" : "The challenge"}</h2>
             <p>
               {
-                "This concept addresses common reporting-design concerns: crowded KPI hierarchy, filters that compete for attention, and workforce differences that can be difficult to compare at a glance. These are design goals for the dashboard, not verified issues from a real client engagement."
+                arabic
+                  ? "يعالج هذا المفهوم تحديات شائعة في تصميم التقارير: كثرة مؤشرات KPI وتنافس عناصر التصفية على الانتباه وصعوبة مقارنة اختلافات القوى العاملة بلمحة واحدة. هذه أهداف تصميم للمفهوم، وليست مشكلات موثقة من مشروع عميل حقيقي."
+                  : "This concept addresses common reporting-design concerns: crowded KPI hierarchy, filters that compete for attention, and workforce differences that can be difficult to compare at a glance. These are design goals for the dashboard, not verified issues from a real client engagement."
               }
             </p>
           </div>
@@ -3739,10 +3846,12 @@ function EmployeesDashboardCaseStudy() {
         <article>
           <span className={"mono"}>{"03"}</span>
           <div>
-            <h2>{"The solution"}</h2>
+            <h2>{arabic ? "الحل" : "The solution"}</h2>
             <p>
               {
-                "A compact KPI row leads into a coordinated set of employee-by-center, department, regional and gender views, with hiring history alongside them. Center and employee-related filters are grouped in a left-side panel to keep the main charts in view."
+                arabic
+                  ? "يبدأ العرض بصف موجز لمؤشرات KPI، تليه مجموعة متناسقة من العروض بحسب مركز الموظف والقسم والمنطقة والجنس، إلى جانب سجل التوظيف. وتُجمع عوامل تصفية المراكز والموظفين في لوحة جانبية على اليسار لإبقاء الرسوم الرئيسية ضمن مجال الرؤية."
+                  : "A compact KPI row leads into a coordinated set of employee-by-center, department, regional and gender views, with hiring history alongside them. Center and employee-related filters are grouped in a left-side panel to keep the main charts in view."
               }
             </p>
           </div>
@@ -3750,24 +3859,26 @@ function EmployeesDashboardCaseStudy() {
         <article>
           <span className={"mono"}>{"04"}</span>
           <div>
-            <h2>{"Key features"}</h2>
+            <h2>{arabic ? "الميزات الأساسية" : "Key features"}</h2>
             <ul>
-              <li>{"Executive workforce KPIs for employees, salary, overtime, leave and job rating."}</li>
-              <li>{"Operational-center selection for East, Main, North, South and West."}</li>
-              <li>{"Departmental workforce distribution, including Manufacturing (140), Quality Control (89) and Account Management (84)."}</li>
-              <li>{"Historical hiring trend from 2016 to 2020, with a visible peak of 248 in 2019."}</li>
-              <li>{"Gender and geographic workforce distribution views."}</li>
-              <li>{"Department, gender, name and country filter controls."}</li>
+              <li>{arabic ? "مؤشرات KPI تنفيذية للموظفين والرواتب والإضافي والإجازات وتقييم الوظيفة." : "Executive workforce KPIs for employees, salary, overtime, leave and job rating."}</li>
+              <li>{arabic ? "اختيار المراكز التشغيلية East وMain وNorth وSouth وWest." : "Operational-center selection for East, Main, North, South and West."}</li>
+              <li>{arabic ? "توزيع القوى العاملة حسب الأقسام، بما فيها Manufacturing (140)، وQuality Control (89)، وAccount Management (84)." : "Departmental workforce distribution, including Manufacturing (140), Quality Control (89) and Account Management (84)."}</li>
+              <li>{arabic ? "اتجاه توظيف تاريخي من 2016 إلى 2020، بذروة ظاهرة بلغت 248 في 2019." : "Historical hiring trend from 2016 to 2020, with a visible peak of 248 in 2019."}</li>
+              <li>{arabic ? "عروض لتوزيع القوى العاملة حسب الجنس والجغرافيا." : "Gender and geographic workforce distribution views."}</li>
+              <li>{arabic ? "عناصر تصفية حسب القسم والجنس والاسم والدولة." : "Department, gender, name and country filter controls."}</li>
             </ul>
           </div>
         </article>
         <article>
           <span className={"mono"}>{"05"}</span>
           <div>
-            <h2>{"Technology and implementation"}</h2>
+            <h2>{arabic ? "التقنية والتنفيذ" : "Technology and implementation"}</h2>
             <p>
               {
-                "The supplied material contains a dashboard screenshot but no implementation source or project documentation. The technology stack and data connections cannot be verified from the available asset."
+                arabic
+                  ? "تحتوي المادة المتاحة على لقطة لوحة معلومات فقط، ولا يوجد مصدر تنفيذ أو توثيق للمشروع. لذلك لا يمكن التحقق من مجموعة التقنيات أو اتصالات البيانات من الأصل المتاح."
+                  : "The supplied material contains a dashboard screenshot but no implementation source or project documentation. The technology stack and data connections cannot be verified from the available asset."
               }
             </p>
           </div>
@@ -3775,20 +3886,22 @@ function EmployeesDashboardCaseStudy() {
         <article>
           <span className={"mono"}>{"06"}</span>
           <div>
-            <h2>{"Concept outcome"}</h2>
+            <h2>{arabic ? "نتيجة المفهوم" : "Concept outcome"}</h2>
             <p>
               {
-                "The concept demonstrates how workforce KPIs, filter controls and department, location and time-based views can be organized on one reporting canvas. The displayed figures are part of the supplied concept image and do not represent verified live company data or measured business results."
+                arabic
+                  ? "يوضح المفهوم كيفية تنظيم مؤشرات القوى العاملة وعناصر التصفية وعروض الأقسام والمواقع والفترات الزمنية في لوحة تقرير واحدة. الأرقام المعروضة جزء من صورة المفهوم ولا تمثل بيانات شركة حية موثقة أو نتائج أعمال مقاسة."
+                  : "The concept demonstrates how workforce KPIs, filter controls and department, location and time-based views can be organized on one reporting canvas. The displayed figures are part of the supplied concept image and do not represent verified live company data or measured business results."
               }
             </p>
           </div>
         </article>
 
         <div className={"dashboard-case-links"}>
-          <Link to={"/projects"}>{"Back to projects"}</Link>
+          <Link to={prefix + "/projects"}>{arabic ? "العودة إلى المشاريع" : "Back to projects"}</Link>
         </div>
       </section>
-      <Section17 />
+      <Section17 localized={localized} />
     </>
   );
 }
@@ -3798,7 +3911,10 @@ const financialDashboardImage = {
   alt: "Financials Dashboard executive revenue and profitability analytics dashboard",
 };
 
-function FinancialDashboardCaseStudy() {
+function FinancialDashboardCaseStudy({ localized = false }: { localized?: boolean } = {}) {
+  const locale = useLocale();
+  const arabic = localized && locale === "ar";
+  const prefix = arabic ? "/ar" : "";
   return (
     <>
       <motion.section
@@ -3808,32 +3924,35 @@ function FinancialDashboardCaseStudy() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.55, ease: "easeOut" }}
       >
-        <Link className={"crumb"} to={"/projects"}>
-          {"Home / Projects / Financial Dashboard"}
+        <Link className={"crumb"} to={`${prefix}/projects`}>
+          {arabic ? "الرئيسية / المشاريع / لوحة البيانات المالية" : "Home / Projects / Financial Dashboard"}
         </Link>
         <div className={"eyebrow"}>
           <span className={"mini-line"}></span>
-          {"DATA ANALYTICS & BI / CONCEPT PROJECT"}
+          {arabic ? "تحليلات البيانات وذكاء الأعمال / مشروع مفاهيمي" : "DATA ANALYTICS & BI / CONCEPT PROJECT"}
         </div>
         <h1>
-          {"Financials Dashboard — Executive Revenue & Profitability Analytics"}
+          {arabic ? "لوحة البيانات المالية — تحليلات الإيرادات والربحية التنفيذية" : "Financials Dashboard — Executive Revenue & Profitability Analytics"}
           <span className={"lime-dot"}>{"."}</span>
         </h1>
         <p>
           {
-            "An executive-oriented financial analytics concept for exploring sales, profitability, discounts, product performance and customer segments."
+            arabic
+              ? "مفهوم تحليلي مالي تنفيذي لاستعراض المبيعات والربحية والخصومات وأداء المنتجات وشرائح العملاء."
+              : "An executive-oriented financial analytics concept for exploring sales, profitability, discounts, product performance and customer segments."
           }
         </p>
       </motion.section>
 
       <section className={"section wrap case-study dashboard-case-study"}>
         <div className={"case-meta"}>
-          <span>{"Project type: Concept project"}</span>
-          <span>{"Category: Data Analytics & BI"}</span>
-          <span>{"Reporting period: FY 2013–2014"}</span>
+          <span>{arabic ? "نوع المشروع: مشروع مفاهيمي" : "Project type: Concept project"}</span>
+          <span>{arabic ? "الفئة: تحليلات البيانات وذكاء الأعمال" : "Category: Data Analytics & BI"}</span>
+          <span>{arabic ? "فترة التقرير: FY 2013–2014" : "Reporting period: FY 2013–2014"}</span>
         </div>
 
         <CaseStudyGallery
+          localized={arabic}
           images={[financialDashboardImage]}
           renderImages={(openImage) => (
             <figure className={"dashboard-case-hero"}>
@@ -3841,11 +3960,11 @@ function FinancialDashboardCaseStudy() {
                 type={"button"}
                 className={"dashboard-image-trigger"}
                 onClick={() => openImage(0)}
-                aria-label={"Open dashboard image: " + financialDashboardImage.alt}
+                aria-label={arabic ? "فتح صورة لوحة البيانات المالية" : "Open dashboard image: " + financialDashboardImage.alt}
               >
                 <img
                   src={financialDashboardImage.src}
-                  alt={financialDashboardImage.alt}
+                  alt={arabic ? "لوحة Financials Dashboard لتحليلات الإيرادات والربحية التنفيذية" : financialDashboardImage.alt}
                   fetchPriority={"high"}
                 />
               </button>
@@ -3856,15 +3975,19 @@ function FinancialDashboardCaseStudy() {
         <article>
           <span className={"mono"}>{"01"}</span>
           <div>
-            <h2>{"Project overview"}</h2>
+            <h2>{arabic ? "نظرة عامة على المشروع" : "Project overview"}</h2>
             <p>
               {
-                "The Financials Dashboard brings headline sales, profit, units and discount indicators into an executive reporting view. The supplied screenshot displays $113.5M in sales, $16.2M in profit, 1.1M units sold and $13.3K in average discounts for FY 2013–2014."
+                arabic
+                  ? "تجمع لوحة Financials Dashboard مؤشرات المبيعات والأرباح والوحدات والخصومات في عرض تقرير تنفيذي. تعرض لقطة الشاشة المتاحة مبيعات بقيمة $113.5M، وأرباحًا بقيمة $16.2M، ووحدات مباعة 1.1M، ومتوسط قيمة الخصومات $13.3K للفترة FY 2013–2014."
+                  : "The Financials Dashboard brings headline sales, profit, units and discount indicators into an executive reporting view. The supplied screenshot displays $113.5M in sales, $16.2M in profit, 1.1M units sold and $13.3K in average discounts for FY 2013–2014."
               }
             </p>
             <p>
               {
-                "Its country controls cover Canada, France, Germany, Mexico and the United States."
+                arabic
+                  ? "تشمل عناصر تحكم الدول كندا وفرنسا وألمانيا والمكسيك والولايات المتحدة."
+                  : "Its country controls cover Canada, France, Germany, Mexico and the United States."
               }
             </p>
           </div>
@@ -3872,10 +3995,12 @@ function FinancialDashboardCaseStudy() {
         <article>
           <span className={"mono"}>{"02"}</span>
           <div>
-            <h2>{"The challenge"}</h2>
+            <h2>{arabic ? "التحدي" : "The challenge"}</h2>
             <p>
               {
-                "This concept explores a common financial-reporting design challenge: making sales, profit and discounts easy to distinguish while keeping product, country and customer-segment comparisons readable. These are presentation goals, not verified issues experienced by a real company."
+                arabic
+                  ? "يتناول هذا المفهوم تحديًا شائعًا في تصميم التقارير المالية: إبراز المبيعات والأرباح والخصومات بوضوح مع الحفاظ على قابلية قراءة مقارنات المنتجات والدول وشرائح العملاء. هذه أهداف عرض، وليست مشكلات موثقة لدى شركة حقيقية."
+                  : "This concept explores a common financial-reporting design challenge: making sales, profit and discounts easy to distinguish while keeping product, country and customer-segment comparisons readable. These are presentation goals, not verified issues experienced by a real company."
               }
             </p>
           </div>
@@ -3883,15 +4008,19 @@ function FinancialDashboardCaseStudy() {
         <article>
           <span className={"mono"}>{"03"}</span>
           <div>
-            <h2>{"The solution"}</h2>
+            <h2>{arabic ? "الحل" : "The solution"}</h2>
             <p>
               {
-                "A dark dashboard canvas groups four headline KPIs above the analytical views. Blue sales marks, green profit marks and amber discount accents separate the measures, while the country controls sit in a dedicated top row."
+                arabic
+                  ? "تجمع لوحة معلومات داكنة أربعة مؤشرات رئيسية فوق عروض التحليل. تفصل علامات المبيعات الزرقاء وأرباح خضراء وخصومات كهرمانية المقاييس، بينما تظهر عناصر التحكم بالدول في صف علوي مخصص."
+                  : "A dark dashboard canvas groups four headline KPIs above the analytical views. Blue sales marks, green profit marks and amber discount accents separate the measures, while the country controls sit in a dedicated top row."
               }
             </p>
             <p>
               {
-                "The lower charts place country sales, annual sales and profit, and product-by-segment comparisons alongside the discount-band and product-ranking views."
+                arabic
+                  ? "تضع الرسوم السفلية مبيعات الدول والمبيعات والأرباح السنوية ومقارنات المنتجات حسب الشريحة إلى جانب عرض نطاقات الخصم وترتيب المنتجات."
+                  : "The lower charts place country sales, annual sales and profit, and product-by-segment comparisons alongside the discount-band and product-ranking views."
               }
             </p>
           </div>
@@ -3899,24 +4028,26 @@ function FinancialDashboardCaseStudy() {
         <article>
           <span className={"mono"}>{"04"}</span>
           <div>
-            <h2>{"Key features"}</h2>
+            <h2>{arabic ? "الميزات الأساسية" : "Key features"}</h2>
             <ul>
-              <li>{"Executive KPI overview for sales, profit, units sold and average discounts."}</li>
-              <li>{"Country filter controls for Canada, France, Germany, Mexico and the United States."}</li>
-              <li>{"Sales and profit trend comparison across FY 2013–2014."}</li>
-              <li>{"Discount distribution by None (6.36%), Low (29.71%), Medium (32.19%) and High (31.74%)."}</li>
-              <li>{"Product performance ranking and sales-by-segment comparison."}</li>
-              <li>{"Country sales comparison across the five displayed markets."}</li>
+              <li>{arabic ? "نظرة عامة على مؤشرات المبيعات والأرباح والوحدات المباعة ومتوسط قيمة الخصومات." : "Executive KPI overview for sales, profit, units sold and average discounts."}</li>
+              <li>{arabic ? "عناصر تصفية للدول: كندا وفرنسا وألمانيا والمكسيك والولايات المتحدة." : "Country filter controls for Canada, France, Germany, Mexico and the United States."}</li>
+              <li>{arabic ? "مقارنة اتجاه المبيعات والأرباح خلال FY 2013–2014." : "Sales and profit trend comparison across FY 2013–2014."}</li>
+              <li>{arabic ? "توزيع الخصومات: None (6.36%) وLow (29.71%) وMedium (32.19%) وHigh (31.74%)." : "Discount distribution by None (6.36%), Low (29.71%), Medium (32.19%) and High (31.74%)."}</li>
+              <li>{arabic ? "ترتيب أداء المنتجات ومقارنة المبيعات حسب الشريحة." : "Product performance ranking and sales-by-segment comparison."}</li>
+              <li>{arabic ? "مقارنة مبيعات الدول عبر الأسواق الخمسة المعروضة." : "Country sales comparison across the five displayed markets."}</li>
             </ul>
           </div>
         </article>
         <article>
           <span className={"mono"}>{"05"}</span>
           <div>
-            <h2>{"Technology and implementation"}</h2>
+            <h2>{arabic ? "التقنية والتنفيذ" : "Technology and implementation"}</h2>
             <p>
               {
-                "The supplied material contains a dashboard screenshot but no implementation source or project documentation. The dashboard platform, charting tools and data connections cannot be verified from the available asset."
+                arabic
+                  ? "تحتوي المادة المتاحة على لقطة لوحة معلومات فقط ولا يوجد مصدر تنفيذ أو توثيق للمشروع. لذلك لا يمكن التحقق من منصة اللوحة أو أدوات الرسوم أو اتصالات البيانات من الأصل المتاح."
+                  : "The supplied material contains a dashboard screenshot but no implementation source or project documentation. The dashboard platform, charting tools and data connections cannot be verified from the available asset."
               }
             </p>
           </div>
@@ -3924,20 +4055,22 @@ function FinancialDashboardCaseStudy() {
         <article>
           <span className={"mono"}>{"06"}</span>
           <div>
-            <h2>{"Concept outcome"}</h2>
+            <h2>{arabic ? "نتيجة المفهوم" : "Concept outcome"}</h2>
             <p>
               {
-                "The concept demonstrates a way to scan headline financial indicators and compare country, discount, product and segment views from one canvas. Some plotted product and country amounts do not reconcile with the headline sales KPI, so detailed breakdown values should be treated as illustrative rather than reconciled financial data."
+                arabic
+                  ? "يوضح المفهوم طريقة لمسح مؤشرات مالية رئيسية ومقارنة الدول والخصومات والمنتجات والشرائح من لوحة واحدة. ولا تتطابق بعض مبالغ المنتجات والدول المصورة مع مؤشر المبيعات الرئيسي، لذا ينبغي اعتبار القيم التفصيلية توضيحية وليست بيانات مالية موحدة."
+                  : "The concept demonstrates a way to scan headline financial indicators and compare country, discount, product and segment views from one canvas. Some plotted product and country amounts do not reconcile with the headline sales KPI, so detailed breakdown values should be treated as illustrative rather than reconciled financial data."
               }
             </p>
           </div>
         </article>
 
         <div className={"dashboard-case-links"}>
-          <Link to={"/projects"}>{"Back to projects"}</Link>
+          <Link to={prefix + "/projects"}>{arabic ? "العودة إلى المشاريع" : "Back to projects"}</Link>
         </div>
       </section>
-      <Section17 />
+      <Section17 localized={localized} />
     </>
   );
 }
@@ -4049,6 +4182,87 @@ export const routeMetadata: Record<string, RouteMetadata> = {
   },
 };
 
+export const arabicRouteMetadata: Record<string, RouteMetadata> = {
+  "/": {
+    title: "حلول رقمية تدفع أعمالك إلى الأمام | SOLVIXY",
+    description: "تعرّف على خدمات سولفكسي في تطوير الويب وتحليلات البيانات وذكاء الأعمال وأتمتة الذكاء الاصطناعي، وعلى نهجها في تنفيذ المشاريع الرقمية.",
+    ogTitle: "حلول رقمية تدفع أعمالك إلى الأمام | SOLVIXY",
+    ogDescription: "تعرّف على خدمات سولفكسي في تطوير الويب وتحليلات البيانات وذكاء الأعمال وأتمتة الذكاء الاصطناعي، وعلى نهجها في تنفيذ المشاريع الرقمية.",
+  },
+  "/about": {
+    title: "هندسة رقمية هادفة | SOLVIXY",
+    description: "تعرّف على نهج سولفكسي متعدد التخصصات في هندسة البرمجيات وتطوير المنتجات الرقمية وبناء تقنيات تلبي احتياجات الأعمال.",
+    ogTitle: "هندسة رقمية هادفة | SOLVIXY",
+    ogDescription: "تعرّف على نهج سولفكسي متعدد التخصصات في هندسة البرمجيات وتطوير المنتجات الرقمية وبناء تقنيات تلبي احتياجات الأعمال.",
+  },
+  "/services": {
+    title: "ابنِ الحل المناسب لأعمالك | SOLVIXY",
+    description: "استكشف خدمات سولفكسي في تطوير الويب وتحليلات البيانات وذكاء الأعمال وأتمتة الذكاء الاصطناعي، إلى جانب أمثلة توضيحية لحالات الاستخدام.",
+    ogTitle: "ابنِ الحل المناسب لأعمالك | SOLVIXY",
+    ogDescription: "استكشف خدمات سولفكسي في تطوير الويب وتحليلات البيانات وذكاء الأعمال وأتمتة الذكاء الاصطناعي، إلى جانب أمثلة توضيحية لحالات الاستخدام.",
+  },
+  "/projects": {
+    title: "مشاريع هادفة واحتياجات أعمال حقيقية | SOLVIXY",
+    description: "تصفّح أعمال سولفكسي، بما فيها مشاريع العملاء الفعلية والمفاهيم المطوّرة بشكل مستقل في تطوير الويب وتحليلات البيانات.",
+    ogTitle: "مشاريع هادفة واحتياجات أعمال حقيقية | SOLVIXY",
+    ogDescription: "تصفّح أعمال سولفكسي، بما فيها مشاريع العملاء الفعلية والمفاهيم المطوّرة بشكل مستقل في تطوير الويب وتحليلات البيانات.",
+  },
+  "/contact": {
+    title: "ابدأ خطوتك التالية | SOLVIXY",
+    description: "تواصل مع سولفكسي لمناقشة تحديات مشروعك ونطاقه وتقنياته، أو أرسل استفسارك عبر نموذج التواصل.",
+    ogTitle: "ابدأ خطوتك التالية | SOLVIXY",
+    ogDescription: "تواصل مع سولفكسي لمناقشة تحديات مشروعك ونطاقه وتقنياته، أو أرسل استفسارك عبر نموذج التواصل.",
+  },
+  "/projects/fluenzy-academy": {
+    title: "مشروع أكاديمية Fluenzy | SOLVIXY",
+    description: "استكشف مشروع أكاديمية Fluenzy، وهو صفحة تعريفية لدورات اللغة الإنجليزية وعروض الطلاب ووسائل التواصل ونموذج استفسار متصل بـ Google Sheets.",
+    ogTitle: "مشروع أكاديمية Fluenzy | SOLVIXY",
+    ogDescription: "استكشف مشروع أكاديمية Fluenzy، وهو صفحة تعريفية لدورات اللغة الإنجليزية وعروض الطلاب ووسائل التواصل ونموذج استفسار متصل بـ Google Sheets.",
+  },
+  "/projects/hallaniyat-island": {
+    title: "مشروع جزيرة الحلانيات | SOLVIXY",
+    description: "تعرّف على مشروع جزيرة الحلانيات، الذي يجمع موقعاً لأنشطة الغوص والبحر مع تسجيل الزوار ولوحة تحكم إدارية.",
+    ogTitle: "مشروع جزيرة الحلانيات | SOLVIXY",
+    ogDescription: "تعرّف على مشروع جزيرة الحلانيات، الذي يجمع موقعاً لأنشطة الغوص والبحر مع تسجيل الزوار ولوحة تحكم إدارية.",
+  },
+  "/projects/wedding-invitation": {
+    title: "موقع دعوة زفاف — مشروع مفاهيمي | SOLVIXY",
+    description: "شاهد مفهوماً لموقع دعوة زفاف يضم عدّاً تنازلياً وتفاصيل المكان وجدول المناسبة ومعرض صور ودعوة لتأكيد الحضور.",
+    ogTitle: "موقع دعوة زفاف — مشروع مفاهيمي | SOLVIXY",
+    ogDescription: "شاهد مفهوماً لموقع دعوة زفاف يضم عدّاً تنازلياً وتفاصيل المكان وجدول المناسبة ومعرض صور ودعوة لتأكيد الحضور.",
+  },
+  "/projects/employees-dashboard": {
+    title: "لوحة بيانات الموظفين — مشروع مفاهيمي | SOLVIXY",
+    description: "استكشف مفهوماً لتحليلات القوى العاملة في Employees Report، مع مؤشرات الموظفين وبيانات المراكز والأقسام وسجل التوظيف والفلاتر.",
+    ogTitle: "لوحة بيانات الموظفين — مشروع مفاهيمي | SOLVIXY",
+    ogDescription: "استكشف مفهوماً لتحليلات القوى العاملة في Employees Report، مع مؤشرات الموظفين وبيانات المراكز والأقسام وسجل التوظيف والفلاتر.",
+  },
+  "/projects/financial-dashboard": {
+    title: "لوحة البيانات المالية — مشروع مفاهيمي | SOLVIXY",
+    description: "اطّلع على مفهوم للتحليلات المالية يعرض المبيعات والأرباح والوحدات والخصومات ومقارنات الدول وترتيب المنتجات وشرائح العملاء.",
+    ogTitle: "لوحة البيانات المالية — مشروع مفاهيمي | SOLVIXY",
+    ogDescription: "اطّلع على مفهوم للتحليلات المالية يعرض المبيعات والأرباح والوحدات والخصومات ومقارنات الدول وترتيب المنتجات وشرائح العملاء.",
+  },
+  "/services/web-development": {
+    title: "تطوير الويب | SOLVIXY",
+    description: "استكشف خدمات تطوير مواقع الويب المتجاوبة وتطبيقات الويب ومنصات الأعمال والتجارة الإلكترونية وتكاملات سير العمل.",
+    ogTitle: "تطوير الويب | SOLVIXY",
+    ogDescription: "استكشف خدمات تطوير مواقع الويب المتجاوبة وتطبيقات الويب ومنصات الأعمال والتجارة الإلكترونية وتكاملات سير العمل.",
+  },
+  "/services/ai-automation": {
+    title: "الذكاء الاصطناعي والأتمتة الذكية | SOLVIXY",
+    description: "استكشف تطبيقات عملية للذكاء الاصطناعي والأتمتة، تشمل المساعدات الذكية ومعالجة المستندات وأتمتة سير العمل والبحث والتكامل مع التطبيقات.",
+    ogTitle: "الذكاء الاصطناعي والأتمتة الذكية | SOLVIXY",
+    ogDescription: "استكشف تطبيقات عملية للذكاء الاصطناعي والأتمتة، تشمل المساعدات الذكية ومعالجة المستندات وأتمتة سير العمل والبحث والتكامل مع التطبيقات.",
+  },
+  "/services/data-analytics": {
+    title: "تحليلات البيانات وذكاء الأعمال | SOLVIXY",
+    description: "استكشف استخدامات تحليلات البيانات وذكاء الأعمال، بما فيها لوحات المعلومات والتقارير وتحليل العملاء وتجهيز البيانات والتنبؤ بالمبيعات.",
+    ogTitle: "تحليلات البيانات وذكاء الأعمال | SOLVIXY",
+    ogDescription: "استكشف استخدامات تحليلات البيانات وذكاء الأعمال، بما فيها لوحات المعلومات والتقارير وتحليل العملاء وتجهيز البيانات والتنبؤ بالمبيعات.",
+  },
+};
+
 const canonicalOrigin = "https://solvixy.site";
 
 export function canonicalUrlForRoute(route: string): string {
@@ -4063,13 +4277,30 @@ const socialImage = {
   alt: "Solvixy social preview showing the SOLVIXY logo, the headline “Turn Your Ideas Into Digital Solutions,” and a laptop displaying analytics and AI graphics.",
 };
 
-export function socialMetadataForRoute(route: string) {
-  const metadata = routeMetadata[route];
+export function routeMetadataForLocale(route: string, locale: Locale = "en") {
+  return locale === "ar"
+    ? arabicRouteMetadata[route]
+    : routeMetadata[route];
+}
+
+export function canonicalUrlForPath(path: string): string {
+  return `${canonicalOrigin}${path === "/ar" ? "/ar/" : path}`;
+}
+
+export function socialMetadataForRoute(route: string, locale: Locale = "en") {
+  const metadata = routeMetadataForLocale(route, locale);
   if (!metadata) {
     return null;
   }
 
-  const canonicalUrl = canonicalUrlForRoute(route);
+  const localizedPath = locale === "ar" ? supportedArabicRoutes[route] : route;
+  if (!localizedPath) {
+    return null;
+  }
+  const canonicalUrl = canonicalUrlForPath(localizedPath);
+  const alternateLocale = supportedArabicRoutes[route]
+    ? locale === "ar" ? "en_US" : "ar_EG"
+    : null;
 
   return {
     openGraph: [
@@ -4080,6 +4311,10 @@ export function socialMetadataForRoute(route: string) {
       { property: "og:image:height", content: socialImage.height },
       { property: "og:image:alt", content: socialImage.alt },
       { property: "og:url", content: canonicalUrl },
+      { property: "og:locale", content: locale === "ar" ? "ar_EG" : "en_US" },
+      ...(alternateLocale
+        ? [{ property: "og:locale:alternate", content: alternateLocale }]
+        : []),
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "Solvixy" },
     ],
@@ -4202,19 +4437,19 @@ export const routes: Record<string, () => ReactNode> = {
         {winter && <SnowDrift variant={1} flip />}
         <Section3 />
         {winter && <SnowDrift variant={2} />}
-        <Section4 />
+        <Section4 localized />
         {winter && <SnowDrift variant={0} flip />}
         <Section5 />
         {winter && <SnowDrift variant={1} />}
         <Section6 />
         {winter && <SnowDrift variant={2} flip />}
-        <Section7 />
+        <Section7 localized />
         {/* <Section8 /> */}
         {winter && <SnowDrift variant={0} />}
         <Section9 />
         {/* <Section10 /> */}
         {winter && <SnowDrift variant={1} flip />}
-        <Section11 />
+        <Section11 localized />
         {winter && <SnowDrift variant={2} />}
         <Section12 />
       </>
@@ -4225,32 +4460,32 @@ export const routes: Record<string, () => ReactNode> = {
       <Section13 />
       <Section14 />
       <Section15 />
-      <Section7 />
+      <Section7 localized />
       {/* <Section16 /> */}
-      <Section17 />
+      <Section17 localized />
     </>
   ),
   "/services": () => (
     <>
       <Section18 />
-      <Section4 />
-      <Section7 />
-      <Section19 />
-      <Section17 />
+      <Section4 localized />
+      <Section7 localized />
+      <Section19 localized />
+      <Section17 localized />
     </>
   ),
   "/projects": () => (
     <>
-      <Section20 />
-      <Section21 />
-      <Section17 />
+      <Section20 localized />
+      <Section21 localized />
+      <Section17 localized />
     </>
   ),
   "/contact": () => (
     <>
-      <Section22 />
-      <Section17 />
-      <Section19 />
+      <Section22 localized />
+      <Section17 localized />
+      <Section19 localized />
     </>
   ),
   "/privacy": () => (
@@ -4267,41 +4502,151 @@ export const routes: Record<string, () => ReactNode> = {
   ),
   "/projects/fluenzy-academy": () => (
     <>
-      <FluenzyAcademyCaseStudy />
-      <Section17 />
+      <FluenzyAcademyCaseStudy localized />
+      <Section17 localized />
     </>
   ),
   "/projects/hallaniyat-island": () => (
     <>
-      <HallaniyatIslandCaseStudy />
-      <Section17 />
+      <HallaniyatIslandCaseStudy localized />
+      <Section17 localized />
     </>
   ),
-  "/projects/wedding-invitation": () => <WeddingInvitationCaseStudy />,
-  "/projects/employees-dashboard": () => <EmployeesDashboardCaseStudy />,
-  "/projects/financial-dashboard": () => <FinancialDashboardCaseStudy />,
+  "/projects/wedding-invitation": () => <WeddingInvitationCaseStudy localized />,
+  "/projects/employees-dashboard": () => <EmployeesDashboardCaseStudy localized />,
+  "/projects/financial-dashboard": () => <FinancialDashboardCaseStudy localized />,
   "/services/web-development": () => (
     <>
       <Section29 />
       <Section30 />
-      <Section7 />
-      <Section17 />
+      <Section7 localized />
+      <Section17 localized />
     </>
   ),
   "/services/ai-automation": () => (
     <>
       <Section31 />
       <Section32 />
-      <Section7 />
-      <Section17 />
+      <Section7 localized />
+      <Section17 localized />
     </>
   ),
   "/services/data-analytics": () => (
     <>
       <Section33 />
       <Section34 />
-      <Section7 />
-      <Section17 />
+      <Section7 localized />
+      <Section17 localized />
     </>
   ),
 };
+
+export type Locale = "en" | "ar";
+
+export type ResolvedLocaleRoute = {
+  locale: Locale;
+  baseRoute: string | null;
+  canonicalRoute: string | null;
+};
+
+const supportedArabicRoutes: Record<string, string> = {
+  "/": "/ar/",
+  "/about": "/ar/about",
+  "/services": "/ar/services",
+  "/projects": "/ar/projects",
+  "/contact": "/ar/contact",
+  "/projects/fluenzy-academy": "/ar/projects/fluenzy-academy",
+  "/projects/hallaniyat-island": "/ar/projects/hallaniyat-island",
+  "/projects/wedding-invitation": "/ar/projects/wedding-invitation",
+  "/projects/employees-dashboard": "/ar/projects/employees-dashboard",
+  "/projects/financial-dashboard": "/ar/projects/financial-dashboard",
+  "/services/web-development": "/ar/services/web-development",
+  "/services/ai-automation": "/ar/services/ai-automation",
+  "/services/data-analytics": "/ar/services/data-analytics",
+};
+
+const englishRouteForArabic = Object.fromEntries(
+  Object.entries(supportedArabicRoutes).map(([englishRoute, arabicRoute]) => [
+    arabicRoute,
+    englishRoute,
+  ]),
+);
+
+export const supportedLocaleRoutePairs = Object.entries(supportedArabicRoutes).map(
+  ([englishRoute, arabicRoute]) => ({ englishRoute, arabicRoute }),
+);
+
+export function hreflangAlternatesForRoute(pathname: string) {
+  const englishRoute = resolveLocaleRoute(pathname).baseRoute;
+  if (!englishRoute) {
+    return [];
+  }
+  const arabicRoute = supportedArabicRoutes[englishRoute];
+  if (!arabicRoute) {
+    return [];
+  }
+  return [
+    { hreflang: "en", href: canonicalUrlForPath(englishRoute) },
+    { hreflang: "ar-EG", href: canonicalUrlForPath(arabicRoute) },
+  ];
+}
+
+export function resolveLocaleRoute(pathname: string): ResolvedLocaleRoute {
+  if (pathname === "/ar") {
+    return {
+      locale: "ar",
+      baseRoute: "/",
+      canonicalRoute: "/ar/",
+    };
+  }
+
+  if (pathname === "/ar/") {
+    return {
+      locale: "ar",
+      baseRoute: "/",
+      canonicalRoute: "/ar/",
+    };
+  }
+
+  if (pathname.startsWith("/ar/")) {
+    const baseRoute = englishRouteForArabic[pathname];
+    if (baseRoute) {
+      return {
+        locale: "ar",
+        baseRoute,
+        canonicalRoute: pathname,
+      };
+    }
+  }
+
+  if (Object.prototype.hasOwnProperty.call(routes, pathname)) {
+    return {
+      locale: "en",
+      baseRoute: pathname,
+      canonicalRoute: pathname,
+    };
+  }
+
+  return {
+    locale: pathname.startsWith("/ar/") || pathname === "/ar"
+      ? "ar"
+      : "en",
+    baseRoute: null,
+    canonicalRoute: null,
+  };
+}
+
+export function localeSwitchRoute(pathname: string): string {
+  if (pathname === "/privacy" || pathname === "/terms") {
+    return pathname;
+  }
+
+  const resolved = resolveLocaleRoute(pathname);
+  if (!resolved.baseRoute) {
+    return resolved.locale === "ar" ? "/" : "/ar/";
+  }
+  if (resolved.locale === "ar") {
+    return resolved.baseRoute;
+  }
+  return supportedArabicRoutes[resolved.baseRoute];
+}

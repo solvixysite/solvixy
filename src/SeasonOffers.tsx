@@ -1,10 +1,16 @@
 import { Link } from "react-router-dom";
 import { CandyCaneIcon, GingerbreadIcon, OrnamentIcon } from "./WinterIcons";
+import { useLocale } from "./locale";
 
-const WHATSAPP_URL =
+const ENGLISH_WHATSAPP_URL =
   "https://wa.me/201558408406?text=Hello%20SOLVIXY%2C%20I%27d%20like%20to%20know%20more%20about%20your%20Christmas%20offers.";
+const ARABIC_WHATSAPP_URL =
+  "https://wa.me/201558408406?text=" +
+  encodeURIComponent("مرحبًا SOLVIXY، أود معرفة المزيد عن عروضكم الموسمية.");
 
 export function SeasonOffers() {
+  const locale = useLocale();
+  const arabic = locale === "ar";
   return (
     <section className="winter-offers-section" id="season-offers" aria-labelledby="season-offers-title">
       <div className="wrap">
@@ -17,28 +23,29 @@ export function SeasonOffers() {
             <CandyCaneIcon className="winter-offers-candycane" />
           </div>
           <div className="winter-offers-content">
-            <span className="winter-offers-eyebrow">SEASON OFFERS</span>
+            <span className="winter-offers-eyebrow">{arabic ? "عروض الموسم" : "SEASON OFFERS"}</span>
             <h2 id="season-offers-title" className="winter-offers-title">
-              Make this season your next big step.
+              {arabic ? "اجعل هذا الموسم انطلاقتك القادمة." : "Make this season your next big step."}
             </h2>
             <p className="winter-offers-body">
-              Year-end is the perfect moment to start. We&apos;re preparing special Christmas offers on
-              web, data and AI projects. Get in touch to find out what&apos;s available for you.
+              {arabic
+                ? "نهاية العام فرصة مثالية للبدء. نجهّز عروضًا موسمية لمشاريع الويب والبيانات والذكاء الاصطناعي. تواصل معنا لمعرفة ما يناسبك."
+                : "Year-end is the perfect moment to start. We're preparing special Christmas offers on web, data and AI projects. Get in touch to find out what's available for you."}
             </p>
             <div className="winter-offers-actions">
               <a
-                href={WHATSAPP_URL}
+                href={arabic ? ARABIC_WHATSAPP_URL : ENGLISH_WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="v5-btn-primary winter-offers-primary"
               >
-                Ask about the offers ↗
+                {arabic ? "اسأل عن العروض ↗" : "Ask about the offers ↗"}
               </a>
-              <Link to="/contact" className="v5-btn-secondary winter-offers-secondary">
-                Start a project
+              <Link to={arabic ? "/ar/contact" : "/contact"} className="v5-btn-secondary winter-offers-secondary">
+                {arabic ? "ابدأ مشروعًا" : "Start a project"}
               </Link>
             </div>
-            <p className="winter-offers-note">Offer details are shared directly with you.</p>
+            <p className="winter-offers-note">{arabic ? "نشارك تفاصيل العرض مباشرة معك." : "Offer details are shared directly with you."}</p>
           </div>
         </div>
       </div>
