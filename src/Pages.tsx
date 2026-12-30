@@ -5218,6 +5218,7 @@ type ServiceStructuredData = {
   description: string;
   url: string;
   provider: { "@id": string };
+  areaServed: Array<{ "@type": "Country" | "City"; name: string }>;
 };
 
 export type RouteStructuredData =
@@ -5288,6 +5289,10 @@ export function structuredDataForRoute(
     description: service.description,
     url,
     provider: { "@id": organizationStructuredDataId },
+    areaServed: [
+      { "@type": "Country", name: "Egypt" },
+      { "@type": "City", name: "Alexandria" },
+    ],
   };
 }
 

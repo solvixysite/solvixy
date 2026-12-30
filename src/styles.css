@@ -3242,45 +3242,40 @@ html[dir="rtl"] main[data-route="/services"] .eyebrow {
   overflow: hidden;
 }
 .faq-answer p {
-  .service-related-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
-    gap: 16px;
-  }
-
-  .service-related-card {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-    min-width: 0;
-    padding: 24px;
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-  }
-
-  .service-related-card .mono {
-    color: var(--secondary);
-    font-size: 10px;
-  }
-
-  .service-related-card h3 {
-    font-size: clamp(20px, 2vw, 25px);
-    line-height: 1.2;
-  }
-
-  .service-related-card p {
-    color: var(--secondary);
-    font-size: 14px;
-  }
-
-  .service-related-card .text-link {
-    margin-top: auto;
-    padding-top: 8px;
-  }
   padding-bottom: 20px;
   margin: 0;
+}
+.service-related-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 16px;
+}
+.service-related-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+  padding: 24px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.service-related-card .mono {
+  color: var(--secondary);
+  font-size: 10px;
+}
+.service-related-card h3 {
+  font-size: clamp(20px, 2vw, 25px);
+  line-height: 1.2;
+}
+.service-related-card p {
+  color: var(--secondary);
+  font-size: 14px;
+}
+.service-related-card .text-link {
+  margin-top: auto;
+  padding-top: 8px;
 }
 .motion-page:focus {
   outline: none;

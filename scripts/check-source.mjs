@@ -764,6 +764,10 @@ try {
       description,
       url,
       provider: { "@id": organizationId },
+      areaServed: [
+        { "@type": "Country", name: "Egypt" },
+        { "@type": "City", name: "Alexandria" },
+      ],
     });
   }
   for (const route of routes.filter(
