@@ -1,11 +1,6 @@
 import { useCallback, useEffect, useState, useRef } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import {
-  AnimatePresence,
-  motion,
-  useScroll,
-  useSpring,
-} from "framer-motion";
+import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import {
   routes,
   routeMetadataForLocale,
@@ -94,11 +89,13 @@ function Header({
   ];
   const switchRoute = localeSwitchRoute(pathname);
   const switchLabel = arabic ? "English" : "العربية";
-  const switchAriaLabel = arabic
-    ? "Switch to English"
-    : "التبديل إلى العربية";
+  const switchAriaLabel = arabic ? "Switch to English" : "التبديل إلى العربية";
   return (
-    <header className="header" dir={arabic ? "rtl" : "ltr"} lang={arabic ? "ar-EG" : "en"}>
+    <header
+      className="header"
+      dir={arabic ? "rtl" : "ltr"}
+      lang={arabic ? "ar-EG" : "en"}
+    >
       <div className="nav-inner">
         <Link
           to={arabic ? "/ar/" : "/"}
@@ -127,9 +124,8 @@ function Header({
           className={open ? "open" : ""}
         >
           {localizedNav.map(([href, name]) => {
-            const localizedHref = href === "/"
-              ? (arabic ? "/ar/" : "/")
-              : `${prefix}${href}`;
+            const localizedHref =
+              href === "/" ? (arabic ? "/ar/" : "/") : `${prefix}${href}`;
             const active =
               route === href || (href !== "/" && route.startsWith(href + "/"));
             return (
@@ -149,9 +145,11 @@ function Header({
           <motion.button
             className="theme-toggle"
             type="button"
-            aria-label={arabic
-              ? `التبديل إلى الوضع ${theme === "dark" ? "الفاتح" : "الداكن"}`
-              : `Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+            aria-label={
+              arabic
+                ? `التبديل إلى الوضع ${theme === "dark" ? "الفاتح" : "الداكن"}`
+                : `Switch to ${theme === "dark" ? "light" : "dark"} mode`
+            }
             aria-pressed={theme === "dark"}
             title={arabic ? "تبديل المظهر" : "Switch theme"}
             onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
@@ -207,9 +205,15 @@ function Header({
             type="button"
             aria-controls="main-nav"
             aria-expanded={open}
-            aria-label={open
-              ? (arabic ? "إغلاق قائمة التنقل" : "Close navigation")
-              : (arabic ? "فتح قائمة التنقل" : "Open navigation")}
+            aria-label={
+              open
+                ? arabic
+                  ? "إغلاق قائمة التنقل"
+                  : "Close navigation"
+                : arabic
+                  ? "فتح قائمة التنقل"
+                  : "Open navigation"
+            }
             onClick={() => setOpen(!open)}
           >
             <svg
@@ -279,8 +283,7 @@ export default function App() {
       navigate("/ar/", { replace: true });
       return;
     }
-    document.documentElement.lang =
-      resolvedRoute.locale === "ar" ? "ar" : "en";
+    document.documentElement.lang = resolvedRoute.locale === "ar" ? "ar" : "en";
     document.documentElement.dir =
       resolvedRoute.locale === "ar" ? "rtl" : "ltr";
   }, [location.pathname, navigate, resolvedRoute.locale]);
@@ -299,7 +302,12 @@ export default function App() {
       fallbackRouteMetadata;
     document.title = metadata.title;
 
-    function updateMetaTag(selector: string, attribute: "name" | "property", key: string, content: string) {
+    function updateMetaTag(
+      selector: string,
+      attribute: "name" | "property",
+      key: string,
+      content: string,
+    ) {
       const tags = document.head.querySelectorAll<HTMLMetaElement>(selector);
       let tag = tags.item(0);
       tags.forEach((duplicate, index) => {
@@ -315,7 +323,12 @@ export default function App() {
       tag.content = content;
     }
 
-    updateMetaTag('meta[name="description"]', "name", "description", metadata.description);
+    updateMetaTag(
+      'meta[name="description"]',
+      "name",
+      "description",
+      metadata.description,
+    );
     const socialMetadata = socialMetadataForRoute(route, resolvedRoute.locale);
     if (socialMetadata) {
       for (const { property, content } of socialMetadata.openGraph) {
@@ -336,15 +349,18 @@ export default function App() {
         )
         .forEach((tag) => tag.remove());
     }
-    const alternateLocaleTags = socialMetadata?.openGraph.some(
-      ({ property }) => property === "og:locale:alternate",
-    ) ?? false;
+    const alternateLocaleTags =
+      socialMetadata?.openGraph.some(
+        ({ property }) => property === "og:locale:alternate",
+      ) ?? false;
     if (!alternateLocaleTags) {
       document.head
-        .querySelectorAll<HTMLMetaElement>('meta[property="og:locale:alternate"]')
+        .querySelectorAll<HTMLMetaElement>(
+          'meta[property="og:locale:alternate"]',
+        )
         .forEach((tag) => tag.remove());
     }
-    const structuredData = structuredDataForRoute(route);
+    const structuredData = structuredDataForRoute(route, resolvedRoute.locale);
     const structuredDataScripts =
       document.head.querySelectorAll<HTMLScriptElement>(
         'script#solvixy-structured-data[type="application/ld+json"]',
@@ -367,11 +383,13 @@ export default function App() {
     } else {
       structuredDataScripts.forEach((script) => script.remove());
     }
-    const canonicalUrl = resolvedRoute.baseRoute && resolvedRoute.canonicalRoute
-      ? canonicalUrlForPath(resolvedRoute.canonicalRoute)
-      : null;
-    const canonicalTags =
-      document.head.querySelectorAll<HTMLLinkElement>('link[rel="canonical"]');
+    const canonicalUrl =
+      resolvedRoute.baseRoute && resolvedRoute.canonicalRoute
+        ? canonicalUrlForPath(resolvedRoute.canonicalRoute)
+        : null;
+    const canonicalTags = document.head.querySelectorAll<HTMLLinkElement>(
+      'link[rel="canonical"]',
+    );
     let canonicalTag = canonicalTags.item(0);
     if (canonicalUrl) {
       canonicalTags.forEach((duplicate, index) => {
@@ -391,7 +409,10 @@ export default function App() {
     document.head
       .querySelectorAll<HTMLLinkElement>('link[data-solvixy-hreflang="true"]')
       .forEach((tag) => tag.remove());
-    if (resolvedRoute.baseRoute && routeMetadataForLocale(route, resolvedRoute.locale)) {
+    if (
+      resolvedRoute.baseRoute &&
+      routeMetadataForLocale(route, resolvedRoute.locale)
+    ) {
       for (const alternate of hreflangAlternatesForRoute(location.pathname)) {
         const tag = document.createElement("link");
         tag.rel = "alternate";
@@ -404,77 +425,91 @@ export default function App() {
     if (previousPathname.current !== location.pathname) {
       previousPathname.current = location.pathname;
       // AnimatePresence can keep the outgoing main mounted during its exit.
-      if (main.current?.dataset.route === (resolvedRoute.baseRoute || "/404") && main.current) {
+      if (
+        main.current?.dataset.route === (resolvedRoute.baseRoute || "/404") &&
+        main.current
+      ) {
         main.current.focus({ preventScroll: true });
       } else {
         pendingMainFocus.current = true;
       }
     }
     window.scrollTo({ top: 0, behavior: "instant" });
-  }, [location.pathname, resolvedRoute.baseRoute, resolvedRoute.canonicalRoute, resolvedRoute.locale, route]);
+  }, [
+    location.pathname,
+    resolvedRoute.baseRoute,
+    resolvedRoute.canonicalRoute,
+    resolvedRoute.locale,
+    route,
+  ]);
   return (
     <LocaleProvider locale={resolvedRoute.locale}>
       <BriefContext.Provider value={{ brief, setBrief }}>
         <WinterProvider active={winter}>
-      <div className={winter ? "solvixy-winter" : undefined}>
-        {winter && <SnowFall variant={route === "/" ? "home" : "inner"} />}
-        <a className="skip-link" href="#main">
-          {resolvedRoute.locale === "ar"
-            ? "انتقل إلى المحتوى"
-            : "Skip to content"}
-        </a>
-        <Header
-          route={route}
-          winter={winter}
-          locale={resolvedRoute.locale}
-          pathname={location.pathname}
-          showLanguageSwitch={
-            resolvedRoute.baseRoute !== null &&
-            route !== "/privacy" &&
-            route !== "/terms"
-          }
-        />
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.main
-          id="main"
-          data-route={resolvedRoute.baseRoute || "/404"}
-          ref={attachMain}
-          tabIndex={-1}
-          key={route}
-          className="motion-page"
-          initial={{ opacity: 0, y: reduced ? 0 : 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: reduced ? 0 : -5 }}
-          transition={{ duration: reduced ? 0 : 0.2 }}
-        >
-          <Page />
-        </motion.main>
-      </AnimatePresence>
-      <Footer locale={resolvedRoute.locale} />
-      <motion.button
-        className={"back-top" + (back ? " visible" : "")}
-        aria-label={resolvedRoute.locale === "ar"
-          ? "العودة إلى الأعلى"
-          : "Back to top"}
-        type="button"
-        whileTap={{ scale: 0.95 }}
-        onClick={() =>
-          window.scrollTo({ top: 0, behavior: reduced ? "instant" : "smooth" })
-        }
-      >
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-          fill="none"
-          strokeWidth="1.65"
-        >
-          <path d="M12 19V5m-6 6 6-6 6 6" />
-        </svg>
-      </motion.button>
-        </div>
+          <div className={winter ? "solvixy-winter" : undefined}>
+            {winter && <SnowFall variant={route === "/" ? "home" : "inner"} />}
+            <a className="skip-link" href="#main">
+              {resolvedRoute.locale === "ar"
+                ? "انتقل إلى المحتوى"
+                : "Skip to content"}
+            </a>
+            <Header
+              route={route}
+              winter={winter}
+              locale={resolvedRoute.locale}
+              pathname={location.pathname}
+              showLanguageSwitch={
+                resolvedRoute.baseRoute !== null &&
+                route !== "/privacy" &&
+                route !== "/terms"
+              }
+            />
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.main
+                id="main"
+                data-route={resolvedRoute.baseRoute || "/404"}
+                ref={attachMain}
+                tabIndex={-1}
+                key={route}
+                className="motion-page"
+                initial={{ opacity: 0, y: reduced ? 0 : 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: reduced ? 0 : -5 }}
+                transition={{ duration: reduced ? 0 : 0.2 }}
+              >
+                <Page />
+              </motion.main>
+            </AnimatePresence>
+            <Footer locale={resolvedRoute.locale} />
+            <motion.button
+              className={"back-top" + (back ? " visible" : "")}
+              aria-label={
+                resolvedRoute.locale === "ar"
+                  ? "العودة إلى الأعلى"
+                  : "Back to top"
+              }
+              type="button"
+              whileTap={{ scale: 0.95 }}
+              onClick={() =>
+                window.scrollTo({
+                  top: 0,
+                  behavior: reduced ? "instant" : "smooth",
+                })
+              }
+            >
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                fill="none"
+                strokeWidth="1.65"
+              >
+                <path d="M12 19V5m-6 6 6-6 6 6" />
+              </svg>
+            </motion.button>
+          </div>
         </WinterProvider>
-        </BriefContext.Provider>
-      </LocaleProvider>
+      </BriefContext.Provider>
+    </LocaleProvider>
   );
 }

@@ -250,13 +250,19 @@ assert.match(
 console.log(
   "PASS: homepage English copy remains present and Arabic homepage copy is selected.",
 );
-assert.match(interactiveSrc, /export function FAQ\(\{ localized = false \}/);
 assert.match(
   interactiveSrc,
-  /localized && locale === "ar" \? arabicFaqs : faqs/,
+  /export function FAQ\(\{[\s\S]*?localized = false,[\s\S]*?items,[\s\S]*?\}\s*:\s*\{/,
 );
-assert.match(pages, /<FAQ (?:localized \/>|localized=\{localized\} \/>)/);
-assert.match(pages, /<FAQ localized=\{localized\} \/>/);
+assert.match(
+  interactiveSrc,
+  /items \?\? \(localized && locale === "ar" \? arabicFaqs : faqs\)/,
+);
+assert.match(
+  pages,
+  /faqItems = items \? \(arabic \? items\.ar : items\.en\) : undefined/,
+);
+assert.match(pages, /<FAQ localized=\{localized\} items=\{faqItems\} \/>/);
 assert.match(pages, /<ProjectCards localized \/>/);
 assert.match(
   pages,
@@ -339,79 +345,63 @@ assert.match(
 console.log(
   "PASS: Services overview Arabic and English content and route-specific localization are present.",
 );
-assert.match(pages, /تطوير الويب/);
-assert.match(pages, /من المواقع المؤسسية إلى المنصات الرقمية المتكاملة/);
-assert.match(pages, /حالات استخدام عملية/);
-assert.match(pages, /تطبيقات الويب/);
-assert.match(pages, /تطوير واجهات الويب/);
-assert.match(pages, /دعوات الزفاف/);
-assert.match(pages, /التجارة الإلكترونية/);
-assert.match(pages, /المواقع المؤسسية/);
-assert.match(pages, /الخدمات الخلفية والتكاملات/);
+
+// Web Development service page
+assert.match(pages, /تصميم وتطوير المواقع الإلكترونية/);
+assert.match(pages, /نساعد الشركات والأعمال في مصر والإسكندرية/);
+assert.match(pages, /Corporate Website Design/);
+assert.match(pages, /Custom Web Development/);
+assert.match(pages, /E-commerce Development/);
+assert.match(pages, /Web Applications & Platforms/);
+assert.match(pages, /Frontend, Backend & Integrations/);
 assert.match(
   pages,
-  /<Section29 \/>\s*<Section30 \/>\s*<Section7 localized \/>\s*<Section17 localized \/>/,
+  /<Section29 \/>[\s\S]*?<Section30 \/>[\s\S]*?<Section7 localized \/>[\s\S]*?<Section35 service="web-development" \/>[\s\S]*?webDevelopmentFaqs[\s\S]*?arabicWebDevelopmentFaqs[\s\S]*?<Section17 localized \/>/,
 );
-assert.match(pages, /From corporate websites to complete business platforms/);
-assert.match(pages, /PRACTICAL USE CASES/);
 assert.match(
   readFileSync("src/styles.css", "utf8"),
   /main\[data-route="\/services\/web-development"\]/,
 );
 console.log(
-  "PASS: Web Development page Arabic and English content and route-specific localization are present.",
+  "PASS: Web Development page Arabic and English content, related links, FAQs, and route-specific localization are present.",
 );
-assert.match(pages, /تحليلات البيانات وذكاء الأعمال/);
+
+// Data Analytics service page
+assert.match(pages, /تحليل البيانات وذكاء الأعمال/);
+assert.match(pages, /تساعدك Solvixy على فهم أداء أعمالك/);
+assert.match(pages, /Power BI Dashboard Development/);
+assert.match(pages, /Business Intelligence & KPI Reporting/);
+assert.match(pages, /Sales & Customer Analytics/);
+assert.match(pages, /Automated Reporting/);
 assert.match(
   pages,
-  /افهم ما يحدث داخل أعمالك من خلال تقارير واضحة موثوقة وتحليلات قابلة للتنفيذ/,
+  /<Section33 \/>[\s\S]*?<Section34 \/>[\s\S]*?<Section7 localized \/>[\s\S]*?<Section35 service="data-analytics" \/>[\s\S]*?dataAnalyticsFaqs[\s\S]*?arabicDataAnalyticsFaqs[\s\S]*?<Section17 localized \/>/,
 );
-assert.match(pages, /لوحات تفاعلية/);
-assert.match(pages, /تحليلات العملاء/);
-assert.match(pages, /إعداد البيانات/);
-assert.match(pages, /توقع المبيعات/);
-assert.match(pages, /التقارير الآلية/);
-assert.match(
-  pages,
-  /<Section33 \/>\s*<Section34 \/>\s*<Section7 localized \/>\s*<Section17 localized \/>/,
-);
-assert.match(
-  pages,
-  /Understand what is happening in your business with clear, reliable reporting and actionable analysis/,
-);
-assert.match(pages, /Interactive dashboards/);
-assert.match(pages, /PRACTICAL USE CASES/);
 assert.match(
   readFileSync("src/styles.css", "utf8"),
   /main\[data-route="\/services\/data-analytics"\]/,
 );
 console.log(
-  "PASS: Data Analytics page Arabic and English content and route-specific localization are present.",
+  "PASS: Data Analytics page Arabic and English content, related links, FAQs, and route-specific localization are present.",
 );
-assert.match(pages, /الذكاء الاصطناعي والأتمتة/);
+
+// AI Automation service page
+assert.match(pages, /أتمتة الأعمال وسير العمل بالذكاء الاصطناعي/);
+assert.match(pages, /تساعدك Solvixy على تحسين عمليات أعمالك/);
+assert.match(pages, /AI Assistants & AI Agents/);
+assert.match(pages, /Intelligent Chatbots/);
+assert.match(pages, /AI Document Processing/);
+assert.match(pages, /System & AI Integrations/);
 assert.match(
   pages,
-  /نبني ميزات ذكية وأتمتة هادفة لتوفير الوقت ودعم العمليات اليومية/,
+  /<Section31 \/>[\s\S]*?<Section32 \/>[\s\S]*?<Section7 localized \/>[\s\S]*?<Section35 service="ai-automation" \/>[\s\S]*?aiAutomationFaqs[\s\S]*?arabicAiAutomationFaqs[\s\S]*?<Section17 localized \/>/,
 );
-assert.match(pages, /المساعدات الذكية/);
-assert.match(pages, /معالجة المستندات/);
-assert.match(pages, /أتمتة سير العمل/);
-assert.match(pages, /المحادثات الذكية/);
-assert.match(pages, /البحث المدعوم بالذكاء الاصطناعي/);
-assert.match(pages, /تكامل الذكاء الاصطناعي/);
-assert.match(
-  pages,
-  /<Section31 \/>\s*<Section32 \/>\s*<Section7 localized \/>\s*<Section17 localized \/>/,
-);
-assert.match(pages, /AI & Intelligent Automation/);
-assert.match(pages, /Build purposeful AI features and automations/);
-assert.match(pages, /Knowledge-grounded assistants/);
 assert.match(
   readFileSync("src/styles.css", "utf8"),
   /main\[data-route="\/services\/ai-automation"\]/,
 );
 console.log(
-  "PASS: AI Automation page Arabic and English content and route-specific localization are present.",
+  "PASS: AI Automation page Arabic and English content, related links, FAQs, and route-specific localization are present.",
 );
 assert.match(pages, /أعمالنا على أرض الواقع/);
 assert.match(pages, /مشاريع حقيقية\. احتياجات أعمال حقيقية/);
@@ -457,7 +447,6 @@ assert.match(
 console.log(
   "PASS: Projects, project details, Contact page, Arabic/English WhatsApp, and route navigation localization are present.",
 );
-
 const vite = await createServer({
   configFile: "vite.config.ts",
   appType: "custom",

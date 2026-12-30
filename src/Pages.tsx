@@ -10,7 +10,16 @@ import {
   StockingIcon,
 } from "./WinterIcons";
 import { useWinterTheme } from "./WinterContext";
-import { arabicServices, services } from "./data";
+import {
+  arabicServices,
+  services,
+  webDevelopmentFaqs,
+  arabicWebDevelopmentFaqs,
+  dataAnalyticsFaqs,
+  arabicDataAnalyticsFaqs,
+  aiAutomationFaqs,
+  arabicAiAutomationFaqs,
+} from "./data";
 
 import {
   Discovery,
@@ -1420,9 +1429,20 @@ function Section18() {
   );
 }
 
-function Section19({ localized = false }: { localized?: boolean } = {}) {
+function Section19({
+  localized = false,
+  items,
+}: {
+  localized?: boolean;
+  items?: {
+    en: ReadonlyArray<readonly [string, string]>;
+    ar: ReadonlyArray<readonly [string, string]>;
+  };
+} = {}) {
   const locale = useLocale();
   const arabic = localized && locale === "ar";
+  const faqItems = items ? (arabic ? items.ar : items.en) : undefined;
+
   return (
     <section className={"section neutral"} id={"faq"}>
       <div className={"wrap faq-layout"}>
@@ -1435,16 +1455,164 @@ function Section19({ localized = false }: { localized?: boolean } = {}) {
           <h2>{arabic ? "أسئلة قبل البدء." : "Questions before we begin."}</h2>
           <p>
             {arabic
-              ? "بعض النقاط التي يستحق مناقشتها قبل بدء المشروع."
-              : "A few things worth discussing before starting a project."}
+              ? "إجابات عن بعض الأسئلة الشائعة حول خدماتنا."
+              : "Answers to common questions about our services."}
           </p>
         </div>
-        <FAQ localized={localized} />
+        <FAQ localized={localized} items={faqItems} />
       </div>
     </section>
   );
 }
+function Section35({
+  service,
+}: {
+  service: "web-development" | "data-analytics" | "ai-automation";
+}) {
+  const locale = useLocale();
+  const arabic = locale === "ar";
+  const prefix = arabic ? "/ar" : "";
 
+  const related =
+    service === "web-development"
+      ? [
+          {
+            type: arabic ? "خدمة ذات صلة" : "RELATED SERVICE",
+            title: arabic
+              ? "تحليل البيانات وذكاء الأعمال"
+              : "Data Analytics & BI",
+            description: arabic
+              ? "حوّل بيانات نشاطك إلى تقارير ولوحات معلومات تساعدك على متابعة الأداء."
+              : "Turn business data into reports and dashboards that help you monitor performance.",
+            href: "/services/data-analytics",
+          },
+          {
+            type: arabic ? "خدمة ذات صلة" : "RELATED SERVICE",
+            title: arabic ? "أتمتة الأعمال بالذكاء الاصطناعي" : "AI Automation",
+            description: arabic
+              ? "اربط الأنظمة ونظّم المهام المتكررة من خلال حلول الأتمتة."
+              : "Connect systems and organize repetitive tasks through automation solutions.",
+            href: "/services/ai-automation",
+          },
+          {
+            type: arabic ? "مشروع عميل" : "CLIENT PROJECT",
+            title: "Fluenzy Academy",
+            description: arabic
+              ? "موقع تعريفي لأكاديمية تعليم اللغة الإنجليزية."
+              : "A business website for an English language academy.",
+            href: "/projects/fluenzy-academy",
+          },
+          {
+            type: arabic ? "مشروع عميل" : "CLIENT PROJECT",
+            title: "Hallaniyat Island",
+            description: arabic
+              ? "موقع لأنشطة الغوص والبحر مع وظائف إدارية."
+              : "A diving and marine activities website with administrative functionality.",
+            href: "/projects/hallaniyat-island",
+          },
+          {
+            type: arabic ? "مشروع مفاهيمي" : "CONCEPT WORK",
+            title: arabic
+              ? "مفهوم موقع دعوة زفاف"
+              : "Wedding Invitation Concept",
+            description: arabic
+              ? "استكشف نموذجًا لموقع دعوة زفاف رقمي."
+              : "Explore an independently developed digital wedding invitation concept.",
+            href: "/projects/wedding-invitation",
+          },
+        ]
+      : service === "data-analytics"
+        ? [
+            {
+              type: arabic ? "خدمة ذات صلة" : "RELATED SERVICE",
+              title: arabic ? "تطوير الويب" : "Web Development",
+              description: arabic
+                ? "طوّر موقعك أو منصتك الرقمية بما يتناسب مع احتياجات أعمالك."
+                : "Build a website or digital platform around your business requirements.",
+              href: "/services/web-development",
+            },
+            {
+              type: arabic ? "خدمة ذات صلة" : "RELATED SERVICE",
+              title: arabic
+                ? "أتمتة الأعمال بالذكاء الاصطناعي"
+                : "AI Automation",
+              description: arabic
+                ? "نظّم العمليات واربط الأدوات والأنظمة المستخدمة في نشاطك."
+                : "Organize processes and connect the tools and systems your business uses.",
+              href: "/services/ai-automation",
+            },
+            {
+              type: arabic ? "مشروع مفاهيمي" : "CONCEPT WORK",
+              title: arabic ? "لوحة بيانات الموظفين" : "Employees Dashboard",
+              description: arabic
+                ? "لوحة معلومات مفاهيمية لمتابعة بيانات الموظفين ومؤشرات الموارد البشرية."
+                : "An illustrative dashboard concept for employee data and workforce metrics.",
+              href: "/projects/employees-dashboard",
+            },
+            {
+              type: arabic ? "مشروع مفاهيمي" : "CONCEPT WORK",
+              title: arabic ? "لوحة البيانات المالية" : "Financial Dashboard",
+              description: arabic
+                ? "لوحة معلومات مفاهيمية لمتابعة المؤشرات المالية وتحليل الأداء."
+                : "An illustrative dashboard concept for financial metrics and performance analysis.",
+              href: "/projects/financial-dashboard",
+            },
+          ]
+        : [
+            {
+              type: arabic ? "خدمة ذات صلة" : "RELATED SERVICE",
+              title: arabic ? "تطوير الويب" : "Web Development",
+              description: arabic
+                ? "أنشئ تطبيقات ومنصات ويب يمكن دمجها مع سير العمل في نشاطك."
+                : "Build web applications and platforms that can connect with your business workflows.",
+              href: "/services/web-development",
+            },
+            {
+              type: arabic ? "خدمة ذات صلة" : "RELATED SERVICE",
+              title: arabic
+                ? "تحليل البيانات وذكاء الأعمال"
+                : "Data Analytics & BI",
+              description: arabic
+                ? "استفد من تحليل البيانات ولوحات المعلومات لمتابعة نتائج الأتمتة."
+                : "Use data analysis and dashboards to monitor the outcomes of your automation workflows.",
+              href: "/services/data-analytics",
+            },
+          ];
+
+  return (
+    <section className={"section neutral service-related"} id={"related"}>
+      <div className={"wrap"}>
+        <div className={"section-heading"}>
+          <div className={"eyebrow"}>
+            <span className={"mini-line"}></span>
+            {arabic ? "استكشف المزيد" : "EXPLORE MORE"}
+          </div>
+          <h2>
+            {arabic ? "خدمات ومشاريع ذات صلة." : "Related services & work."}
+          </h2>
+          <p>
+            {arabic
+              ? "اكتشف خدمات أخرى ومشاريع مرتبطة بمجال هذه الخدمة."
+              : "Explore other services and projects related to this area."}
+          </p>
+        </div>
+
+        <div className={"service-related-grid"}>
+          {related.map((item) => (
+            <article className={"service-related-card"} key={item.href}>
+              <span className={"mono"}>{item.type}</span>
+              <h3>{item.title}</h3>
+              <p>{item.description}</p>
+              <Link className={"text-link"} to={`${prefix}${item.href}`}>
+                {arabic ? "استكشف المزيد" : "Explore"} →
+              </Link>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
 function Section20({ localized = false }: { localized?: boolean } = {}) {
   const locale = useLocale();
   const arabic = localized && locale === "ar";
@@ -2836,13 +3004,15 @@ function Section29() {
         {arabic ? "الويب" : "WEB"}
       </div>
       <h1>
-        {arabic ? "تطوير الويب" : "Web Development"}
+        {arabic
+          ? " تصميم وتطوير المواقع الإلكترونية"
+          : "Web Development for Businesses"}
         <span className={"lime-dot"}>{"."}</span>
       </h1>
       <p>
         {arabic
-          ? "من المواقع المؤسسية إلى المنصات الرقمية المتكاملة، نبني تجارب متجاوبة حول احتياجات المستخدمين وأهداف أعمالك."
-          : "From corporate websites to complete business platforms, we build responsive experiences around your users and objectives."}
+          ? "نساعد الشركات والأعمال في مصر والإسكندرية على بناء حضور رقمي احترافي من خلال تصميم وتطوير مواقع إلكترونية تجمع بين تجربة المستخدم الجيدة والأداء والوظائف التي يحتاجها نشاطك. سواء كنت تحتاج إلى موقع تعريفي لشركتك أو متجر إلكتروني أو منصة مخصصة، نعمل معك لتحديد الحل المناسب لأهدافك."
+          : "We help businesses across Egypt, including Alexandria, build a professional digital presence through websites designed around their goals, customers and operations. From corporate websites and e-commerce stores to custom web platforms, we work with you to define and develop the right solution."}
       </p>
     </motion.section>
   );
@@ -2853,49 +3023,55 @@ function Section30() {
   const arabic = locale === "ar";
   const webDevelopmentExamples = arabic
     ? [
-        ["تطبيقات الويب", "بوابات للعملاء ومنصات الحجز وأنظمة إدارة الأعمال."],
         [
-          "تطوير واجهات الويب",
-          "واجهات متجاوبة وسهلة الاستخدام وتجارب منتجات تفاعلية.",
+          "تصميم مواقع الشركات",
+          "مواقع احترافية تعرض خدمات شركتك وهويتها وتساعد العملاء على فهم نشاطك والتواصل معك.",
         ],
         [
-          "دعوات الزفاف",
-          "دعوات رقمية مخصصة تتضمن تفاصيل المناسبة والعدّاد وخيارات تأكيد الحضور.",
+          "تطوير مواقع مخصصة",
+          "حلول ويب مصممة حول احتياجات العمل والوظائف المطلوبة بدلًا من الاعتماد على قوالب جاهزة.",
         ],
         [
-          "التجارة الإلكترونية",
-          "فهارس المنتجات ومتاجر رقمية وتجارب تسوّق مبسطة.",
+          "تطوير المتاجر الإلكترونية",
+          "متاجر رقمية لعرض المنتجات وتنظيم الكتالوجات وتوفير تجربة تسوق واضحة للعملاء.",
         ],
-        ["المواقع المؤسسية", "صفحات تعرّف احترافية وحافظات أعمال للشركات."],
         [
-          "الخدمات الخلفية والتكاملات",
-          "واجهات برمجية ومصادقة وتكاملات سير العمل عند الحاجة.",
+          "تطبيقات ومنصات الويب",
+          "بوابات للعملاء ومنصات الحجز وأنظمة إدارة الأعمال والتطبيقات التفاعلية.",
+        ],
+        [
+          "الواجهات الخلفية والتكاملات",
+          "تطوير واجهات المستخدم والخدمات الخلفية وربط الأنظمة وواجهات API عند الحاجة.",
+        ],
+        [
+          "مواقع متعددة اللغات",
+          "مواقع تدعم العربية والإنجليزية مع مراعاة اتجاه الكتابة وتجربة المستخدم في كل لغة.",
         ],
       ]
     : [
         [
-          "Web applications",
-          "Customer portals, booking platforms and business management systems.",
+          "Corporate Website Design",
+          "Professional websites that present your company, services and brand while helping customers understand and contact your business.",
         ],
         [
-          "Frontend development",
-          "Responsive, accessible interfaces and interactive product experiences.",
+          "Custom Web Development",
+          "Web solutions designed around your business requirements and functionality instead of relying on generic templates.",
         ],
         [
-          "Wedding invitations",
-          "Personalized digital invitations, event details, countdowns and RSVP experiences.",
+          "E-commerce Development",
+          "Online stores for presenting products, organizing catalogs and providing customers with a clear shopping experience.",
         ],
         [
-          "E-commerce",
-          "Product catalogs, storefronts and streamlined shopping experiences.",
+          "Web Applications & Platforms",
+          "Customer portals, booking platforms, business management systems and interactive applications.",
         ],
         [
-          "Corporate websites",
-          "Professional landing pages and company portfolios.",
+          "Frontend, Backend & Integrations",
+          "User interfaces, backend services, system connections and API integrations where required.",
         ],
         [
-          "Backend & integrations",
-          "APIs, authentication and business workflow integrations where required.",
+          "Multilingual Websites",
+          "Websites supporting Arabic and English, with attention to language direction and user experience.",
         ],
       ];
   return (
@@ -2953,13 +3129,15 @@ function Section31() {
         {arabic ? "الذكاء والذكاء الاصطناعي" : "AI"}
       </div>
       <h1>
-        {arabic ? "الذكاء الاصطناعي والأتمتة" : "AI & Intelligent Automation"}
+        {arabic
+          ? "أتمتة الأعمال وسير العمل بالذكاء الاصطناعي"
+          : "AI Automation & Intelligent Workflows"}
         <span className={"lime-dot"}>{"."}</span>
       </h1>
       <p>
         {arabic
-          ? "نبني ميزات ذكية وأتمتة هادفة لتوفير الوقت ودعم العمليات اليومية."
-          : "Build purposeful AI features and automations that save time and support everyday operations."}
+          ? "تساعدك Solvixy على تحسين عمليات أعمالك من خلال حلول الأتمتة والذكاء الاصطناعي، بدءًا من المهام المتكررة وربط الأنظمة وصولًا إلى المساعدات الذكية ووكلاء الذكاء الاصطناعي ومعالجة المستندات. نعمل على اختيار الحل المناسب لطبيعة عملك واحتياجاتك."
+          : "We help businesses improve their operations through practical automation and AI solutions, from repetitive workflows and system integrations to intelligent assistants, AI agents and document processing. Each solution is designed around the business process and the outcome you want to achieve."}
       </p>
     </motion.section>
   );
@@ -2971,51 +3149,54 @@ function Section32() {
   const examples = arabic
     ? [
         [
-          "المساعدات الذكية",
-          "مساعدات مبنية على المعرفة للدعم والمعلومات الداخلية.",
+          "أتمتة عمليات الأعمال",
+          "تقليل المهام اليدوية المتكررة وتنظيم خطوات العمل اليومية بين الأفراد والأنظمة.",
         ],
-        ["معالجة المستندات", "استخراج وتنظيم المعلومات من الفواتير والنماذج."],
         [
           "أتمتة سير العمل",
-          "ربط الموافقات والإشعارات والمهام التجارية الروتينية.",
+          "ربط المهام والموافقات والإشعارات والإجراءات المتتابعة في تدفقات عمل أكثر كفاءة.",
         ],
         [
-          "المحادثات الذكية",
-          "الإجابة عن الأسئلة الشائعة وتحويل الطلبات المعقدة إلى أفراد.",
+          "المساعدات الذكية ووكلاء الذكاء الاصطناعي",
+          "مساعدات ووكلاء ذكيون لدعم المستخدمين والوصول إلى المعلومات وتنفيذ مهام محددة وفق الصلاحيات.",
         ],
         [
-          "البحث المدعوم بالذكاء الاصطناعي",
-          "العثور على المعلومات ذات الصلة عبر مستندات الأعمال.",
+          "روبوتات المحادثة الذكية",
+          "واجهات محادثة للإجابة عن استفسارات العملاء وتوجيه الطلبات التي تحتاج إلى تدخل بشري.",
         ],
         [
-          "تكامل الذكاء الاصطناعي",
-          "إضافة قدرات نماذج مناسبة إلى التطبيقات القائمة.",
+          "معالجة المستندات بالذكاء الاصطناعي",
+          "استخراج المعلومات من الفواتير والنماذج والمستندات وتنظيمها لتسهيل التعامل معها.",
+        ],
+        [
+          "تكامل الأنظمة والذكاء الاصطناعي",
+          "ربط الأدوات والتطبيقات الحالية وإضافة قدرات الذكاء الاصطناعي إلى سير العمل عند الحاجة.",
         ],
       ]
     : [
         [
-          "AI assistants",
-          "Knowledge-grounded assistants for support and internal information.",
+          "Business Process Automation",
+          "Reduce repetitive manual tasks and organize everyday operations across people and systems.",
         ],
         [
-          "Document processing",
-          "Extract and organize information from invoices and forms.",
+          "Workflow Automation",
+          "Connect tasks, approvals, notifications and sequential processes into more efficient workflows.",
         ],
         [
-          "Workflow automation",
-          "Connect routine approvals, notifications and business tasks.",
+          "AI Assistants & AI Agents",
+          "Intelligent assistants and agents that support users, retrieve information and perform defined tasks within agreed permissions.",
         ],
         [
-          "Intelligent chatbots",
-          "Answer common questions and route complex requests to people.",
+          "Intelligent Chatbots",
+          "Conversational interfaces that answer customer enquiries and route requests requiring human support.",
         ],
         [
-          "AI-powered search",
-          "Find relevant information across business documents.",
+          "AI Document Processing",
+          "Extract and organize information from invoices, forms and business documents.",
         ],
         [
-          "AI integration",
-          "Add suitable model capabilities to existing applications.",
+          "System & AI Integrations",
+          "Connect existing tools and applications and introduce suitable AI capabilities into business workflows.",
         ],
       ];
   return (
@@ -3074,14 +3255,14 @@ function Section33() {
       </div>
       <h1>
         {arabic
-          ? "تحليلات البيانات وذكاء الأعمال"
+          ? "تحليل البيانات وذكاء الأعمال"
           : "Data Analytics & Business Intelligence"}
         <span className={"lime-dot"}>{"."}</span>
       </h1>
       <p>
         {arabic
-          ? "افهم ما يحدث داخل أعمالك من خلال تقارير واضحة موثوقة وتحليلات قابلة للتنفيذ."
-          : "Understand what is happening in your business with clear, reliable reporting and actionable analysis."}
+          ? "تساعدك Solvixy على فهم أداء أعمالك من خلال تنظيم البيانات وتحليلها وتحويلها إلى تقارير ولوحات معلومات تفاعلية. نعمل على تجهيز البيانات وربط مصادرها وبناء لوحات Power BI وتقارير الأداء التي تساعدك على متابعة مؤشرات شركتك واتخاذ قرارات أكثر استنارة."
+          : "We help businesses make better use of their data through structured analysis, interactive Power BI dashboards and clear reporting. From preparing data across multiple sources to tracking business performance, we build reporting solutions around the questions your business needs to answer."}
       </p>
     </motion.section>
   );
@@ -3093,45 +3274,54 @@ function Section34() {
   const examples = arabic
     ? [
         [
-          "لوحات تفاعلية",
-          "تابع المبيعات والإيرادات ومؤشرات الأداء من مكان واحد.",
-        ],
-        ["ذكاء الأعمال", "تقارير تنفيذية ورؤى تشغيلية تدعم اتخاذ القرار."],
-        ["تحليلات العملاء", "افهم معدلات الاحتفاظ والسلوك وأنماط الشراء."],
-        ["إعداد البيانات", "تنظيف ودمج وتحويل البيانات من مصادر متعددة."],
-        [
-          "توقع المبيعات",
-          "استكشف اتجاهات الطلب والسيناريوهات المستقبلية المحتملة.",
+          "تحليل بيانات الأعمال",
+          "تحليل بيانات الشركة لفهم الأداء واكتشاف الاتجاهات والأنماط التي تدعم اتخاذ القرارات.",
         ],
         [
-          "التقارير الآلية",
-          "تقارير قابلة للتكرار تقلل العمل اليدوي في جداول البيانات.",
+          "تطوير لوحات Power BI",
+          "لوحات معلومات تفاعلية لعرض البيانات ومتابعة المبيعات والإيرادات ومؤشرات الأداء.",
+        ],
+        [
+          "ذكاء الأعمال ومؤشرات الأداء",
+          "تقارير واضحة ومؤشرات KPI تساعد على متابعة الأهداف والأداء التشغيلي.",
+        ],
+        [
+          "تنظيف البيانات وتجهيزها",
+          "تنظيم البيانات وتنظيفها ودمجها وتحويلها لتصبح جاهزة للتحليل وإعداد التقارير.",
+        ],
+        [
+          "تحليل المبيعات والعملاء",
+          "فهم أداء المبيعات وسلوك العملاء وأنماط الشراء والاتجاهات المرتبطة بها.",
+        ],
+        [
+          "أتمتة التقارير",
+          "إعداد تقارير قابلة للتحديث والتكرار لتقليل العمل اليدوي وتحسين متابعة الأداء.",
         ],
       ]
     : [
         [
-          "Interactive dashboards",
-          "Track sales, revenue and performance indicators in one place.",
+          "Business Data Analytics",
+          "Analyze business data to understand performance and identify trends and patterns that support better decisions.",
         ],
         [
-          "Business intelligence",
-          "Executive reports and operational insights for informed decisions.",
+          "Power BI Dashboard Development",
+          "Interactive dashboards for exploring data and tracking sales, revenue and business performance indicators.",
         ],
         [
-          "Customer analytics",
-          "Understand retention, behavior and purchasing patterns.",
+          "Business Intelligence & KPI Reporting",
+          "Clear reports and key performance indicators that help monitor business goals and operational performance.",
         ],
         [
-          "Data preparation",
-          "Clean, combine and transform data from multiple sources.",
+          "Data Cleaning & Preparation",
+          "Organize, clean, combine and transform data so it is ready for analysis and reporting.",
         ],
         [
-          "Sales forecasting",
-          "Explore demand trends and potential future scenarios.",
+          "Sales & Customer Analytics",
+          "Understand sales performance, customer behavior, purchasing patterns and related trends.",
         ],
         [
-          "Automated reporting",
-          "Repeatable reports that reduce manual spreadsheet work.",
+          "Automated Reporting",
+          "Build repeatable, refreshable reports that reduce manual work and improve performance monitoring.",
         ],
       ];
   return (
@@ -4804,28 +4994,28 @@ export const routeMetadata: Record<string, RouteMetadata> = {
       "View a financial analytics concept presenting sales, profit, units, discounts, country comparisons, product rankings, and customer segments.",
   },
   "/services/web-development": {
-    title: "Web Development. | SOLVIXY",
+    title: "Web Development Company in Egypt | Solvixy",
     description:
-      "Explore web development services for responsive websites, web applications, business platforms, e-commerce, and workflow integrations.",
-    ogTitle: "Web Development. | SOLVIXY",
+      "Solvixy designs and develops professional business websites, e-commerce stores and custom web platforms for businesses across Egypt, including Alexandria.",
+    ogTitle: "Web Development Company in Egypt | Solvixy",
     ogDescription:
-      "Explore web development services for responsive websites, web applications, business platforms, e-commerce, and workflow integrations.",
+      "Solvixy designs and develops professional business websites, e-commerce stores and custom web platforms for businesses across Egypt, including Alexandria.",
   },
   "/services/ai-automation": {
-    title: "AI & Intelligent Automation. | SOLVIXY",
+    title: "AI Automation Services for Businesses | Solvixy",
     description:
-      "Explore practical AI and automation use cases including assistants, document processing, workflow automation, search, and application integrations.",
-    ogTitle: "AI & Intelligent Automation. | SOLVIXY",
+      "Improve business efficiency with workflow automation, AI assistants, chatbots, AI agents, document processing and intelligent system integrations from Solvixy.",
+    ogTitle: "AI Automation Services for Businesses | Solvixy",
     ogDescription:
-      "Explore practical AI and automation use cases including assistants, document processing, workflow automation, search, and application integrations.",
+      "Improve business efficiency with workflow automation, AI assistants, chatbots, AI agents, document processing and intelligent system integrations from Solvixy.",
   },
   "/services/data-analytics": {
-    title: "Data Analytics & Business Intelligence. | SOLVIXY",
+    title: "Data Analytics & BI Services for Businesses | Solvixy",
     description:
-      "Explore data analytics and business intelligence use cases including dashboards, reporting, customer analysis, data preparation, and sales forecasting.",
-    ogTitle: "Data Analytics & Business Intelligence. | SOLVIXY",
+      "Turn business data into actionable insights with Power BI dashboards, interactive reporting, data analysis and business intelligence solutions from Solvixy.",
+    ogTitle: "Data Analytics & BI Services for Businesses | Solvixy",
     ogDescription:
-      "Explore data analytics and business intelligence use cases including dashboards, reporting, customer analysis, data preparation, and sales forecasting.",
+      "Turn business data into actionable insights with Power BI dashboards, interactive reporting, data analysis and business intelligence solutions from Solvixy.",
   },
 };
 
@@ -4911,28 +5101,28 @@ export const arabicRouteMetadata: Record<string, RouteMetadata> = {
       "اطّلع على مفهوم للتحليلات المالية يعرض المبيعات والأرباح والوحدات والخصومات ومقارنات الدول وترتيب المنتجات وشرائح العملاء.",
   },
   "/services/web-development": {
-    title: "تطوير الويب | SOLVIXY",
+    title: "شركة تصميم مواقع في مصر | Solvixy",
     description:
-      "استكشف خدمات تطوير مواقع الويب المتجاوبة وتطبيقات الويب ومنصات الأعمال والتجارة الإلكترونية وتكاملات سير العمل.",
-    ogTitle: "تطوير الويب | SOLVIXY",
+      "تطور Solvixy مواقع إلكترونية احترافية للشركات والأعمال في مصر والإسكندرية، من المواقع التعريفية والمتاجر الإلكترونية إلى المنصات المخصصة.",
+    ogTitle: "شركة تصميم مواقع في مصر | Solvixy",
     ogDescription:
-      "استكشف خدمات تطوير مواقع الويب المتجاوبة وتطبيقات الويب ومنصات الأعمال والتجارة الإلكترونية وتكاملات سير العمل.",
+      "تطور Solvixy مواقع إلكترونية احترافية للشركات والأعمال في مصر والإسكندرية، من المواقع التعريفية والمتاجر الإلكترونية إلى المنصات المخصصة.",
   },
   "/services/ai-automation": {
-    title: "الذكاء الاصطناعي والأتمتة الذكية | SOLVIXY",
+    title: "أتمتة الأعمال بالذكاء الاصطناعي | Solvixy",
     description:
-      "استكشف تطبيقات عملية للذكاء الاصطناعي والأتمتة، تشمل المساعدات الذكية ومعالجة المستندات وأتمتة سير العمل والبحث والتكامل مع التطبيقات.",
-    ogTitle: "الذكاء الاصطناعي والأتمتة الذكية | SOLVIXY",
+      "حسّن كفاءة أعمالك من خلال أتمتة سير العمل والمساعدات الذكية وChatbots ومعالجة المستندات وربط الأنظمة باستخدام حلول الذكاء الاصطناعي من Solvixy.",
+    ogTitle: "أتمتة الأعمال بالذكاء الاصطناعي | Solvixy",
     ogDescription:
-      "استكشف تطبيقات عملية للذكاء الاصطناعي والأتمتة، تشمل المساعدات الذكية ومعالجة المستندات وأتمتة سير العمل والبحث والتكامل مع التطبيقات.",
+      "حسّن كفاءة أعمالك من خلال أتمتة سير العمل والمساعدات الذكية وChatbots ومعالجة المستندات وربط الأنظمة باستخدام حلول الذكاء الاصطناعي من Solvixy.",
   },
   "/services/data-analytics": {
-    title: "تحليلات البيانات وذكاء الأعمال | SOLVIXY",
+    title: "تحليل البيانات وذكاء الأعمال للشركات | Solvixy",
     description:
-      "استكشف استخدامات تحليلات البيانات وذكاء الأعمال، بما فيها لوحات المعلومات والتقارير وتحليل العملاء وتجهيز البيانات والتنبؤ بالمبيعات.",
-    ogTitle: "تحليلات البيانات وذكاء الأعمال | SOLVIXY",
+      "حوّل بيانات شركتك إلى رؤى واضحة من خلال تحليل البيانات ولوحات Power BI التفاعلية وتقارير الأداء ومؤشرات الأعمال مع Solvixy.",
+    ogTitle: "تحليل البيانات وذكاء الأعمال للشركات | Solvixy",
     ogDescription:
-      "استكشف استخدامات تحليلات البيانات وذكاء الأعمال، بما فيها لوحات المعلومات والتقارير وتحليل العملاء وتجهيز البيانات والتنبؤ بالمبيعات.",
+      "حوّل بيانات شركتك إلى رؤى واضحة من خلال تحليل البيانات ولوحات Power BI التفاعلية وتقارير الأداء ومؤشرات الأعمال مع Solvixy.",
   },
 };
 
@@ -5210,6 +5400,14 @@ export const routes: Record<string, () => ReactNode> = {
       <Section29 />
       <Section30 />
       <Section7 localized />
+      <Section35 service="web-development" />
+      <Section19
+        localized
+        items={{
+          en: webDevelopmentFaqs,
+          ar: arabicWebDevelopmentFaqs,
+        }}
+      />
       <Section17 localized />
     </>
   ),
@@ -5218,6 +5416,14 @@ export const routes: Record<string, () => ReactNode> = {
       <Section31 />
       <Section32 />
       <Section7 localized />
+      <Section35 service="ai-automation" />
+      <Section19
+        localized
+        items={{
+          en: aiAutomationFaqs,
+          ar: arabicAiAutomationFaqs,
+        }}
+      />
       <Section17 localized />
     </>
   ),
@@ -5226,6 +5432,14 @@ export const routes: Record<string, () => ReactNode> = {
       <Section33 />
       <Section34 />
       <Section7 localized />
+      <Section35 service="data-analytics" />
+      <Section19
+        localized
+        items={{
+          en: dataAnalyticsFaqs,
+          ar: arabicDataAnalyticsFaqs,
+        }}
+      />
       <Section17 localized />
     </>
   ),

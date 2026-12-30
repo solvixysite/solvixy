@@ -9,7 +9,15 @@ import {
 import type { FormEvent, ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Link, useNavigate } from "react-router-dom";
-import { services, stages, faqs, socials, arabicServices, arabicStages, arabicFaqs } from "./data";
+import {
+  services,
+  stages,
+  faqs,
+  socials,
+  arabicServices,
+  arabicStages,
+  arabicFaqs,
+} from "./data";
 import { ServiceArtwork } from "./StudioHero";
 import { useReducedMotionPreference } from "./useReducedMotionPreference";
 import { useLocale } from "./locale";
@@ -83,7 +91,13 @@ function Expand({ open, children }: { open: boolean; children: ReactNode }) {
     </AnimatePresence>
   );
 }
-function ServiceCard({ index, localized = false }: { index: number; localized?: boolean }) {
+function ServiceCard({
+  index,
+  localized = false,
+}: {
+  index: number;
+  localized?: boolean;
+}) {
   const locale = useLocale();
   const arabic = localized && locale === "ar";
   const s = (arabic ? arabicServices : services)[index];
@@ -130,8 +144,12 @@ function ServiceCard({ index, localized = false }: { index: number; localized?: 
           onClick={() => setOpen(!open)}
         >
           {open
-            ? (arabic ? "إخفاء الأمثلة" : "Hide examples")
-            : (arabic ? "استكشف 6 أمثلة" : "Explore 6 examples")}
+            ? arabic
+              ? "إخفاء الأمثلة"
+              : "Hide examples"
+            : arabic
+              ? "استكشف 6 أمثلة"
+              : "Explore 6 examples"}
           <motion.span
             className="v3-plus"
             aria-hidden="true"
@@ -143,7 +161,9 @@ function ServiceCard({ index, localized = false }: { index: number; localized?: 
         <div id={id}>
           <Expand open={open}>
             <div className="v3-example-content">
-              <span className="mono">{arabic ? "حالات استخدام عملية" : "PRACTICAL USE CASES"}</span>
+              <span className="mono">
+                {arabic ? "حالات استخدام عملية" : "PRACTICAL USE CASES"}
+              </span>
               <ul>
                 {s.examples.map(([title, desc]) => (
                   <li key={title}>
@@ -162,7 +182,9 @@ function ServiceCard({ index, localized = false }: { index: number; localized?: 
     </motion.article>
   );
 }
-export function ServiceGrid({ localized = false }: { localized?: boolean } = {}) {
+export function ServiceGrid({
+  localized = false,
+}: { localized?: boolean } = {}) {
   return (
     <div className="service-grid">
       {services.map((s, index) => (
@@ -171,7 +193,9 @@ export function ServiceGrid({ localized = false }: { localized?: boolean } = {})
     </div>
   );
 }
-export function CapabilityExplorer({ localized = false }: { localized?: boolean } = {}) {
+export function CapabilityExplorer({
+  localized = false,
+}: { localized?: boolean } = {}) {
   const locale = useLocale();
   const arabic = localized && locale === "ar";
   const prefix = arabic ? "/ar" : "";
@@ -182,7 +206,9 @@ export function CapabilityExplorer({ localized = false }: { localized?: boolean 
   return (
     <motion.div
       className="system-map v3-map"
-      aria-label={arabic ? "استكشف قدراتنا الثلاث" : "Explore our three capabilities"}
+      aria-label={
+        arabic ? "استكشف قدراتنا الثلاث" : "Explore our three capabilities"
+      }
       initial={{ opacity: 0, scale: 0.98 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: reduced ? 0 : 0.55 }}
@@ -270,7 +296,9 @@ export function CapabilityExplorer({ localized = false }: { localized?: boolean 
             exit={{ opacity: 0, y: reduced ? 0 : -4 }}
             transition={{ duration: reduced ? 0 : 0.18 }}
           >
-            <span className="mono">0{active + 1} / 03 · {arabic ? "قدرة" : "CAPABILITY"}</span>
+            <span className="mono">
+              0{active + 1} / 03 · {arabic ? "قدرة" : "CAPABILITY"}
+            </span>
             <h3>{s.title}</h3>
             <p>{s.tag}</p>
           </motion.div>
@@ -326,12 +354,21 @@ export function Discovery({ localized = false }: { localized?: boolean } = {}) {
   return (
     <div className="discovery-panel">
       <div className="discovery-head">
-        <span className="mono">{arabic ? "ملخص المشروع / 01" : "PROJECT BRIEF / 01"}</span>
+        <span className="mono">
+          {arabic ? "ملخص المشروع / 01" : "PROJECT BRIEF / 01"}
+        </span>
         <strong>{arabic ? "تفاعلي" : "Interactive"}</strong>
       </div>
       <div className="discovery-body">
-        <h3>{arabic ? "01. ماذا تريد تحقيقه؟" : "01. What do you want to achieve?"}</h3>
-        <div className="goal-grid" aria-label={arabic ? "هدف المشروع" : "Project goal"}>
+        <h3>
+          {arabic
+            ? "01. ماذا تريد تحقيقه؟"
+            : "01. What do you want to achieve?"}
+        </h3>
+        <div
+          className="goal-grid"
+          aria-label={arabic ? "هدف المشروع" : "Project goal"}
+        >
           {localizedGoals.map((g, i) => (
             <motion.button
               whileTap={{ scale: 0.97 }}
@@ -346,7 +383,10 @@ export function Discovery({ localized = false }: { localized?: boolean } = {}) {
           ))}
         </div>
         <h3>{arabic ? "02. أين أنت الآن؟" : "02. Where are you today?"}</h3>
-        <div className="phase-grid" aria-label={arabic ? "مرحلة المشروع" : "Project stage"}>
+        <div
+          className="phase-grid"
+          aria-label={arabic ? "مرحلة المشروع" : "Project stage"}
+        >
           {localizedPhases.map((p, i) => (
             <motion.button
               whileTap={{ scale: 0.97 }}
@@ -361,7 +401,9 @@ export function Discovery({ localized = false }: { localized?: boolean } = {}) {
           ))}
         </div>
         <div className="discovery-result" aria-live="polite">
-          <span className="mono">{arabic ? "نقطة البداية المقترحة" : "SUGGESTED STARTING POINT"}</span>
+          <span className="mono">
+            {arabic ? "نقطة البداية المقترحة" : "SUGGESTED STARTING POINT"}
+          </span>
           <motion.div
             key={`${goal}-${stage}`}
             initial={{ opacity: 0 }}
@@ -384,7 +426,8 @@ export function Discovery({ localized = false }: { localized?: boolean } = {}) {
               navigate(`${prefix}/contact`);
             }}
           >
-            {arabic ? "متابعة بهذا الملخص" : "Continue with this brief"} <Arrow />
+            {arabic ? "متابعة بهذا الملخص" : "Continue with this brief"}{" "}
+            <Arrow />
           </button>
           <p className="discovery-note">
             {arabic
@@ -397,7 +440,9 @@ export function Discovery({ localized = false }: { localized?: boolean } = {}) {
   );
 }
 
-export function ContactForm({ localized = false }: { localized?: boolean } = {}) {
+export function ContactForm({
+  localized = false,
+}: { localized?: boolean } = {}) {
   const { brief } = useContext(BriefContext);
   const form = useRef<HTMLFormElement>(null);
   const locale = useLocale();
@@ -413,18 +458,18 @@ export function ContactForm({ localized = false }: { localized?: boolean } = {})
         ["الخدمة المطلوبة", "service"],
         ["ميزانية المشروع", "budget"],
         ["وصف المشروع", "description"],
-      ].map(([label, key]) => {
-        const raw = String(fd.get(key) || "");
-        return `${label}: ${key === "name" ? raw.trim() : raw}`;
-      }).join("\n");
+      ]
+        .map(([label, key]) => {
+          const raw = String(fd.get(key) || "");
+          return `${label}: ${key === "name" ? raw.trim() : raw}`;
+        })
+        .join("\n");
     }
     return ["name", "email", "company", "service", "budget", "description"]
-      .map(
-        (k) => {
-          const raw = String(fd.get(k) || "");
-          return `${k[0].toUpperCase() + k.slice(1)}: ${k === "name" ? raw.trim() : raw}`;
-        },
-      )
+      .map((k) => {
+        const raw = String(fd.get(k) || "");
+        return `${k[0].toUpperCase() + k.slice(1)}: ${k === "name" ? raw.trim() : raw}`;
+      })
       .join("\n");
   };
 
@@ -470,7 +515,9 @@ Please let me know the next steps.`;
     >
       <div className="form-title">
         <h3>{arabic ? "أخبرنا عن مشروعك" : "Tell us about your project"}</h3>
-        <span className="mono">/ {arabic ? "ملخص المشروع" : "PROJECT BRIEF"}</span>
+        <span className="mono">
+          / {arabic ? "ملخص المشروع" : "PROJECT BRIEF"}
+        </span>
       </div>
 
       {brief && (
@@ -492,7 +539,9 @@ Please let me know the next steps.`;
             required
             onInvalid={(event) =>
               event.currentTarget.setCustomValidity(
-                arabic ? "يرجى إدخال الاسم الكامل." : "Please enter your full name.",
+                arabic
+                  ? "يرجى إدخال الاسم الكامل."
+                  : "Please enter your full name.",
               )
             }
             onChange={(event) => event.currentTarget.setCustomValidity("")}
@@ -518,7 +567,9 @@ Please let me know the next steps.`;
             name="company"
             autoComplete="organization"
             maxLength={150}
-            placeholder={arabic ? "الشركة أو المؤسسة" : "Company or organization"}
+            placeholder={
+              arabic ? "الشركة أو المؤسسة" : "Company or organization"
+            }
           />
         </label>
 
@@ -528,16 +579,31 @@ Please let me know the next steps.`;
             name="service"
             defaultValue={brief?.service || ""}
             required
-            onInvalid={arabic ? (event) => event.currentTarget.setCustomValidity("يرجى اختيار الخدمة المطلوبة.") : undefined}
-            onChange={arabic ? (event) => event.currentTarget.setCustomValidity("") : undefined}
+            onInvalid={
+              arabic
+                ? (event) =>
+                    event.currentTarget.setCustomValidity(
+                      "يرجى اختيار الخدمة المطلوبة.",
+                    )
+                : undefined
+            }
+            onChange={
+              arabic
+                ? (event) => event.currentTarget.setCustomValidity("")
+                : undefined
+            }
           >
             <option disabled value="">
               {arabic ? "اختر خدمة" : "Select a service"}
             </option>
             {(arabic ? arabicServices : services).map((s, index) => (
-              <option key={s.slug} value={s.title}>{s.title}</option>
+              <option key={s.slug} value={s.title}>
+                {s.title}
+              </option>
             ))}
-            <option>{arabic ? "خدمة أخرى / غير متأكد بعد" : "Other / not sure yet"}</option>
+            <option>
+              {arabic ? "خدمة أخرى / غير متأكد بعد" : "Other / not sure yet"}
+            </option>
           </select>
         </label>
       </div>
@@ -547,7 +613,11 @@ Please let me know the next steps.`;
         <input
           name="budget"
           maxLength={100}
-          placeholder={arabic ? "النطاق والعملة إن كانت معروفة" : "Range and currency, if known"}
+          placeholder={
+            arabic
+              ? "النطاق والعملة إن كانت معروفة"
+              : "Range and currency, if known"
+          }
         />
       </label>
 
@@ -558,7 +628,11 @@ Please let me know the next steps.`;
           defaultValue={brief?.description || ""}
           minLength={10}
           maxLength={5000}
-          placeholder={arabic ? "المشكلة والأهداف وأي تفاصيل أخرى ينبغي معرفتها…" : "The problem, goals, and anything we should know…"}
+          placeholder={
+            arabic
+              ? "المشكلة والأهداف وأي تفاصيل أخرى ينبغي معرفتها…"
+              : "The problem, goals, and anything we should know…"
+          }
           rows={4}
         />
       </label>
@@ -581,11 +655,18 @@ Please let me know the next steps.`;
   );
 }
 
-export function FAQ({ localized = false }: { localized?: boolean } = {}) {
+export function FAQ({
+  localized = false,
+  items,
+}: {
+  localized?: boolean;
+  items?: ReadonlyArray<readonly [string, string]>;
+} = {}) {
   const locale = useLocale();
-  const entries = localized && locale === "ar" ? arabicFaqs : faqs;
+  const entries = items ?? (localized && locale === "ar" ? arabicFaqs : faqs);
   const [open, setOpen] = useState<number | null>(null);
   const id = useId();
+
   return (
     <div className="faq-list">
       {entries.map(([q, a], i) => (
@@ -654,7 +735,11 @@ export function Process({ localized = false }: { localized?: boolean } = {}) {
             <span className="mini-line" />
             {arabic ? "كيف نعمل" : "HOW WE WORK"}
           </div>
-          <h2>{arabic ? "من السؤال الأول إلى الإصدار النهائي." : "From the first question to the final release."}</h2>
+          <h2>
+            {arabic
+              ? "من السؤال الأول إلى الإصدار النهائي."
+              : "From the first question to the final release."}
+          </h2>
           <p>
             {arabic
               ? "عملية تعاون واضحة من ست مراحل تجعل النتيجة التجارية محور التطوير."

@@ -1656,10 +1656,19 @@ html[dir="rtl"] main[data-route="/services/web-development"] #contact {
   text-align: right;
 }
 html[dir="rtl"] main[data-route="/services/web-development"] .page-intro .crumb,
-html[dir="rtl"] main[data-route="/services/web-development"] .page-intro .eyebrow,
-html[dir="rtl"] main[data-route="/services/web-development"] .v3-detail-grid article,
+html[dir="rtl"]
+  main[data-route="/services/web-development"]
+  .page-intro
+  .eyebrow,
+html[dir="rtl"]
+  main[data-route="/services/web-development"]
+  .v3-detail-grid
+  article,
 html[dir="rtl"] main[data-route="/services/web-development"] .process-layout,
-html[dir="rtl"] main[data-route="/services/web-development"] #contact .contact-grid {
+html[dir="rtl"]
+  main[data-route="/services/web-development"]
+  #contact
+  .contact-grid {
   direction: rtl;
 }
 html[dir="rtl"] main[data-route="/services/data-analytics"] .page-intro,
@@ -1670,10 +1679,19 @@ html[dir="rtl"] main[data-route="/services/data-analytics"] #contact {
   text-align: right;
 }
 html[dir="rtl"] main[data-route="/services/data-analytics"] .page-intro .crumb,
-html[dir="rtl"] main[data-route="/services/data-analytics"] .page-intro .eyebrow,
-html[dir="rtl"] main[data-route="/services/data-analytics"] .v3-detail-grid article,
+html[dir="rtl"]
+  main[data-route="/services/data-analytics"]
+  .page-intro
+  .eyebrow,
+html[dir="rtl"]
+  main[data-route="/services/data-analytics"]
+  .v3-detail-grid
+  article,
 html[dir="rtl"] main[data-route="/services/data-analytics"] .process-layout,
-html[dir="rtl"] main[data-route="/services/data-analytics"] #contact .contact-grid {
+html[dir="rtl"]
+  main[data-route="/services/data-analytics"]
+  #contact
+  .contact-grid {
   direction: rtl;
 }
 html[dir="rtl"] main[data-route="/services/ai-automation"] .page-intro,
@@ -1685,10 +1703,26 @@ html[dir="rtl"] main[data-route="/services/ai-automation"] #contact {
 }
 html[dir="rtl"] main[data-route="/services/ai-automation"] .page-intro .crumb,
 html[dir="rtl"] main[data-route="/services/ai-automation"] .page-intro .eyebrow,
-html[dir="rtl"] main[data-route="/services/ai-automation"] .v3-detail-grid article,
+html[dir="rtl"]
+  main[data-route="/services/ai-automation"]
+  .v3-detail-grid
+  article,
 html[dir="rtl"] main[data-route="/services/ai-automation"] .process-layout,
-html[dir="rtl"] main[data-route="/services/ai-automation"] #contact .contact-grid {
+html[dir="rtl"]
+  main[data-route="/services/ai-automation"]
+  #contact
+  .contact-grid {
   direction: rtl;
+}
+html[dir="rtl"] main[data-route^="/services/"] #faq .faq-layout,
+html[dir="rtl"] main[data-route^="/services/"] #faq .faq-question,
+html[dir="rtl"] main[data-route^="/services/"] #related .service-related-grid {
+  direction: rtl;
+}
+
+html[dir="rtl"] main[data-route^="/services/"] #faq .faq-question,
+html[dir="rtl"] main[data-route^="/services/"] #related {
+  text-align: right;
 }
 html[dir="rtl"] main[data-route="/projects"] .page-intro,
 html[dir="rtl"] main[data-route="/projects"] #projects,
@@ -3208,6 +3242,43 @@ html[dir="rtl"] main[data-route="/services"] .eyebrow {
   overflow: hidden;
 }
 .faq-answer p {
+  .service-related-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 16px;
+  }
+
+  .service-related-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+    padding: 24px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+
+  .service-related-card .mono {
+    color: var(--secondary);
+    font-size: 10px;
+  }
+
+  .service-related-card h3 {
+    font-size: clamp(20px, 2vw, 25px);
+    line-height: 1.2;
+  }
+
+  .service-related-card p {
+    color: var(--secondary);
+    font-size: 14px;
+  }
+
+  .service-related-card .text-link {
+    margin-top: auto;
+    padding-top: 8px;
+  }
   padding-bottom: 20px;
   margin: 0;
 }
@@ -3920,7 +3991,6 @@ html[dir="rtl"] main[data-route="/services"] .eyebrow {
   }
 }
 
-
 @media (max-width: 380px) {
   .v5-demo {
     min-height: 306px;
@@ -4544,7 +4614,6 @@ html[dir="rtl"] main[data-route="/services"] .eyebrow {
   }
 }
 
-
 /* Winter / Christmas — Enhanced Experience */
 .solvixy-winter .winter-snow-canvas {
   position: absolute;
@@ -4560,16 +4629,32 @@ html[dir="rtl"] main[data-route="/services"] .eyebrow {
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(60% 45% at 22% 18%, rgba(198, 166, 107, 0.11), transparent 70%),
-    radial-gradient(50% 40% at 82% 24%, rgba(163, 230, 53, 0.08), transparent 70%),
+    radial-gradient(
+      60% 45% at 22% 18%,
+      rgba(198, 166, 107, 0.11),
+      transparent 70%
+    ),
+    radial-gradient(
+      50% 40% at 82% 24%,
+      rgba(163, 230, 53, 0.08),
+      transparent 70%
+    ),
     radial-gradient(70% 50% at 50% 95%, rgba(40, 88, 69, 0.14), transparent 75%);
   z-index: 0;
 }
 
 [data-theme="light"] .solvixy-winter .winter-aurora {
   background:
-    radial-gradient(60% 45% at 22% 18%, rgba(198, 166, 107, 0.14), transparent 70%),
-    radial-gradient(50% 40% at 82% 24%, rgba(163, 230, 53, 0.1), transparent 70%);
+    radial-gradient(
+      60% 45% at 22% 18%,
+      rgba(198, 166, 107, 0.14),
+      transparent 70%
+    ),
+    radial-gradient(
+      50% 40% at 82% 24%,
+      rgba(163, 230, 53, 0.1),
+      transparent 70%
+    );
 }
 
 .solvixy-winter .winter-garland-bar {
@@ -4671,7 +4756,13 @@ html[dir="rtl"] main[data-route="/services"] .eyebrow {
 }
 
 .solvixy-winter .v5-hero h1 em {
-  background: linear-gradient(110deg, #f0dfbd 0%, #c6a66b 40%, #a3e635 60%, #f0dfbd 100%);
+  background: linear-gradient(
+    110deg,
+    #f0dfbd 0%,
+    #c6a66b 40%,
+    #a3e635 60%,
+    #f0dfbd 100%
+  );
   background-size: 220% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -4680,7 +4771,13 @@ html[dir="rtl"] main[data-route="/services"] .eyebrow {
 }
 
 [data-theme="light"] .solvixy-winter .v5-hero h1 em {
-  background: linear-gradient(110deg, #285845 0%, #9a7b3e 45%, #4d7c0f 65%, #285845 100%);
+  background: linear-gradient(
+    110deg,
+    #285845 0%,
+    #9a7b3e 45%,
+    #4d7c0f 65%,
+    #285845 100%
+  );
   background-size: 220% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -4690,11 +4787,14 @@ html[dir="rtl"] main[data-route="/services"] .eyebrow {
 .solvixy-winter .v5-studio-card {
   position: relative;
   border-color: rgba(198, 166, 107, 0.38);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(163, 230, 53, 0.16);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.25),
+    0 0 0 1px rgba(163, 230, 53, 0.16);
 }
 
 @keyframes winterBulbGlow {
-  0%, 100% {
+  0%,
+  100% {
     opacity: 0.45;
     transform: translate(-50%, -50%) scale(0.92);
   }
@@ -4705,7 +4805,8 @@ html[dir="rtl"] main[data-route="/services"] .eyebrow {
 }
 
 @keyframes winterSparklePulse {
-  0%, 100% {
+  0%,
+  100% {
     opacity: 0.25;
     transform: scale(0.75);
   }
@@ -4716,7 +4817,8 @@ html[dir="rtl"] main[data-route="/services"] .eyebrow {
 }
 
 @keyframes winterBaubleSway {
-  0%, 100% {
+  0%,
+  100% {
     transform: rotate(-1.8deg);
   }
   50% {
@@ -4725,7 +4827,9 @@ html[dir="rtl"] main[data-route="/services"] .eyebrow {
 }
 
 @keyframes winterGlint {
-  0%, 75%, 100% {
+  0%,
+  75%,
+  100% {
     opacity: 0;
   }
   85% {
@@ -4784,7 +4888,10 @@ html[dir="rtl"] main[data-route="/services"] .eyebrow {
   color: #f0dfbd;
   background: rgba(198, 166, 107, 0.14);
   border: 1px solid rgba(198, 166, 107, 0.45);
-  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .solvixy-winter .winter-hero-chip svg {
@@ -4825,8 +4932,16 @@ html[dir="rtl"] main[data-route="/services"] .eyebrow {
   border-radius: 20px;
   padding: 44px 40px;
   background:
-    radial-gradient(80% 90% at 95% 10%, rgba(163, 230, 53, 0.08), transparent 60%),
-    radial-gradient(70% 80% at 5% 90%, rgba(198, 166, 107, 0.1), transparent 60%),
+    radial-gradient(
+      80% 90% at 95% 10%,
+      rgba(163, 230, 53, 0.08),
+      transparent 60%
+    ),
+    radial-gradient(
+      70% 80% at 5% 90%,
+      rgba(198, 166, 107, 0.1),
+      transparent 60%
+    ),
     #181818;
   border: 1px solid rgba(198, 166, 107, 0.35);
   box-shadow: 0 18px 44px rgba(0, 0, 0, 0.28);
@@ -4834,8 +4949,16 @@ html[dir="rtl"] main[data-route="/services"] .eyebrow {
 
 [data-theme="light"] .solvixy-winter .winter-offers-card {
   background:
-    radial-gradient(80% 90% at 95% 10%, rgba(163, 230, 53, 0.12), transparent 60%),
-    radial-gradient(70% 80% at 5% 90%, rgba(198, 166, 107, 0.16), transparent 60%),
+    radial-gradient(
+      80% 90% at 95% 10%,
+      rgba(163, 230, 53, 0.12),
+      transparent 60%
+    ),
+    radial-gradient(
+      70% 80% at 5% 90%,
+      rgba(198, 166, 107, 0.16),
+      transparent 60%
+    ),
     #f9f7f2;
   border-color: rgba(154, 123, 62, 0.4);
   box-shadow: 0 16px 40px rgba(24, 24, 24, 0.08);
@@ -4985,7 +5108,13 @@ html[dir="rtl"] main[data-route="/services"] .eyebrow {
   right: 0;
   top: 2px;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(198, 166, 107, 0.45), rgba(163, 230, 53, 0.35), transparent);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(198, 166, 107, 0.45),
+    rgba(163, 230, 53, 0.35),
+    transparent
+  );
 }
 
 .solvixy-winter .winter-header-bulb {
@@ -5000,11 +5129,17 @@ html[dir="rtl"] main[data-route="/services"] .eyebrow {
 
 .solvixy-winter .page-intro {
   position: relative;
-  background-image: radial-gradient(60% 70% at 85% 15%, rgba(198, 166, 107, 0.08), transparent 70%);
+  background-image: radial-gradient(
+    60% 70% at 85% 15%,
+    rgba(198, 166, 107, 0.08),
+    transparent 70%
+  );
 }
 
 .solvixy-winter .v5-btn-primary:hover {
-  box-shadow: 0 0 0 1px rgba(198, 166, 107, 0.55), 0 8px 24px rgba(198, 166, 107, 0.18);
+  box-shadow:
+    0 0 0 1px rgba(198, 166, 107, 0.55),
+    0 8px 24px rgba(198, 166, 107, 0.18);
 }
 
 .solvixy-winter .winter-snow-drift {
@@ -5083,18 +5218,28 @@ html[dir="rtl"] main[data-route="/services"] .eyebrow {
 
 .solvixy-winter .discovery {
   background-image:
-    radial-gradient(circle at 92% 14%, rgba(198, 166, 107, 0.1), transparent 42%),
+    radial-gradient(
+      circle at 92% 14%,
+      rgba(198, 166, 107, 0.1),
+      transparent 42%
+    ),
     radial-gradient(circle at 8% 86%, rgba(163, 230, 53, 0.06), transparent 40%);
 }
 
 .solvixy-winter .projects-dark,
 .solvixy-winter #projects {
-  background-image: radial-gradient(70% 45% at 50% 0%, rgba(198, 166, 107, 0.08), transparent 70%);
+  background-image: radial-gradient(
+    70% 45% at 50% 0%,
+    rgba(198, 166, 107, 0.08),
+    transparent 70%
+  );
 }
 
 .solvixy-winter .process-step.active .process-dot,
 .solvixy-winter .timeline-dot.active {
-  box-shadow: 0 0 0 4px rgba(198, 166, 107, 0.25), 0 0 14px rgba(163, 230, 53, 0.55);
+  box-shadow:
+    0 0 0 4px rgba(198, 166, 107, 0.25),
+    0 0 14px rgba(163, 230, 53, 0.55);
 }
 
 .solvixy-winter .faq-section .eyebrow::before,
@@ -5105,7 +5250,11 @@ html[dir="rtl"] main[data-route="/services"] .eyebrow {
 
 .solvixy-winter #contact,
 .solvixy-winter .contact-section {
-  background-image: radial-gradient(60% 55% at 85% 25%, rgba(198, 166, 107, 0.09), transparent 65%);
+  background-image: radial-gradient(
+    60% 55% at 85% 25%,
+    rgba(198, 166, 107, 0.09),
+    transparent 65%
+  );
 }
 
 @media (max-width: 768px) {
@@ -5161,7 +5310,12 @@ html[dir="rtl"] main[data-route="/services"] .eyebrow {
 }
 
 .solvixy-winter .winter-ribbon {
-  background: linear-gradient(90deg, var(--winter-red), var(--winter-gold), var(--winter-red));
+  background: linear-gradient(
+    90deg,
+    var(--winter-red),
+    var(--winter-gold),
+    var(--winter-red)
+  );
 }
 
 .solvixy-winter .winter-snowcap {
@@ -5189,7 +5343,9 @@ html[dir="rtl"] main[data-route="/services"] .eyebrow {
 .solvixy-winter .nav-cta {
   position: relative;
   overflow: visible;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .solvixy-winter .button.primary::after,
@@ -5251,12 +5407,16 @@ html[dir="rtl"] main[data-route="/services"] .eyebrow {
 .solvixy-winter .button.secondary:hover,
 .solvixy-winter .v5-btn-secondary:hover {
   border-color: var(--winter-gold);
-  box-shadow: 0 0 16px var(--winter-glow), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  box-shadow:
+    0 0 16px var(--winter-glow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
 }
 
 .solvixy-winter .back-top {
   border-color: var(--winter-gold);
-  box-shadow: 0 6px 20px var(--winter-shadow), 0 0 0 2px rgba(40, 88, 69, 0.45);
+  box-shadow:
+    0 6px 20px var(--winter-shadow),
+    0 0 0 2px rgba(40, 88, 69, 0.45);
 }
 
 .solvixy-winter .v5-tab.active,
@@ -5282,7 +5442,9 @@ html[dir="rtl"] main[data-route="/services"] .eyebrow {
 .solvixy-winter .goal[aria-pressed="true"],
 .solvixy-winter .phase-choice[aria-pressed="true"] {
   border-color: var(--winter-gold);
-  box-shadow: 0 0 0 1px var(--winter-gold), 0 6px 18px var(--winter-glow);
+  box-shadow:
+    0 0 0 1px var(--winter-gold),
+    0 6px 18px var(--winter-glow);
 }
 
 .solvixy-winter .footer a:hover,
@@ -5337,14 +5499,18 @@ html[dir="rtl"] main[data-route="/services"] .eyebrow {
 
 .solvixy-winter .discovery {
   border: 1px solid rgba(236, 242, 248, 0.28);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 18px 44px var(--winter-shadow);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 18px 44px var(--winter-shadow);
   border-bottom: 4px solid var(--winter-snow);
 }
 
 .solvixy-winter .process-num,
 .solvixy-winter .why-item .num {
   border: 1px solid var(--winter-gold);
-  box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.22), 0 0 10px var(--winter-glow);
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.22),
+    0 0 10px var(--winter-glow);
 }
 
 .solvixy-winter .faq-item[open] {
@@ -5443,7 +5609,11 @@ html[dir="rtl"] main[data-route="/services"] .eyebrow {
 /* Winter / Christmas — Round 4 Step 2: Lower Home Winter Story */
 .solvixy-winter .approach-section,
 .solvixy-winter #approach {
-  background-image: radial-gradient(55% 65% at 12% 85%, rgba(168, 78, 75, 0.14), transparent 65%);
+  background-image: radial-gradient(
+    55% 65% at 12% 85%,
+    rgba(168, 78, 75, 0.14),
+    transparent 65%
+  );
 }
 
 .solvixy-winter .faq-q,
@@ -5582,17 +5752,23 @@ html[dir="rtl"] main[data-route="/services"] .eyebrow {
 
 [data-theme="light"] .solvixy-winter .winter-bulb-gold {
   background: var(--winter-bulb-amber);
-  box-shadow: 0 2px 6px rgba(227, 160, 8, 0.45), 0 1px 2px rgba(31, 42, 34, 0.25);
+  box-shadow:
+    0 2px 6px rgba(227, 160, 8, 0.45),
+    0 1px 2px rgba(31, 42, 34, 0.25);
 }
 
 [data-theme="light"] .solvixy-winter .winter-bulb-red {
   background: var(--winter-bulb-red);
-  box-shadow: 0 2px 6px rgba(214, 47, 63, 0.45), 0 1px 2px rgba(31, 42, 34, 0.25);
+  box-shadow:
+    0 2px 6px rgba(214, 47, 63, 0.45),
+    0 1px 2px rgba(31, 42, 34, 0.25);
 }
 
 [data-theme="light"] .solvixy-winter .winter-bulb-lime {
   background: var(--winter-bulb-green);
-  box-shadow: 0 2px 6px rgba(47, 158, 91, 0.45), 0 1px 2px rgba(31, 42, 34, 0.25);
+  box-shadow:
+    0 2px 6px rgba(47, 158, 91, 0.45),
+    0 1px 2px rgba(31, 42, 34, 0.25);
 }
 
 [data-theme="light"] .solvixy-winter .winter-sparkle {
@@ -5655,17 +5831,18 @@ html[dir="rtl"] main[data-route="/services"] .eyebrow {
 }
 
 /* F5: Preserve Arabic cursive joining on tracked mono/eyebrow labels */
-html[dir="rtl"] :is(
-  .mono,
-  .eyebrow,
-  .v5-overline,
-  .v5-studio-top > span,
-  .v5-demo-bottom,
-  .v5-hero-footer,
-  .winter-offers-eyebrow,
-  .winter-hero-chip,
-  .project-badge
-) {
+html[dir="rtl"]
+  :is(
+    .mono,
+    .eyebrow,
+    .v5-overline,
+    .v5-studio-top > span,
+    .v5-demo-bottom,
+    .v5-hero-footer,
+    .winter-offers-eyebrow,
+    .winter-hero-chip,
+    .project-badge
+  ) {
   letter-spacing: 0;
   text-transform: none;
 }
