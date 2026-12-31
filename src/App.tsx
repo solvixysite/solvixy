@@ -60,6 +60,14 @@ function Header({
 
     document.documentElement.dataset.theme = theme;
     document
+      .getElementById("theme-favicon")
+      ?.setAttribute(
+        "href",
+        theme === "dark"
+          ? "/solvixy-circular-neon-dark-transparent.ico"
+          : "/solvixy-circular-neon-light-transparent.ico",
+      );
+    document
       .querySelector('meta[name="theme-color"]')
       ?.setAttribute("content", theme === "dark" ? "#181818" : "#f4f6f2");
     try {
