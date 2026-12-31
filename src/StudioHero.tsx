@@ -103,7 +103,7 @@ export function StudioHero() {
             animate={show}
             transition={{ ...spring }}
           >
-            <div className="v5-overline">
+            {/* <div className="v5-overline">
               <i />
               {arabic ? "استوديو تقني مستقل" : "Independent technology studio"}
               {winter && (
@@ -114,7 +114,7 @@ export function StudioHero() {
                   {arabic ? "عروض الموسم · اسألنا" : "Holiday offers · Ask us"}
                 </a>
               )}
-            </div>
+            </div> */}
 
             <motion.h1
               className="v5-headline"
@@ -185,7 +185,10 @@ export function StudioHero() {
               <span>{arabic ? "عرض تفاعلي" : "INTERACTIVE DEMO"}</span>
             </div>
 
-            <div className="v5-tabs" aria-label={arabic ? "استكشف القدرات" : "Explore capabilities"}>
+            <div
+              className="v5-tabs"
+              aria-label={arabic ? "استكشف القدرات" : "Explore capabilities"}
+            >
               {activeDemos.map((item, i) => (
                 <motion.button
                   key={item.slug}
@@ -214,7 +217,9 @@ export function StudioHero() {
                     <p className="v5-demo-title">{d.title}</p>
                     <p>{d.subtitle}</p>
                   </div>
-                  <span className="v5-demo-badge">{arabic ? "نموذج" : "CONCEPT"}</span>
+                  <span className="v5-demo-badge">
+                    {arabic ? "نموذج" : "CONCEPT"}
+                  </span>
                 </div>
 
                 <motion.div
@@ -232,7 +237,11 @@ export function StudioHero() {
             </AnimatePresence>
 
             <div className="v5-studio-bottom">
-              <span>{arabic ? "اختر مجالًا للاستكشاف" : "Choose a capability to explore"}</span>
+              <span>
+                {arabic
+                  ? "اختر مجالًا للاستكشاف"
+                  : "Choose a capability to explore"}
+              </span>
               <Link to={`${prefix}/services/` + activeDemos[active].slug}>
                 {arabic ? "استكشف الخدمة ↗" : "Explore service ↗"}
               </Link>
@@ -241,9 +250,14 @@ export function StudioHero() {
         </div>
 
         <div className="v5-hero-footer">
-          <span>{arabic ? "تصميم. هندسة. ذكاء." : "DESIGN. ENGINEERING. INTELLIGENCE."}</span>
+          <span>
+            {arabic
+              ? "تصميم. هندسة. ذكاء."
+              : "DESIGN. ENGINEERING. INTELLIGENCE."}
+          </span>
           <a href="#services">
-            <i className="v5-scroll-dot" /> {arabic ? "مرّر للاستكشاف" : "SCROLL TO EXPLORE"}
+            <i className="v5-scroll-dot" />{" "}
+            {arabic ? "مرّر للاستكشاف" : "SCROLL TO EXPLORE"}
           </a>
           <span>{arabic ? "01 — 03 / القدرات" : "01 — 03 / CAPABILITIES"}</span>
         </div>

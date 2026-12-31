@@ -1,4 +1,30 @@
+@font-face {
+  font-family: "Clash Display";
+  src: url("/fonts/ClashDisplay_Complete/Fonts/WEB/fonts/ClashDisplay-Variable.woff2")
+    format("woff2");
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cabinet Grotesk";
+  src: url("/fonts/CabinetGrotesk_Complete/Fonts/WEB/fonts/CabinetGrotesk-Variable.woff2")
+    format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Alexandria";
+  src: url("/fonts/Alexandria-VariableFont_wght.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
 :root {
+  --font-sans: "Cabinet Grotesk", Arial, Helvetica, sans-serif;
+  --font-display: "Clash Display", "Cabinet Grotesk", Arial, Helvetica, sans-serif;
+  --font-arabic: "Alexandria", "Cabinet Grotesk", Arial, Tahoma, sans-serif;
   --dark: #181818;
   --lime: #a3e635;
   --graphite: #525252;
@@ -9,7 +35,7 @@
   --muted: #686d65;
   --max: 1320px;
   --gutter: clamp(20px, 5vw, 76px);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
   color: var(--dark);
   background: var(--soft);
   font-synthesis: none;
@@ -64,6 +90,7 @@ p {
 h1,
 h2,
 h3 {
+  font-family: var(--font-display);
   letter-spacing: -0.045em;
   line-height: 1.05;
 }
@@ -1466,8 +1493,16 @@ button:disabled {
   --gutter: clamp(20px, 5vw, 74px);
   color: var(--text);
   background: var(--canvas);
-  font-family: Inter, Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
   color-scheme: light;
+}
+:is(html[lang="ar"], html[dir="rtl"], [lang="ar"], [lang="ar-EG"], [dir="rtl"]) {
+  --font-sans: var(--font-arabic);
+  --font-display: var(--font-arabic);
+  font-family: var(--font-arabic);
+}
+body {
+  font-weight: 300;
 }
 :root[data-theme="dark"] {
   --canvas: #181818;
@@ -1491,10 +1526,13 @@ p {
   color: var(--secondary);
 }
 h1,
-h2,
+h2 {
+  font-weight: 200;
+  letter-spacing: -0.02em;
+}
 h3 {
-  font-weight: 650;
-  letter-spacing: -0.055em;
+  font-weight: 300;
+  letter-spacing: -0.015em;
 }
 .section {
   padding-block: clamp(70px, 8vw, 116px);
@@ -3347,15 +3385,32 @@ html[dir="rtl"] main[data-route="/services"] .eyebrow {
 }
 .v5-headline {
   font-size: clamp(56px, 6.9vw, 111px);
-  letter-spacing: -0.085em;
-  line-height: 0.93;
+  letter-spacing: -0.025em;
+  line-height: 0.96;
   margin: 28px 0 24px;
-  font-weight: 750;
+  font-weight: 200;
 }
 .v5-headline span {
   display: block;
   color: var(--accent-text);
-  letter-spacing: -0.09em;
+  letter-spacing: -0.025em;
+}
+html[dir="rtl"] :is(h1, h2, h3, .v5-headline, .v5-headline span) {
+  letter-spacing: 0;
+}
+html[dir="rtl"] :is(h1, h2, .v5-headline) {
+  font-weight: 300;
+}
+html[dir="rtl"] :is(h3, body, .header nav a, .button, .nav-cta, .faq-list .faq-question, .v5-mini-copy b) {
+  font-weight: 400;
+}
+.header nav a,
+.button,
+.nav-cta,
+.contact-form label,
+.v3-examples .example-toggle,
+.faq-list .faq-question {
+  font-weight: 400;
 }
 .v5-lead {
   font-size: clamp(16px, 1.4vw, 19px);
@@ -3566,8 +3621,13 @@ html[dir="rtl"] main[data-route="/services"] .eyebrow {
 .v5-mini-copy b {
   display: block;
   font-size: clamp(18px, 2.25vw, 35px);
-  letter-spacing: -0.07em;
-  line-height: 0.96;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+}
+html[dir="rtl"] .v5-mini-copy b {
+  letter-spacing: 0;
+  line-height: 1.25;
 }
 .v5-mini-copy small {
   font-size: 8px;
@@ -4334,7 +4394,7 @@ html[dir="rtl"] main[data-route="/services"] .eyebrow {
 
 .legal-document[dir="rtl"] {
   text-align: right;
-  font-family: Arial, Tahoma, sans-serif;
+  font-family: var(--font-arabic);
 }
 
 .legal-document[dir="rtl"] ul {
