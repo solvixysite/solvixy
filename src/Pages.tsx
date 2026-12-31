@@ -312,8 +312,8 @@ function Section3() {
           </div>
           <h2>
             {arabic
-              ? "هندسة عبر تخصصات متعددة."
-              : "Engineering across disciplines."}
+              ? "حلول رقمية عبر تخصصات متعددة."
+              : "Digital solutions across disciplines."}
           </h2>
         </div>
         <div className={"overview-right"}>
@@ -324,8 +324,8 @@ function Section3() {
           </h3>
           <p>
             {arabic
-              ? "تجمع SOLVIXY خبرات هندسة البرمجيات وتطوير المنتجات الرقمية والأنظمة الذكية لتحويل تحديات الأعمال إلى تقنيات عملية. ننظر إلى المشكلة كاملة، لا إلى الشفرة فقط."
-              : "SOLVIXY brings together software engineering, digital product development and intelligent systems to turn business challenges into practical technology. We look at the whole problem — not just the code."}
+              ? "تساعد Solvixy الشركات في مصر على تطوير مواقع وتطبيقات الويب، وتحليل البيانات وذكاء الأعمال، وأتمتة العمليات بالذكاء الاصطناعي. نربط هذه التخصصات باحتياجات عملك لنحدد الحل المناسب لكل تحدٍ."
+              : "Solvixy helps businesses in Egypt with web development, data analytics and business intelligence, and AI automation. We bring these disciplines together around the needs of your business."}
           </p>
         </div>
       </div>
@@ -346,13 +346,13 @@ function Section4({ localized = false }: { localized?: boolean } = {}) {
         </div>
         <h2>
           {arabic
-            ? "هندسة عبر المجال الرقمي."
-            : "Engineering across the digital spectrum."}
+            ? "خدمات رقمية لاحتياجات أعمالك."
+            : "Digital services for your business."}
         </h2>
         <p>
           {arabic
-            ? "ثلاثة تخصصات تركّز على حلول عملية للاحتياجات التجارية."
-            : "Three focused disciplines. Practical solutions for real business needs."}
+            ? "استكشف تطوير الويب وتحليل البيانات وذكاء الأعمال وأتمتة الأعمال بالذكاء الاصطناعي، واختر المجال الأقرب لاحتياجات شركتك."
+            : "Explore web development, data analytics and business intelligence, and AI automation to find the right fit for your business."}
         </p>
       </div>
       <ServiceGrid localized={localized} />
@@ -1059,8 +1059,8 @@ function Section13() {
       </h1>
       <p>
         {arabic
-          ? "هندسة متعددة التخصصات، مبنية حول احتياجات عملك."
-          : "Multidisciplinary engineering, built around the needs of your business."}
+          ? "Solvixy استوديو تقني في مصر يجمع بين تطوير الويب وتحليل البيانات وذكاء الأعمال وأتمتة الأعمال بالذكاء الاصطناعي."
+          : "Solvixy is an Egypt-based technology studio focused on web development, data analytics and business intelligence, and AI automation."}
       </p>
     </motion.section>
   );
@@ -1068,6 +1068,7 @@ function Section13() {
 
 function Section14() {
   const arabic = useLocale() === "ar";
+  const prefix = arabic ? "/ar" : "";
   return (
     <section className={"section overview"} id={"about"}>
       <div className={"wrap overview-grid"}>
@@ -1079,8 +1080,8 @@ function Section14() {
           </div>
           <h2>
             {arabic
-              ? "هندسة عبر تخصصات متعددة."
-              : "Engineering across disciplines."}
+              ? "تخصصات Solvixy التقنية."
+              : "The disciplines behind Solvixy."}
           </h2>
         </div>
         <div className={"overview-right"}>
@@ -1091,9 +1092,12 @@ function Section14() {
           </h3>
           <p>
             {arabic
-              ? "تجمع SOLVIXY خبرات هندسة البرمجيات وتطوير المنتجات الرقمية والأنظمة الذكية لتحويل تحديات الأعمال إلى تقنيات عملية. ننظر إلى المشكلة كاملة، لا إلى الشفرة فقط."
-              : "SOLVIXY brings together software engineering, digital product development and intelligent systems to turn business challenges into practical technology. We look at the whole problem — not just the code."}
+              ? "نجمع في Solvixy بين هندسة البرمجيات وتطوير المنتجات الرقمية والأنظمة الذكية. نبدأ بفهم احتياجات الشركة وطريقة عملها، ثم نربطها بتصميم الحل وتطويره."
+              : "At Solvixy, we bring software engineering, digital product development and intelligent systems together. We start by understanding how your business works, then use that context to guide design and development."}
           </p>
+          <Link className="text-link" to={`${prefix}/services`}>
+            {arabic ? "استكشف خدمات Solvixy" : "Explore Solvixy’s services"}
+          </Link>
           <div className={"metric-grid"}>
             <div className={"metric"}>
               <strong>{"5+"}</strong>
@@ -1422,8 +1426,8 @@ function Section18() {
       </h1>
       <p>
         {arabic
-          ? "استكشف القدرات التي تحوّل المنتجات الرقمية والأنظمة المتصلة إلى حلول عملية."
-          : "Explore the capabilities that bring digital products and connected systems to life."}
+          ? "استكشف خدمات Solvixy للشركات في مصر، من تصميم وتطوير المواقع الإلكترونية إلى تحليل البيانات وذكاء الأعمال وأتمتة الأعمال بالذكاء الاصطناعي."
+          : "Explore Solvixy's digital services for businesses in Egypt, including web development, data analytics and business intelligence, and AI automation."}
       </p>
     </motion.section>
   );
@@ -1703,9 +1707,12 @@ function Section22({ localized = false }: { localized?: boolean } = {}) {
       </h1>
       <p>
         {arabic
-          ? "لنناقش التحدي والنطاق والتقنيات اللازمة لمشروعك القادم."
-          : "Let's discuss the challenge, scope and technology behind your next project."}
+          ? "تواصل مع Solvixy لمناقشة مشروع موقع إلكتروني أو احتياجات تحليل البيانات أو أتمتة الأعمال. جهّز تفاصيل استفسارك عبر النموذج للمتابعة على واتساب."
+          : "Contact Solvixy to discuss a website, data analytics or AI automation project. Use the form to prepare your enquiry for WhatsApp."}
       </p>
+      <a className="text-link" href="#contact-form">
+        {arabic ? "انتقل إلى نموذج الاستفسار" : "Go to the enquiry form"}
+      </a>
     </motion.section>
   );
 }
@@ -3805,6 +3812,9 @@ function FluenzyAcademyCaseStudy({
           >
             {arabic ? "زيارة الموقع المباشر ↗" : "Visit live website ↗"}
           </a>
+          <Link to={`${prefix}/services/web-development`}>
+            {arabic ? "استكشف خدمة تطوير الويب" : "Explore web development"}
+          </Link>
           <Link to={prefix + "/projects"}>
             {arabic ? "العودة إلى المشاريع" : "Back to projects"}
           </Link>
@@ -4038,6 +4048,9 @@ function HallaniyatIslandCaseStudy({
           >
             {arabic ? "زيارة الموقع المباشر ↗" : "Visit live website ↗"}
           </a>
+          <Link to={`${prefix}/services/web-development`}>
+            {arabic ? "استكشف خدمة تطوير الويب" : "Explore web development"}
+          </Link>
           <Link to={prefix + "/projects"}>
             {arabic ? "العودة إلى المشاريع" : "Back to projects"}
           </Link>
@@ -4455,6 +4468,9 @@ function WeddingInvitationCaseStudy({
           >
             {arabic ? "عرض النموذج المباشر ↗" : "View live demo ↗"}
           </a>
+          <Link to={`${prefix}/services/web-development`}>
+            {arabic ? "استكشف خدمة تطوير الويب" : "Explore web development"}
+          </Link>
           <Link to={prefix + "/projects"}>
             {arabic ? "العودة إلى المشاريع" : "Back to projects"}
           </Link>
@@ -4659,6 +4675,9 @@ function EmployeesDashboardCaseStudy({
         </article>
 
         <div className={"dashboard-case-links"}>
+          <Link to={`${prefix}/services/data-analytics`}>
+            {arabic ? "استكشف تحليل البيانات وذكاء الأعمال" : "Explore data analytics & BI"}
+          </Link>
           <Link to={prefix + "/projects"}>
             {arabic ? "العودة إلى المشاريع" : "Back to projects"}
           </Link>
@@ -4868,6 +4887,9 @@ function FinancialDashboardCaseStudy({
         </article>
 
         <div className={"dashboard-case-links"}>
+          <Link to={`${prefix}/services/data-analytics`}>
+            {arabic ? "استكشف تحليل البيانات وذكاء الأعمال" : "Explore data analytics & BI"}
+          </Link>
           <Link to={prefix + "/projects"}>
             {arabic ? "العودة إلى المشاريع" : "Back to projects"}
           </Link>
@@ -4896,30 +4918,28 @@ export const fallbackRouteMetadata: RouteMetadata = {
 
 export const routeMetadata: Record<string, RouteMetadata> = {
   "/": {
-    title:
-      "We engineer digital solutions that move businesses forward. | SOLVIXY",
+    title: "Digital Solutions for Businesses in Egypt | Solvixy",
     description:
-      "Explore Solvixy's web development, data analytics and business intelligence, and AI automation services, along with its approach to digital projects.",
-    ogTitle:
-      "We engineer digital solutions that move businesses forward. | SOLVIXY",
+      "Solvixy helps businesses in Egypt build their digital presence through web development, data analytics and business intelligence, and AI automation solutions.",
+    ogTitle: "Digital Solutions for Businesses in Egypt | Solvixy",
     ogDescription:
-      "Explore Solvixy's web development, data analytics and business intelligence, and AI automation services, along with its approach to digital projects.",
+      "Solvixy helps businesses in Egypt build their digital presence through web development, data analytics and business intelligence, and AI automation solutions.",
   },
   "/about": {
-    title: "Engineering with purpose. | SOLVIXY",
+    title: "About Solvixy | Technology Studio in Egypt",
     description:
-      "Learn about Solvixy's multidisciplinary approach to software engineering, digital product development, and technology built around business needs.",
-    ogTitle: "Engineering with purpose. | SOLVIXY",
+      "Learn about Solvixy, an Egypt-based technology studio focused on web development, data analytics and business intelligence, and practical digital solutions for businesses.",
+    ogTitle: "About Solvixy | Technology Studio in Egypt",
     ogDescription:
-      "Learn about Solvixy's multidisciplinary approach to software engineering, digital product development, and technology built around business needs.",
+      "Learn about Solvixy, an Egypt-based technology studio focused on web development, data analytics and business intelligence, and practical digital solutions for businesses.",
   },
   "/services": {
-    title: "Build the right solution. | SOLVIXY",
+    title: "Digital Services for Businesses | Solvixy",
     description:
-      "Explore Solvixy's web development, data analytics and business intelligence, and AI automation services and illustrative project use cases.",
-    ogTitle: "Build the right solution. | SOLVIXY",
+      "Explore Solvixy's digital services for businesses, including web development, data analytics and business intelligence, and AI automation solutions tailored to your needs.",
+    ogTitle: "Digital Services for Businesses | Solvixy",
     ogDescription:
-      "Explore Solvixy's web development, data analytics and business intelligence, and AI automation services and illustrative project use cases.",
+      "Explore Solvixy's digital services for businesses, including web development, data analytics and business intelligence, and AI automation solutions tailored to your needs.",
   },
   "/projects": {
     title: "Work with a purpose. | SOLVIXY",
@@ -4930,12 +4950,12 @@ export const routeMetadata: Record<string, RouteMetadata> = {
       "Browse Solvixy portfolio work, including real client projects and independently developed concepts in web development and data analytics.",
   },
   "/contact": {
-    title: "Make your next move. | SOLVIXY",
+    title: "Contact Solvixy | Start Your Digital Project",
     description:
-      "Contact Solvixy to discuss the challenge, scope, and technology behind a project, or send an enquiry through the contact form.",
-    ogTitle: "Make your next move. | SOLVIXY",
+      "Have a project in mind? Contact Solvixy to discuss your website, data analytics or AI automation requirements and request a customized solution for your business.",
+    ogTitle: "Contact Solvixy | Start Your Digital Project",
     ogDescription:
-      "Contact Solvixy to discuss the challenge, scope, and technology behind a project, or send an enquiry through the contact form.",
+      "Have a project in mind? Contact Solvixy to discuss your website, data analytics or AI automation requirements and request a customized solution for your business.",
   },
   "/privacy": {
     title: "Privacy Policy. | SOLVIXY",
@@ -5021,28 +5041,28 @@ export const routeMetadata: Record<string, RouteMetadata> = {
 
 export const arabicRouteMetadata: Record<string, RouteMetadata> = {
   "/": {
-    title: "حلول رقمية تدفع أعمالك إلى الأمام | SOLVIXY",
+    title: "حلول رقمية للشركات في مصر | Solvixy",
     description:
-      "تعرّف على خدمات سولفكسي في تطوير الويب وتحليلات البيانات وذكاء الأعمال وأتمتة الذكاء الاصطناعي، وعلى نهجها في تنفيذ المشاريع الرقمية.",
-    ogTitle: "حلول رقمية تدفع أعمالك إلى الأمام | SOLVIXY",
+      "تساعد Solvixy الشركات في مصر على تطوير حضورها الرقمي من خلال تصميم وتطوير المواقع الإلكترونية وتحليل البيانات وذكاء الأعمال وأتمتة الأعمال بالذكاء الاصطناعي.",
+    ogTitle: "حلول رقمية للشركات في مصر | Solvixy",
     ogDescription:
-      "تعرّف على خدمات سولفكسي في تطوير الويب وتحليلات البيانات وذكاء الأعمال وأتمتة الذكاء الاصطناعي، وعلى نهجها في تنفيذ المشاريع الرقمية.",
+      "تساعد Solvixy الشركات في مصر على تطوير حضورها الرقمي من خلال تصميم وتطوير المواقع الإلكترونية وتحليل البيانات وذكاء الأعمال وأتمتة الأعمال بالذكاء الاصطناعي.",
   },
   "/about": {
-    title: "هندسة رقمية هادفة | SOLVIXY",
+    title: "من نحن | Solvixy للحلول الرقمية",
     description:
-      "تعرّف على نهج سولفكسي متعدد التخصصات في هندسة البرمجيات وتطوير المنتجات الرقمية وبناء تقنيات تلبي احتياجات الأعمال.",
-    ogTitle: "هندسة رقمية هادفة | SOLVIXY",
+      "تعرّف على Solvixy، استوديو تقني في مصر يقدم حلولًا رقمية للشركات في تطوير المواقع الإلكترونية وتحليل البيانات وذكاء الأعمال وأتمتة العمليات.",
+    ogTitle: "من نحن | Solvixy للحلول الرقمية",
     ogDescription:
-      "تعرّف على نهج سولفكسي متعدد التخصصات في هندسة البرمجيات وتطوير المنتجات الرقمية وبناء تقنيات تلبي احتياجات الأعمال.",
+      "تعرّف على Solvixy، استوديو تقني في مصر يقدم حلولًا رقمية للشركات في تطوير المواقع الإلكترونية وتحليل البيانات وذكاء الأعمال وأتمتة العمليات.",
   },
   "/services": {
-    title: "ابنِ الحل المناسب لأعمالك | SOLVIXY",
+    title: "الحلول الرقمية وخدمات الشركات | Solvixy",
     description:
-      "استكشف خدمات سولفكسي في تطوير الويب وتحليلات البيانات وذكاء الأعمال وأتمتة الذكاء الاصطناعي، إلى جانب أمثلة توضيحية لحالات الاستخدام.",
-    ogTitle: "ابنِ الحل المناسب لأعمالك | SOLVIXY",
+      "اكتشف خدمات Solvixy الرقمية للشركات، من تصميم وتطوير المواقع الإلكترونية إلى تحليل البيانات وذكاء الأعمال وأتمتة الأعمال بالذكاء الاصطناعي.",
+    ogTitle: "الحلول الرقمية وخدمات الشركات | Solvixy",
     ogDescription:
-      "استكشف خدمات سولفكسي في تطوير الويب وتحليلات البيانات وذكاء الأعمال وأتمتة الذكاء الاصطناعي، إلى جانب أمثلة توضيحية لحالات الاستخدام.",
+      "اكتشف خدمات Solvixy الرقمية للشركات، من تصميم وتطوير المواقع الإلكترونية إلى تحليل البيانات وذكاء الأعمال وأتمتة الأعمال بالذكاء الاصطناعي.",
   },
   "/projects": {
     title: "مشاريع هادفة واحتياجات أعمال حقيقية | SOLVIXY",
@@ -5053,12 +5073,12 @@ export const arabicRouteMetadata: Record<string, RouteMetadata> = {
       "تصفّح أعمال سولفكسي، بما فيها مشاريع العملاء الفعلية والمفاهيم المطوّرة بشكل مستقل في تطوير الويب وتحليلات البيانات.",
   },
   "/contact": {
-    title: "ابدأ خطوتك التالية | SOLVIXY",
+    title: "تواصل مع Solvixy | ابدأ مشروعك الرقمي",
     description:
-      "تواصل مع سولفكسي لمناقشة تحديات مشروعك ونطاقه وتقنياته، أو أرسل استفسارك عبر نموذج التواصل.",
-    ogTitle: "ابدأ خطوتك التالية | SOLVIXY",
+      "هل لديك مشروع ترغب في تنفيذه؟ تواصل مع Solvixy لمناقشة احتياجاتك في تطوير المواقع وتحليل البيانات وأتمتة الأعمال والحصول على حل يناسب نشاطك.",
+    ogTitle: "تواصل مع Solvixy | ابدأ مشروعك الرقمي",
     ogDescription:
-      "تواصل مع سولفكسي لمناقشة تحديات مشروعك ونطاقه وتقنياته، أو أرسل استفسارك عبر نموذج التواصل.",
+      "هل لديك مشروع ترغب في تنفيذه؟ تواصل مع Solvixy لمناقشة احتياجاتك في تطوير المواقع وتحليل البيانات وأتمتة الأعمال والحصول على حل يناسب نشاطك.",
   },
   "/projects/fluenzy-academy": {
     title: "مشروع أكاديمية Fluenzy | SOLVIXY",

@@ -327,7 +327,7 @@ console.log(
 assert.match(pages, /ابنِ الحل المناسب/);
 assert.match(
   pages,
-  /استكشف القدرات التي تحوّل المنتجات الرقمية والأنظمة المتصلة إلى حلول عملية/,
+  /استكشف خدمات Solvixy للشركات في مصر/,
 );
 assert.match(
   pages,
@@ -336,7 +336,7 @@ assert.match(
 assert.match(pages, /Build the right solution/);
 assert.match(
   pages,
-  /Explore the capabilities that bring digital products and connected systems to life/,
+  /Explore Solvixy's digital services for businesses in Egypt/,
 );
 assert.match(
   readFileSync("src/styles.css", "utf8"),
