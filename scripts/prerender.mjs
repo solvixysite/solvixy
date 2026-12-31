@@ -130,7 +130,17 @@ try {
     const structuredDataTag = structuredData
       ? `<script type="application/ld+json" id="solvixy-structured-data">${serializeStructuredData(structuredData)}</script>`
       : null;
+    const fontPreloadTags =
+      locale === "ar"
+        ? [
+            '<link rel="preload" href="/fonts/Alexandria-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin />',
+          ]
+        : [
+            '<link rel="preload" href="/fonts/CabinetGrotesk_Complete/Fonts/WEB/fonts/CabinetGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin />',
+            '<link rel="preload" href="/fonts/ClashDisplay_Complete/Fonts/WEB/fonts/ClashDisplay-Variable.woff2" as="font" type="font/woff2" crossorigin />',
+          ];
     const headTags = [
+      ...fontPreloadTags,
       ...(canonicalTag ? [canonicalTag] : []),
       ...socialTags,
       ...hreflangTags,
